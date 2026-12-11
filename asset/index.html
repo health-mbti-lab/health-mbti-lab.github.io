@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>건강·자산관리 MBTI 정밀 진단 (24문항)</title>
+<meta name="description" content="몸과 지갑을 함께 진단하는 24문항 정밀 테스트. 건강 점수·자산 점수와 16가지 연구소 유형, 유형별 체크리스트 PDF를 무료로 확인하세요.">
+<meta property="og:title" content="건강·자산관리 MBTI 정밀 진단">
+<meta property="og:description" content="정확한 진단이 명쾌한 솔루션을 만듭니다. 24문항·약 3분, 몸과 지갑 두 가지 점수로 지금을 진단합니다.">
+<meta property="og:image" content="https://health-mbti-lab.github.io/asset/assets/og-thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://health-mbti-lab.github.io/asset/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="건강 및 자산관리 연구소">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://health-mbti-lab.github.io/asset/assets/og-thumbnail.jpg">
+<link rel="icon" href="assets/mascot.jpg">
+<style>
+  :root{
+    --bg:#F4F7F8;
+    --surface:#FFFFFF;
+    --surface-soft:#EDF3F4;
+    --ink:#12212B;
+    --muted:#5C7078;
+    --line:#DCE6E8;
+    --navy:#123141;
+    --navy-2:#1B4B5A;
+    --teal:#118D80;
+    --teal-ink:#0B6A61;
+    --teal-soft:#E0F3EF;
+    --gold:#E3A52C;
+    --gold-soft:#FBF1DA;
+    --coral:#DE5B3E;
+    --coral-soft:#FBE9E4;
+    --shadow:0 10px 30px rgba(18,33,43,.08);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0E171C;
+      --surface:#152127;
+      --surface-soft:#1C2B32;
+      --ink:#EAF2F3;
+      --muted:#A2B5BA;
+      --line:#2A3B43;
+      --navy:#0B1A21;
+      --navy-2:#15333D;
+      --teal:#2FBFAE;
+      --teal-ink:#5FD6C6;
+      --teal-soft:#15342F;
+      --gold:#F0BE5B;
+      --gold-soft:#3A2F17;
+      --coral:#F07F63;
+      --coral-soft:#3A211B;
+      --shadow:0 12px 32px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    line-height:1.55;overflow-x:hidden;-webkit-text-size-adjust:100%}
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(900px 420px at 110% -10%,rgba(17,141,128,.14),transparent 60%),
+               radial-gradient(700px 380px at -20% 8%,rgba(227,165,44,.12),transparent 60%)}
+  .app{position:relative;max-width:560px;margin:0 auto;min-height:100dvh;padding:14px 18px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+  .hidden{display:none !important}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 12px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.01em;color:var(--navy)}
+  @media (prefers-color-scheme: dark){.brand{color:var(--ink)}}
+  .brand-mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--navy-2),var(--teal));display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+  .brand small{display:block;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:600}
+  .lab-tag{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--teal-ink);background:var(--teal-soft);border:1px solid rgba(17,141,128,.22);padding:5px 9px;border-radius:999px;white-space:nowrap}
+
+  /* intro */
+  .hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .hero-top{position:relative;background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 58%,#1E6470 100%);color:#fff;padding:22px 22px 20px}
+  .hero-top::after{content:'';position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .hero-eyebrow{font-size:10px;letter-spacing:.2em;font-weight:700;color:#F2C97F;margin-bottom:10px}
+  .hero-top h1{margin:0;font-size:27px;line-height:1.28;letter-spacing:-.02em;font-weight:800}
+  .hero-top h1 span{color:#F6D38A}
+  .slogan{margin:12px 0 0;font-size:12.5px;color:#CFE6E4;letter-spacing:.01em}
+  .hero-body{padding:18px 20px 20px;display:flex;gap:14px;align-items:center}
+  .mascot-wrap{flex:0 0 104px;width:104px;height:104px;border-radius:50%;overflow:hidden;background:#F1F5F5;border:3px solid var(--surface);box-shadow:0 6px 18px rgba(18,33,43,.14)}
+  .mascot-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-copy{flex:1;min-width:0}
+  .hero-copy p{margin:0 0 8px;font-size:13.5px;color:var(--muted);line-height:1.6}
+  .hero-copy strong{color:var(--ink)}
+  .meta-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .meta-chips span{font-size:10.5px;font-weight:700;color:var(--teal-ink);background:var(--teal-soft);border-radius:999px;padding:4px 9px}
+  .hero-actions{padding:0 20px 20px}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px 18px;font-size:15.5px;font-weight:800;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none;letter-spacing:-.01em}
+  .btn-primary{background:linear-gradient(135deg,var(--teal),#0C6E64);color:#fff;box-shadow:0 10px 22px rgba(17,141,128,.28)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:transparent;color:var(--teal-ink);border:1.4px solid var(--line);box-shadow:none;font-weight:700}
+  .btn-gold{background:var(--gold);color:#231802}
+  .hero-note{margin:10px 0 0;text-align:center;font-size:11px;color:var(--muted)}
+
+  .axis-preview{margin:16px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+  .axis-preview h3{margin:0 0 10px;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:800}
+  .axis-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .axis-item{display:flex;gap:9px;align-items:flex-start;background:var(--surface-soft);border-radius:12px;padding:9px 10px}
+  .axis-item b{display:block;font-size:12px;font-weight:800}
+  .axis-item small{display:block;font-size:10.5px;color:var(--muted);line-height:1.4}
+  .axis-ico{font-size:14px;line-height:1.4}
+
+  .trust{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--gold-soft);border:1px solid rgba(227,165,44,.28)}
+  .trust p{margin:0;font-size:11.5px;color:#6B5313;line-height:1.6}
+  @media (prefers-color-scheme: dark){.trust p{color:#E9CFA0}}
+  .trust b{display:block;font-size:12px;margin-bottom:4px;color:#4A3806}
+  @media (prefers-color-scheme: dark){.trust b{color:#F0BE5B}}
+
+  /* quiz */
+  .quiz-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:700;margin:2px 2px 10px}
+  .bar{height:8px;border-radius:999px;background:var(--surface-soft);overflow:hidden;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#28B7A5);border-radius:999px;transition:width .25s ease}
+  .q-card{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px 18px}
+  .q-axis{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--teal-ink);background:var(--teal-soft);padding:5px 10px;border-radius:999px}
+  .q-title{margin:14px 0 16px;font-size:19.5px;line-height:1.42;font-weight:800;letter-spacing:-.02em}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--surface);border:1.4px solid var(--line);border-radius:14px;padding:13px 14px;font-size:14px;font-family:inherit;color:var(--ink);line-height:1.45;cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:active{border-color:var(--teal);background:var(--teal-soft)}
+  .opt .key{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--surface-soft);color:var(--muted);font-size:11px;font-weight:800;display:grid;place-items:center}
+  .opt:active .key{background:var(--teal);color:#fff}
+  .quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .link-btn{background:none;border:0;color:var(--muted);font-size:12.5px;font-weight:700;font-family:inherit;padding:8px 4px;cursor:pointer}
+  .q-hint{font-size:11px;color:var(--muted);margin:14px 0 0;text-align:center}
+
+  /* form */
+  .page-title{margin:6px 2px 4px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .page-sub{margin:0 2px 14px;font-size:13px;color:var(--muted);line-height:1.6}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+  .panel h4{margin:0 0 4px;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+  .panel .panel-desc{margin:0 0 12px;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:6px}
+  .field label span{font-weight:600;color:var(--muted);font-size:11px}
+  .input{width:100%;border:1.4px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:12px 13px;font-size:14px;font-family:inherit;outline:none}
+  .input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(17,141,128,.12)}
+  .input.invalid{border-color:var(--coral);background:var(--coral-soft)}
+  .pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+  .pill{border:1.4px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:8px 12px;cursor:pointer}
+  .pill.active{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-ink)}
+  .benefit{border-radius:14px;padding:12px 13px;margin-bottom:12px;font-size:11.5px;line-height:1.6}
+  .benefit.mail{background:var(--teal-soft);border:1px solid rgba(17,141,128,.22);color:var(--teal-ink)}
+  .benefit.phone{background:var(--gold-soft);border:1px solid rgba(227,165,44,.28);color:#6B5313}
+  @media (prefers-color-scheme: dark){.benefit.phone{color:#E9CFA0}}
+  .benefit b{display:block;font-size:12px;margin-bottom:3px}
+  .consent{display:flex;gap:10px;align-items:flex-start;background:var(--surface-soft);border-radius:14px;padding:13px;margin:4px 0 14px;font-size:11px;color:var(--muted);line-height:1.6}
+  .consent input{margin:2px 0 0;flex:0 0 18px;width:18px;height:18px;accent-color:var(--teal)}
+  .consent b{color:var(--ink);font-size:11.5px}
+  .form-err{margin:0 0 12px;padding:11px 13px;border-radius:12px;background:var(--coral-soft);border:1px solid rgba(222,91,62,.3);color:#9C3A24;font-size:12px;font-weight:700}
+  @media (prefers-color-scheme: dark){.form-err{color:#F7B7A6}}
+  .mini-step{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 12px}
+  .mini-step i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+  .mini-step i.on{background:var(--teal);width:18px;border-radius:3px}
+
+  /* result */
+  .res-hero{position:relative;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 62%,#1E6470 100%);color:#fff;border-radius:var(--radius);padding:20px 20px 22px;overflow:hidden;box-shadow:var(--shadow)}
+  .res-hero::after{content:'';position:absolute;right:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .res-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+  .res-avatar{flex:0 0 68px;width:68px;height:68px;border-radius:50%;overflow:hidden;border:2.5px solid rgba(255,255,255,.85);background:#fff}
+  .res-avatar img{width:100%;height:100%;object-fit:cover}
+  .res-codebox{flex:1;min-width:0}
+  .res-code{font-size:11px;letter-spacing:.18em;color:#F2C97F;font-weight:800}
+  .res-name{font-size:20px;font-weight:800;line-height:1.3;margin:2px 0 0}
+  .res-tag{margin:10px 0 0;font-size:12.5px;color:#CFE6E4;line-height:1.55;position:relative;z-index:1}
+  .res-tag b{color:#fff}
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+  .score-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
+  .score-card .lab{font-size:10.5px;letter-spacing:.1em;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .score-num{font-size:31px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:5px 0 2px}
+  .score-num small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .score-grade{font-size:11px;font-weight:800;color:var(--teal-ink)}
+  .score-bar{height:7px;border-radius:999px;background:var(--surface-soft);margin-top:9px;overflow:hidden}
+  .score-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#37C4B2)}
+  .score-card.asset .score-bar i{background:linear-gradient(90deg,var(--gold),#F1C766)}
+  .score-card.asset .score-grade{color:#9A6C0E}
+  @media (prefers-color-scheme: dark){.score-card.asset .score-grade{color:var(--gold)}}
+
+  .sec-title{display:flex;align-items:center;gap:8px;margin:22px 2px 10px;font-size:14.5px;font-weight:800}
+  .sec-title em{font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:800}
+  .radar-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 10px 6px;text-align:center}
+  .radar-card svg{width:100%;max-width:330px;height:auto}
+  .radar-legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:4px 14px 12px;text-align:left}
+  .radar-legend div{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700}
+  .radar-legend b{color:var(--ink)}
+  .sr-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .sr{border-radius:16px;padding:14px 15px;font-size:12.5px;line-height:1.6}
+  .sr.good{background:var(--teal-soft);border:1px solid rgba(17,141,128,.2)}
+  .sr.risk{background:var(--coral-soft);border:1px solid rgba(222,91,62,.22)}
+  .sr h5{margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.02em}
+  .sr.good h5{color:var(--teal-ink)}
+  .sr.risk h5{color:#9C3A24}
+  @media (prefers-color-scheme: dark){.sr.risk h5{color:#F7B7A6}}
+  .sr ul{margin:0;padding-left:16px}
+  .sr li{margin:3px 0}
+  .insight{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-bottom:9px}
+  .insight .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--teal-ink);background:var(--teal-soft);border-radius:999px;padding:3px 8px;margin-bottom:7px}
+  .insight h5{margin:0 0 5px;font-size:13.5px;font-weight:800}
+  .insight p{margin:0;font-size:12px;color:var(--muted);line-height:1.65}
+  .insight.warm .tag{color:#9A6C0E;background:var(--gold-soft)}
+  @media (prefers-color-scheme: dark){.insight.warm .tag{color:var(--gold)}}
+
+  .pdf-panel{background:var(--surface);border:1.4px solid var(--line);border-radius:20px;padding:16px;margin-top:8px}
+  .pdf-panel.locked{background:linear-gradient(150deg,var(--surface) 0%,var(--surface-soft) 100%)}
+  .pdf-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--teal-ink);background:var(--teal-soft);border-radius:999px;padding:4px 9px;margin-bottom:8px}
+  .pdf-title{font-size:14.5px;font-weight:800;margin:0 0 6px;line-height:1.4}
+  .pdf-desc{margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.6}
+  .pdf-desc strong{color:var(--ink)}
+  .pdf-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pdf-actions .btn{padding:12px;font-size:13px;border-radius:13px}
+  .pdf-note{margin:9px 0 0;font-size:10.5px;color:var(--muted)}
+
+  .consult{background:linear-gradient(155deg,#123141,#1B4B5A 62%,#1E6470);color:#fff;border-radius:20px;padding:18px;margin-top:14px}
+  .consult .k{font-size:10px;letter-spacing:.16em;font-weight:800;color:#F2C97F;margin-bottom:6px}
+  .consult h4{margin:0 0 6px;font-size:16px;font-weight:800;line-height:1.4}
+  .consult p{margin:0 0 12px;font-size:12px;color:#CFE6E4;line-height:1.6}
+  .consult .btn{background:#fff;color:#123141;font-size:13.5px;padding:13px;border-radius:13px}
+  .consult .tiny{margin:9px 0 0;font-size:10.5px;color:#A9C9C7;text-align:center}
+
+  .share-panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+  .share-panel h4{margin:0 0 4px;font-size:14px;font-weight:800}
+  .share-panel p{margin:0 0 11px;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .share-actions{display:grid;gap:8px}
+  .share-actions .btn{padding:13px;font-size:13.5px;border-radius:13px}
+  .copybox{margin-top:10px}
+  .copybox textarea{width:100%;border:1.4px solid var(--line);border-radius:12px;background:var(--surface-soft);color:var(--ink);padding:11px;font-size:12px;font-family:inherit;resize:none}
+
+  .res-foot{display:flex;gap:8px;margin-top:14px}
+  .res-foot .btn{font-size:13px;padding:13px}
+
+  footer{margin-top:auto;padding-top:24px;text-align:center;font-size:10.5px;color:var(--muted);line-height:1.7}
+  footer b{color:var(--ink);font-weight:700}
+
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:rgba(18,33,43,.94);color:#fff;font-size:12.5px;font-weight:700;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:88vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:520px){
+    .hero-top h1{font-size:30px}
+    .sr-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🧪</span>
+      <span>건강 및 자산관리 연구소<small>HEALTH &amp; ASSET LAB</small></span>
+    </div>
+    <span class="lab-tag" id="topTag">LAB REPORT 02</span>
+  </header>
+
+  <main>
+    <!-- ============ INTRO ============ -->
+    <section id="viewIntro">
+      <div class="hero">
+        <div class="hero-top">
+          <div class="hero-eyebrow">2ND LAB REPORT · HEALTH &amp; ASSET</div>
+          <h1>몸과 지갑,<br><span>한 번에</span> 정밀 진단</h1>
+          <p class="slogan">“정확한 진단이 명쾌한 솔루션을 만듭니다”</p>
+        </div>
+        <div class="hero-body">
+          <div class="mascot-wrap"><img src="assets/mascot.jpg" alt="건강 및 자산관리 연구소 마스코트 든든이"></div>
+          <div class="hero-copy">
+            <p>건강 습관 12문항, 돈과 보장 12문항.<br><strong>24문항 · 약 3분</strong>이면 내 몸과 지갑의 <strong>두 가지 점수</strong>와 16가지 연구소 유형이 나옵니다.</p>
+            <div class="meta-chips"><span>24문항</span><span>약 3분</span><span>무료</span></div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="startBtn">정밀 진단 시작하기</button>
+          <p class="hero-note">민감한 실금액은 묻지 않습니다 · 구간 선택형</p>
+        </div>
+      </div>
+
+      <div class="axis-preview">
+        <h3>이렇게 진단합니다</h3>
+        <div class="axis-grid">
+          <div class="axis-item"><span class="axis-ico">🌙</span><div><b>신체·피로</b><small>수면 · 운동 · 회복</small></div></div>
+          <div class="axis-item"><span class="axis-ico">🥗</span><div><b>식습관·루틴</b><small>식사 · 술/카페인 · 검진</small></div></div>
+          <div class="axis-item"><span class="axis-ico">💰</span><div><b>소비·저축</b><small>고정비 · 저축률 · 충동소비</small></div></div>
+          <div class="axis-item"><span class="axis-ico">🛡️</span><div><b>보장·노후</b><small>비상금 · 보험 빈틈 · 연금</small></div></div>
+        </div>
+      </div>
+
+      <div class="trust">
+        <b>🔒 개인정보·영업 안내</b>
+        <p>이름·연령대만으로 결과를 볼 수 있고, 이메일과 연락처는 모두 <strong>선택</strong>입니다. 남긴 연락처로 영업·권유 전화는 하지 않으며, 1:1 맞춤 리포트 상담을 신청한 경우에만 연락드립니다.</p>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-head">
+        <span id="qStepText">질문 1 / 24</span>
+        <span id="qPercentText">4%</span>
+      </div>
+      <div class="bar"><i id="progressFill" style="width:4%"></i></div>
+      <div class="q-card">
+        <span class="q-axis" id="qAxisTag">신체·피로 관리</span>
+        <h2 class="q-title" id="qTitle"></h2>
+        <div class="opts" id="qOptions"></div>
+        <p class="q-hint">정답은 없습니다. 지금 내 모습에 가장 가까운 것을 골라 주세요.</p>
+      </div>
+      <div class="quiz-foot">
+        <button type="button" class="link-btn hidden" id="prevQBtn">← 이전 질문</button>
+        <button type="button" class="link-btn" id="quitBtn">처음으로</button>
+      </div>
+    </section>
+
+    <!-- ============ FORM ============ -->
+    <section id="viewForm" class="hidden">
+      <div class="mini-step"><i class="on"></i><i class="on"></i><i></i></div>
+      <h2 class="page-title">진단 완료! 결과 리포트 준비</h2>
+      <p class="page-sub">24문항을 모두 마쳤습니다. 아래 정보를 확인하면 <strong>건강·자산 점수와 맞춤 리포트</strong>가 바로 열립니다.</p>
+
+      <div class="panel">
+        <div class="field">
+          <label for="inputName">이름 또는 닉네임 <span>(필수)</span></label>
+          <input class="input" id="inputName" type="text" maxlength="20" placeholder="리포트에 표시할 이름" autocomplete="nickname">
+        </div>
+        <div class="field">
+          <label>연령대 <span>(필수)</span></label>
+          <div class="pills" id="agePills">
+            <button type="button" class="pill" data-age="20대">20대</button>
+            <button type="button" class="pill" data-age="30대">30대</button>
+            <button type="button" class="pill" data-age="40대">40대</button>
+            <button type="button" class="pill" data-age="50대">50대</button>
+            <button type="button" class="pill" data-age="60대 이상">60대 이상</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>가장 궁금한 영역 <span>(선택 · 복수 가능)</span></label>
+          <div class="pills" id="concernPills">
+            <button type="button" class="pill" data-concern="내 보험 구멍 찾기">내 보험 구멍</button>
+            <button type="button" class="pill" data-concern="보험료 가성비·갱신 리스크">보험료 가성비</button>
+            <button type="button" class="pill" data-concern="노후·연금 준비">노후·연금</button>
+            <button type="button" class="pill" data-concern="건강검진·생활습관">검진·습관</button>
+            <button type="button" class="pill" data-concern="비상금·저축 습관">비상금·저축</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="benefit mail">
+          <b>📄 이메일을 남기면 (선택)</b>
+          내 결과에 맞는 <strong>건강·자산 통합 체크리스트 PDF</strong>(A4 2페이지)를 결과 화면에서 바로 내려받을 수 있어요. 메일 발송이 아니라 즉시 다운로드 방식입니다.
+        </div>
+        <div class="field">
+          <label for="inputEmail">이메일 <span>(선택)</span></label>
+          <input class="input" id="inputEmail" type="email" inputmode="email" maxlength="60" placeholder="example@email.com" autocomplete="email">
+        </div>
+
+        <div class="benefit phone">
+          <b>🎁 연락처를 남기면 (선택)</b>
+          결과를 바탕으로 한 <strong>1:1 무료 맞춤 리모델링·노후 리포트</strong> 상담을 신청할 수 있어요. 영업·권유 전화는 하지 않고, 신청한 경우에만 연락드립니다.
+        </div>
+        <div class="field">
+          <label for="inputPhone">연락처 <span>(선택)</span></label>
+          <input class="input" id="inputPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label for="inputReferrer">추천인 <span>(선택)</span></label>
+          <input class="input" id="inputReferrer" type="text" maxlength="20" placeholder="알려준 분의 이름">
+        </div>
+      </div>
+
+      <div class="consent">
+        <input type="checkbox" id="consentCheck">
+        <label for="consentCheck">개인정보 수집·이용에 동의합니다. <b>(필수)</b><br>수집 항목: 이름, 연령대, 이메일·연락처(입력 시), 진단 결과 · 이용 목적: 결과 리포트 제공, 체크리스트 안내, 1:1 맞춤 상담 · 보관 기간: 상담 종료 후 6개월. 동의하지 않아도 결과는 볼 수 있습니다.</label>
+      </div>
+
+      <p class="form-err hidden" id="formErr"></p>
+      <button type="button" class="btn btn-primary" id="submitFormBtn">내 결과 리포트 열기</button>
+      <p class="hero-note">입력한 정보는 Google 설문지로만 전송되며 이 페이지에 저장되지 않습니다.</p>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="viewResult" class="hidden">
+      <div class="res-hero">
+        <div class="res-top">
+          <div class="res-avatar"><img src="assets/mascot.jpg" alt="든든이"></div>
+          <div class="res-codebox">
+            <div class="res-code" id="resCode">HCSR</div>
+            <div class="res-name" id="resName">든든 만렙 수석 연구원</div>
+          </div>
+        </div>
+        <p class="res-tag" id="resTagline"></p>
+      </div>
+
+      <div class="scores">
+        <div class="score-card">
+          <div class="lab">🌙 건강 점수</div>
+          <div class="score-num" id="healthScore">0<small> / 100</small></div>
+          <div class="score-grade" id="healthGrade">-</div>
+          <div class="score-bar"><i id="healthBar" style="width:0%"></i></div>
+        </div>
+        <div class="score-card asset">
+          <div class="lab">💰 자산 점수</div>
+          <div class="score-num" id="assetScore">0<small> / 100</small></div>
+          <div class="score-grade" id="assetGrade">-</div>
+          <div class="score-bar"><i id="assetBar" style="width:0%"></i></div>
+        </div>
+      </div>
+
+      <div class="sec-title">4축 밸런스 <em>LAB CHART</em></div>
+      <div class="radar-card">
+        <div id="radarWrap"></div>
+        <div class="radar-legend" id="radarLegend"></div>
+      </div>
+
+      <div class="sec-title">이 유형의 강점과 주의점 <em>TYPE NOTE</em></div>
+      <div class="sr-grid">
+        <div class="sr good"><h5>💪 지금 잘하고 있는 것</h5><ul id="resStrengths"></ul></div>
+        <div class="sr risk"><h5>⚠️ 놓치기 쉬운 부분</h5><ul id="resRisks"></ul></div>
+      </div>
+
+      <div class="sec-title">맞춤 체크 포인트 <em>CARE &amp; COVER</em></div>
+      <div id="resInsights"></div>
+
+      <div class="sec-title">내 유형 맞춤 체크리스트 <em>PDF</em></div>
+      <div class="pdf-panel locked" id="pdfPanel">
+        <span class="pdf-badge" id="pdfPanelBadge">📄 맞춤 체크리스트</span>
+        <p class="pdf-title" id="pdfPanelTitle">건강·자산 통합 체크리스트</p>
+        <p class="pdf-desc" id="pdfPanelDesc">이메일을 남기면 내 결과에 맞는 체크리스트 PDF(A4 2페이지)를 바로 받을 수 있어요.</p>
+        <div class="pdf-actions hidden" id="pdfActions">
+          <a class="btn btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">PDF 열기</a>
+          <a class="btn btn-ghost" id="pdfSaveBtn" href="#" download>PDF 저장</a>
+        </div>
+        <button type="button" class="btn btn-primary hidden" id="pdfEmailBtn">이메일 남기고 PDF 받기</button>
+        <p class="pdf-note" id="pdfPanelNote">선택 입력이에요. 결과는 지금 화면 그대로 볼 수 있습니다.</p>
+      </div>
+
+      <div class="consult" id="consultPanel">
+        <div class="k">1:1 FREE REPORT</div>
+        <h4>이 진단을 ‘맞춤 리포트’로<br>정리해 드립니다</h4>
+        <p id="consultDesc">점수와 유형을 바탕으로 보험 빈틈, 보험료 가성비, 노후 준비를 한 장으로 정리한 무료 리포트를 신청할 수 있어요.</p>
+        <button type="button" class="btn" id="consultBtn">연락처 남기고 맞춤 리포트 신청</button>
+        <p class="tiny">영업·권유 전화 없음 · 신청한 경우에만 안내</p>
+      </div>
+
+      <div class="share-panel">
+        <h4>결과 공유하기</h4>
+        <p>결과 카드는 이미지로, 테스트 주소는 링크로 보낼 수 있어요. 카톡에는 이미지와 링크를 따로 보내면 깔끔합니다.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" id="shareCardImgBtn">🖼️ 내 결과 카드 저장·공유</button>
+          <button type="button" class="btn btn-gold" id="shareTestLinkBtn">💬 테스트 링크 보내기</button>
+        </div>
+        <div class="copybox hidden" id="shareBoxWrap">
+          <textarea id="shareBoxText" rows="3" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="res-foot">
+        <button type="button" class="btn btn-ghost" id="restartBtn">다시 진단하기</button>
+        <button type="button" class="btn btn-ghost" id="topBtn">맨 위로</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <b>건강 및 자산관리 연구소 · HEALTH &amp; ASSET LAB</b><br>
+    본 진단은 자가 점검용 정보이며 의학적 진단이나 보험·금융 상품의 권유가 아닙니다.<br>
+    © 2026 HEALTH &amp; ASSET LAB
+  </footer>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- config ---------- */
+  var SHARE_URL = 'https://health-mbti-lab.github.io/asset/';
+  var GFORM = {
+    base: 'https://docs.google.com/forms/d/e/1FAIpQLScZnjVYYH6ruV5BqmR7iItXXxenF-2U5BTDf_lY-2ahTRP30w',
+    entity: {
+      name: '1016983937',
+      age: '1199693842',
+      code: '336924103',
+      health: '1474185456',
+      asset: '2062860323',
+      interests: '2032138896',
+      phone: '1585101619',
+      email: '379372969',
+      referrer: '1960128332'
+    }
+  };
+
+  /* ---------- questions ---------- */
+  var AXES = [
+    { key: 'body',   label: '신체·피로 관리', short: '신체·피로' },
+    { key: 'habit',  label: '식습관·건강루틴', short: '식습관·루틴' },
+    { key: 'spend',  label: '소비·저축 습관', short: '소비·저축' },
+    { key: 'cover',  label: '보장·노후·리스크', short: '보장·노후' }
+  ];
+
+  var QUESTIONS = [
+    /* 축 1 · 신체·피로 관리 */
+    { axis: 0, q: '평일 밤, 실제로 잠든 시간은 평균 어느 정도인가요?', opts: [
+      { t: '7시간 이상 충분히 잔다', v: 100 }, { t: '6시간 안팎', v: 70 }, { t: '5시간 안팎', v: 40 }, { t: '4시간 이하이거나 들쭉날쭉', v: 10 } ] },
+    { axis: 0, q: '잠자리에 누워 잠들기까지 걸리는 시간은?', opts: [
+      { t: '15분 안에 스르르 잠든다', v: 100 }, { t: '30분쯤 뒤척이다 잠든다', v: 70 }, { t: '한 시간 이상 뒤척인다', v: 40 }, { t: '자다 자주 깨서 잠이 얕다', v: 10 } ] },
+    { axis: 0, q: '일주일에 땀 흘리는 운동을 몇 번 하나요?', opts: [
+      { t: '주 3회 이상 규칙적으로 한다', v: 100 }, { t: '주 1~2회 정도 한다', v: 70 }, { t: '가끔 스트레칭이나 산책 정도', v: 40 }, { t: '거의 움직이지 않는다', v: 10 } ] },
+    { axis: 0, q: '오후 3시쯤 찾아오는 집중력은?', opts: [
+      { t: '오후에도 머리가 맑다', v: 100 }, { t: '커피 한 잔이면 충분하다', v: 70 }, { t: '눈꺼풀이 무겁고 집중이 흐려진다', v: 40 }, { t: '오후는 통째로 방전이다', v: 10 } ] },
+    { axis: 0, q: '계단 4층을 걸어 올라가면?', opts: [
+      { t: '숨이 조금 찰 뿐 괜찮다', v: 100 }, { t: '조금 힘들지만 올라간다', v: 70 }, { t: '중간에 한 번 쉬어야 한다', v: 40 }, { t: '엘리베이터만 찾게 된다', v: 10 } ] },
+    { axis: 0, q: '아침에 눈을 떴을 때 몸 상태는?', opts: [
+      { t: '개운하고 바로 움직인다', v: 100 }, { t: '그럭저럭 시작할 만하다', v: 70 }, { t: '몸이 무겁고 일어나기 싫다', v: 40 }, { t: '일어나는 것 자체가 전쟁이다', v: 10 } ] },
+
+    /* 축 2 · 식습관·건강루틴 */
+    { axis: 1, q: '하루 식사 패턴에 가장 가까운 것은?', opts: [
+      { t: '세 끼를 거의 규칙적으로 챙긴다', v: 100 }, { t: '두 끼는 꼬박꼬박 챙긴다', v: 70 }, { t: '끼니를 자주 거르거나 몰아서 먹는다', v: 40 }, { t: '배고플 때 아무거나 먹는다', v: 10 } ] },
+    { axis: 1, q: '한 끼에 채소와 단백질은 얼마나 챙기나요?', opts: [
+      { t: '매 끼 채소·단백질을 챙긴다', v: 100 }, { t: '하루에 한 번은 챙긴다', v: 70 }, { t: '가끔 생각날 때 챙긴다', v: 40 }, { t: '밥·면 위주로 거의 못 챙긴다', v: 10 } ] },
+    { axis: 1, q: '술을 마시는 빈도는?', opts: [
+      { t: '거의 마시지 않는다', v: 100 }, { t: '주 1회 이내', v: 70 }, { t: '주 2~3회', v: 40 }, { t: '거의 매일 마신다', v: 10 } ] },
+    { axis: 1, q: '하루 카페인(커피·에너지드링크)은?', opts: [
+      { t: '하루 1잔 이하', v: 100 }, { t: '하루 2잔 정도', v: 70 }, { t: '하루 3~4잔', v: 40 }, { t: '하루 5잔 이상 마셔야 한다', v: 10 } ] },
+    { axis: 1, q: '야식이나 배달음식은 얼마나 자주 먹나요?', opts: [
+      { t: '주 1회 이하', v: 100 }, { t: '주 2~3회', v: 70 }, { t: '주 4~5회', v: 40 }, { t: '거의 매일 먹는다', v: 10 } ] },
+    { axis: 1, q: '건강검진과 치과 검진은 챙기는 편인가요?', opts: [
+      { t: '매년 건강검진과 치과를 챙긴다', v: 100 }, { t: '건강검진은 거의 챙긴다', v: 70 }, { t: '2~3년에 한 번 정도다', v: 40 }, { t: '마지막이 언제인지 기억이 안 난다', v: 10 } ] },
+
+    /* 축 3 · 소비·저축 습관 */
+    { axis: 2, q: '소득 대비 저축·투자 비율은 어느 구간인가요?', opts: [
+      { t: '30% 이상 꾸준히 모은다', v: 100 }, { t: '10~20% 정도 모은다', v: 70 }, { t: '5% 안팎이나 그때그때 다르다', v: 40 }, { t: '거의 모으지 못한다', v: 10 } ] },
+    { axis: 2, q: '주거·통신·구독 같은 고정비 비중은?', opts: [
+      { t: '소득의 30% 이하로 관리된다', v: 100 }, { t: '40% 정도 차지한다', v: 70 }, { t: '50% 이상 차지한다', v: 40 }, { t: '고정비가 소득을 거의 다 먹는다', v: 10 } ] },
+    { axis: 2, q: '구독 서비스는 몇 개를 쓰고 있나요?', opts: [
+      { t: '실제로 쓰는 1~2개만 유지한다', v: 100 }, { t: '3~4개 정도 쓴다', v: 70 }, { t: '5개 이상인데 정리 못 했다', v: 40 }, { t: '뭘 결제 중인지 잘 모른다', v: 10 } ] },
+    { axis: 2, q: '충동구매는 얼마나 자주 하나요?', opts: [
+      { t: '거의 하지 않는다', v: 100 }, { t: '가끔 한다', v: 70 }, { t: '자주 하는 편이다', v: 40 }, { t: '사고 나서 후회하는 일이 잦다', v: 10 } ] },
+    { axis: 2, q: '가계부나 소비 점검은 어떻게 하나요?', opts: [
+      { t: '매달 정리하고 다음 달을 조정한다', v: 100 }, { t: '큰 지출만 확인한다', v: 70 }, { t: '생각날 때 가끔 본다', v: 40 }, { t: '거의 하지 않는다', v: 10 } ] },
+    { axis: 2, q: '큰 지출 전에 비교·고민하는 편인가요?', opts: [
+      { t: '하루 이상 비교하고 결정한다', v: 100 }, { t: '그날 안에 비교하고 결정한다', v: 70 }, { t: '마음에 들면 바로 산다', v: 40 }, { t: '보이는 대로 산다', v: 10 } ] },
+
+    /* 축 4 · 보장·노후·리스크 대비 */
+    { axis: 3, q: '생활비 기준 비상금은 몇 개월치 있나요?', opts: [
+      { t: '6개월 이상 준비되어 있다', v: 100 }, { t: '3개월 정도 있다', v: 70 }, { t: '1개월 정도 있다', v: 40 }, { t: '거의 없다', v: 10 } ] },
+    { axis: 3, q: '내 보험 증권과 보장 내역을 마지막으로 본 건?', opts: [
+      { t: '1년 안에 직접 확인했다', v: 100 }, { t: '1~2년 전에 본 것 같다', v: 70 }, { t: '언제인지 기억이 안 난다', v: 40 }, { t: '뭐에 가입했는지도 잘 모른다', v: 10 } ] },
+    { axis: 3, q: '실손보험 세대와 자기부담금을 알고 있나요?', opts: [
+      { t: '세대와 자기부담금까지 안다', v: 100 }, { t: '가입되어 있다는 건 안다', v: 70 }, { t: '옛날 실손인데 그대로 두고 있다', v: 40 }, { t: '없거나 있는지 모른다', v: 10 } ] },
+    { axis: 3, q: '가족력·용종 등 내 건강 이력을 보장에 반영했나요?', opts: [
+      { t: '검사 결과·가족력까지 점검해 두었다', v: 100 }, { t: '알고는 있지만 따로 점검은 안 했다', v: 70 }, { t: '병원 진료만 다니고 있다', v: 40 }, { t: '건강 이력은 신경 쓰지 않았다', v: 10 } ] },
+    { axis: 3, q: '보험료 갱신 구조(갱신형/비갱신)는?', opts: [
+      { t: '구조를 알고 갱신 리스크까지 점검했다', v: 100 }, { t: '대략 어떤 구조인지 안다', v: 70 }, { t: '갱신형인지 아닌지 모른다', v: 40 }, { t: '보험료가 오르는지도 신경 안 썼다', v: 10 } ] },
+    { axis: 3, q: '노후·연금 상품(연금저축·IRP 등) 활용은?', opts: [
+      { t: '세액공제 한도까지 채워 넣고 있다', v: 100 }, { t: '일부 가입해 꾸준히 납입한다', v: 70 }, { t: '알아만 보고 가입은 안 했다', v: 40 }, { t: '전혀 준비하지 않았다', v: 10 } ] }
+  ];
+
+  /* ---------- types ---------- */
+  var TYPES = {
+    HCSR: { emoji: '🧪', name: '든든 만렙 수석 연구원', tag: '몸은 갓생 루틴, 지갑은 든든한 거북이',
+      s: ['수면·운동·식단 루틴이 몸에 배어 회복이 빠릅니다.', '비상금과 보장이 함께 갖춰져 큰 지출에도 흔들림이 적습니다.'],
+      r: ['완벽주의가 과로로 이어지면 한 번에 무너질 수 있습니다.', '보험료 가성비 점검은 아직 남은 과제입니다.'] },
+    HCSN: { emoji: '🥼', name: '몸짱 무보장 실험실장', tag: '몸은 갓생 루틴, 통장은 거북이인데 우산은 종이',
+      s: ['규칙적인 생활로 체력과 컨디션이 안정적입니다.', '저축 습관이 좋아 비상금이 차곡차곡 쌓여 있습니다.'],
+      r: ['질병·수술 보장에 구멍이 있으면 모아 둔 돈이 먼저 나갑니다.', '실손·진단비 약관을 마지막으로 본 지 오래일 수 있습니다.'] },
+    HCPR: { emoji: '🛡️', name: '철벽 보장 러닝 연구원', tag: '몸은 갓생 루틴, 보험은 철벽인데 통장은 미로',
+      s: ['생활 루틴이 탄탄해 컨디션 기복이 적습니다.', '보장 점검이 잘 되어 있어 큰 지출 방어력이 높습니다.'],
+      r: ['통장 잔고가 얇아 예상치 못한 목돈에 약합니다.', '보험료가 고정비를 잠식하지 않는지 가성비 점검이 필요합니다.'] },
+    HCPN: { emoji: '🏋️', name: '헬스장 고인물 탕진 연구원', tag: '몸은 헬스장 고인물, 지갑은 탕진 요정',
+      s: ['운동과 수면 루틴이 잡혀 있어 체력 자신감이 있습니다.', '현금 흐름이 단순해 정리만 하면 빠르게 개선됩니다.'],
+      r: ['충동소비와 구독료가 새는 곳을 확인해 보세요.', '보장 공백이 건강 자신감에 가려지기 쉽습니다.'] },
+    HTSR: { emoji: '🍜', name: '야식도 저축도 되는 기특한 연구원', tag: '몸은 근력 만렙, 지갑은 든든한 거북이',
+      s: ['활동량이 많아 기초 체력과 회복력이 좋습니다.', '저축과 보장이 함께 갖춰져 위기 대응력이 높습니다.'],
+      r: ['운동량을 믿고 야식·음주가 늘면 혈압·혈당 지표가 흔들립니다.', '건강검진 항목은 나이대에 맞춰 다시 골라야 합니다.'] },
+    HTSN: { emoji: '🍖', name: '맛집 탐험가 무보장 연구원', tag: '몸은 근력 만렙, 통장은 거북이, 우산은 종이',
+      s: ['체력이 좋아 일상의 무리를 잘 견딥니다.', '저축 습관이 있어 비상금은 준비되어 있습니다.'],
+      r: ['혈압·혈당·중성지방이 서서히 올라갈 수 있습니다.', '질병·수술 보장이 비면 치료비를 저축에서 꺼내야 합니다.'] },
+    HTPR: { emoji: '🍷', name: '보험 부자 미식 연구원', tag: '몸은 근력 만렙, 보험은 철벽, 통장은 미로',
+      s: ['활동량이 많아 체력 관리의 기본은 되어 있습니다.', '보장 구성이 촘촘해 갑작스러운 지출에 강합니다.'],
+      r: ['식습관이 자극적이면 검진 지표가 먼저 말해 줍니다.', '고정비와 보험료가 겹치면 저축 여력이 사라집니다.'] },
+    HTPN: { emoji: '🏃', name: '건강 자신감 탕진 연구원', tag: '몸은 근력 만렙, 지갑은 탕진 요정',
+      s: ['몸을 움직이는 습관이 있어 스트레스 해소가 빠릅니다.', '지출 구조가 단순해 첫 정리 효과가 큽니다.'],
+      r: ['건강 자신감이 검진·보장 점검을 미루게 만듭니다.', '충동소비와 보장 공백이 동시에 쌓이고 있습니다.'] },
+    FCSR: { emoji: '🥗', name: '채소 정원 알뜰 연구원', tag: '몸은 유리 멘탈, 식단은 채소 정원, 지갑은 든든한 거북이',
+      s: ['식단이 깔끔해 위장과 체중 관리에 유리합니다.', '저축과 보장이 갖춰져 숫자로는 안정적입니다.'],
+      r: ['체력이 약해 조금만 무리해도 피로가 오래갑니다.', '운동 부족으로 근력·면역이 서서히 떨어질 수 있습니다.'] },
+    FCSN: { emoji: '🍵', name: '알뜰하지만 우산 없는 연구원', tag: '몸은 유리 멘탈, 통장은 거북이, 우산은 종이',
+      s: ['자극적이지 않은 식습관으로 몸의 부담이 적습니다.', '저축 습관이 좋아 비상금이 준비되어 있습니다.'],
+      r: ['피로가 쌓여도 참다가 병을 키울 수 있습니다.', '통원·검사가 잦아지면 보장 공백이 바로 부담이 됩니다.'] },
+    FCPR: { emoji: '🌱', name: '철벽 보장 새싹 연구원', tag: '몸은 유리 멘탈, 보험은 철벽',
+      s: ['식단이 안정적이어서 생활습관병 위험이 낮습니다.', '보장 점검이 되어 있어 치료비 걱정은 덜합니다.'],
+      r: ['체력 저하와 수면 부족이 겹치면 회복이 느립니다.', '보험료 부담이 커지지 않도록 가성비 점검이 필요합니다.'] },
+    FCPN: { emoji: '🥬', name: '채소 먹고 탕진하는 연구원', tag: '몸은 유리 멘탈, 지갑은 탕진 요정',
+      s: ['채소·단백질 위주 식사로 몸의 기초는 챙기고 있습니다.', '지출 내역만 정리해도 개선 여지가 큽니다.'],
+      r: ['피로와 수면 부족이 만성화되기 쉽습니다.', '보장 공백과 충동소비가 겹치면 한 번의 병원비가 큽니다.'] },
+    FTSR: { emoji: '☕', name: '카페인 거북이 연구원', tag: '몸은 카페인 탱크, 지갑은 든든한 거북이',
+      s: ['저축과 보장이 갖춰져 돈 걱정은 상대적으로 적습니다.', '바쁜 일정 속에서도 목표를 놓지 않는 편입니다.'],
+      r: ['수면·카페인·야식 3콤보가 만성피로로 굳어질 수 있습니다.', '체력 저하를 돈으로만 메우지 말고 검진이 필요합니다.'] },
+    FTSN: { emoji: '🌙', name: '야행성 알뜰 연구원', tag: '몸은 카페인 탱크, 통장은 거북이, 우산은 종이',
+      s: ['저축 습관이 있어 비상금은 쌓여 있습니다.', '야간 집중력이 높아 일의 효율은 좋습니다.'],
+      r: ['수면 부족과 자극적 식사가 혈압·혈당을 밀어 올립니다.', '보장 공백이 있으면 치료비를 저축에서 꺼내야 합니다.'] },
+    FTPR: { emoji: '🧯', name: '보험 철벽 야식 연구원', tag: '몸은 카페인 탱크, 보험은 철벽',
+      s: ['보장 구성이 좋아 큰 지출의 방어선은 있습니다.', '일이 몰아쳐도 끝까지 해내는 추진력이 있습니다.'],
+      r: ['피로가 누적되면 면역과 혈압이 먼저 신호를 보냅니다.', '보험료·고정비를 점검해 저축 여력을 만들어야 합니다.'] },
+    FTPN: { emoji: '🌪️', name: '카페인 탕진 연구원', tag: '몸은 카페인 탱크, 지갑은 탕진 요정',
+      s: ['지출 구조가 단순해서 정리 효과가 빠르게 나타납니다.', '몸이 보내는 신호를 늦게라도 알아차리는 편입니다.'],
+      r: ['수면·카페인·야식이 만성피로와 대사 리스크로 이어집니다.', '충동소비와 보장 공백을 함께 손봐야 합니다.'] }
+  };
+
+  /* ---------- pdf groups ---------- */
+  var PDF_GROUPS = [
+    { key: 'A', file: 'pdfs/body-fatigue-reboot.pdf', label: '체력 · 피로 리부트', axis: 0 },
+    { key: 'B', file: 'pdfs/diet-checkup-reset.pdf', label: '식습관 · 검진 리셋', axis: 1 },
+    { key: 'C', file: 'pdfs/spend-save-rebalance.pdf', label: '소비 · 저축 리밸런싱', axis: 2 },
+    { key: 'D', file: 'pdfs/cover-pension-remodel.pdf', label: '보장 · 노후 리모델링', axis: 3 }
+  ];
+
+  /* ---------- helpers ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var views = ['viewIntro','viewQuiz','viewForm','viewResult'];
+  var qIndex = 0, answers = [], selectedAge = '', current = null;
+
+  function showView(name){
+    views.forEach(function(v){ $(v).classList.toggle('hidden', v !== name); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    $('topTag').textContent = name === 'viewQuiz' ? 'DIAGNOSING' : (name === 'viewResult' ? 'LAB REPORT 02' : 'LAB REPORT 02');
+  }
+  function showToast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v || ''); }
+
+  /* ---------- quiz ---------- */
+  function renderQuestion(){
+    var item = QUESTIONS[qIndex];
+    var total = QUESTIONS.length;
+    var pct = Math.round(((qIndex + 1) / total) * 100);
+    $('qStepText').textContent = '질문 ' + (qIndex + 1) + ' / ' + total;
+    $('qPercentText').textContent = pct + '%';
+    $('progressFill').style.width = pct + '%';
+    $('qAxisTag').textContent = AXES[item.axis].label + ' · ' + (Math.floor(QUESTIONS.slice(0, qIndex).filter(function(x){ return x.axis === item.axis; }).length) + 1) + '/6';
+    $('qTitle').textContent = item.q;
+    $('prevQBtn').classList.toggle('hidden', qIndex === 0);
+
+    var wrap = $('qOptions');
+    wrap.innerHTML = '';
+    item.opts.forEach(function(opt, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt';
+      btn.innerHTML = '<span class="key">' + 'ABCD'[i] + '</span><span>' + opt.t + '</span>';
+      btn.addEventListener('click', function(){
+        answers[qIndex] = { axis: item.axis, v: opt.v };
+        if (qIndex < total - 1){ qIndex += 1; renderQuestion(); }
+        else { showView('viewForm'); }
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function calc(){
+    var sums = [0,0,0,0], counts = [0,0,0,0];
+    answers.forEach(function(a){
+      if (!a) return;
+      sums[a.axis] += a.v; counts[a.axis] += 1;
+    });
+    var scores = sums.map(function(s, i){ return counts[i] ? Math.round(s / counts[i]) : 50; });
+    var code = (scores[0] >= 55 ? 'H' : 'F')
+             + (scores[1] >= 55 ? 'C' : 'T')
+             + (scores[2] >= 55 ? 'S' : 'P')
+             + (scores[3] >= 55 ? 'R' : 'N');
+    return {
+      code: code,
+      scores: scores,
+      health: Math.round((scores[0] + scores[1]) / 2),
+      asset: Math.round((scores[2] + scores[3]) / 2)
+    };
+  }
+
+  function gradeOf(score){
+    if (score >= 85) return '매우 탄탄';
+    if (score >= 70) return '안정권';
+    if (score >= 55) return '주의 구간';
+    if (score >= 40) return '점검 필요';
+    return '리모델링 필요';
+  }
+
+  /* ---------- insights ---------- */
+  function insCoverage(score){
+    if (score < 40) return ['보장 점검', '내 보험 구멍 찾기', '지금은 보장 지도가 거의 비어 있는 상태에 가깝습니다. 가입한 증권 한 장을 꺼내 실손·진단비·수술비 3가지만 표로 정리해 보세요. 가족력이나 용종 등 검사 이력이 있다면 표준체 가입이 가능한 시점을 함께 확인하는 게 좋습니다.'];
+    if (score < 70) return ['보장 점검', '빈틈만 채우는 보장 리모델링', '보장은 있지만 내 건강 이력과 맞는지가 관건입니다. 실손 세대와 자기부담금, 진단비 한도를 확인하고 가족력·용종 이력을 반영해 빈틈만 채우면 보험료를 크게 늘리지 않고도 보강할 수 있습니다.'];
+    return ['보장 점검', '이제는 정리할 차례', '보장 점검은 잘 되어 있습니다. 다음 단계는 중복 보장과 쓰지 않는 특약을 정리해 같은 보장을 더 낮은 보험료로 유지하는 가성비 리모델링입니다.'];
+  }
+  function insRenewal(v23){
+    if (v23 <= 40) return ['보험료 리스크', '갱신형이라면 60대 보험료가 문제', '갱신 구조를 모른 채 지나가면 나이가 들수록 보험료가 크게 뜁니다. 갱신 주기와 갱신 시점, 지금 나이 기준 예상 보험료를 확인하고 비갱신 구조와 나란히 비교해 보세요.'];
+    if (v23 <= 70) return ['보험료 리스크', '같은 보장, 더 낮은 보험료 찾기', '갱신 구조는 대략 알고 있습니다. 지금 내는 보험료 대비 보장 범위를 비교해, 같은 보장을 더 낮은 보험료로 유지할 수 있는지 점검해 볼 시점입니다.'];
+    return ['보험료 리스크', '갱신 리스크까지 파악됨', '갱신 리스크를 이미 알고 계십니다. 노후 보험료 부담을 낮추려면 납입 완료 시점과 해지환급금, 보장 종료 나이를 함께 확인해 두세요.'];
+  }
+  function insPension(assetScore, v24){
+    if (v24 >= 85) return ['노후 준비', '연금은 이미 가동 중', '연금저축·IRP를 세액공제 한도까지 채우고 계십니다. 이제는 납입보다 운용이 중요합니다. 위험자산 비중과 수령 시점(연금 개시 나이)을 점검해 보세요.'];
+    if (assetScore < 55) return ['노후 준비', '비상금 다음이 연금', '저축 여력이 먼저입니다. 생활비 3개월 비상금을 만든 뒤 연금저축·IRP로 넘어가면 중간에 깨지 않는 구조가 됩니다. 연금저축·IRP 합산 연 900만원까지 세액공제가 됩니다.'];
+    return ['노후 준비', '세액공제 한도를 먼저 채우기', '연금저축·IRP 합산 연 900만원까지 세액공제 한도가 있습니다. 노후 연금형 상품은 여유자금이 생길 때마다 한도까지 채우는 방식이 가장 효율적입니다.'];
+  }
+
+  /* ---------- radar ---------- */
+  function radarSVG(scores){
+    var cx = 130, cy = 122, R = 82;
+    var angles = [-90, 0, 90, 180];
+    function pt(i, ratio){
+      var a = angles[i] * Math.PI / 180;
+      return [cx + Math.cos(a) * R * ratio, cy + Math.sin(a) * R * ratio];
+    }
+    var rings = [0.25, 0.5, 0.75, 1].map(function(r){
+      var pts = angles.map(function(_, i){ var p = pt(i, r); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+      return '<polygon points="' + pts + '" fill="none" stroke="var(--line)" stroke-width="1"/>';
+    }).join('');
+    var spokes = angles.map(function(_, i){
+      var p = pt(i, 1);
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="var(--line)" stroke-width="1"/>';
+    }).join('');
+    var poly = scores.map(function(s, i){
+      var p = pt(i, Math.max(0.06, s / 100));
+      return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+    }).join(' ');
+    var labels = [
+      { i: 0, anchor: 'middle', dy: -14 },
+      { i: 1, anchor: 'start', dx: 8 },
+      { i: 2, anchor: 'middle', dy: 18 },
+      { i: 3, anchor: 'end', dx: -8 }
+    ].map(function(l){
+      var p = pt(l.i, 1);
+      return '<text x="' + (p[0] + (l.dx || 0)).toFixed(1) + '" y="' + (p[1] + (l.dy || 4)).toFixed(1) + '" text-anchor="' + l.anchor + '" font-size="10.5" font-weight="700" fill="var(--muted)">' + AXES[l.i].short + '</text>';
+    }).join('');
+    var dots = scores.map(function(s, i){
+      var p = pt(i, Math.max(0.06, s / 100));
+      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" fill="var(--teal)"/>';
+    }).join('');
+    return '<svg viewBox="0 0 260 244" role="img" aria-label="4축 밸런스 차트">'
+      + rings + spokes
+      + '<polygon points="' + poly + '" fill="rgba(17,141,128,.18)" stroke="var(--teal)" stroke-width="2"/>'
+      + dots + labels + '</svg>';
+  }
+
+  /* ---------- render result ---------- */
+  function renderResult(lead, res){
+    var info = TYPES[lead.code] || TYPES.HCSR;
+    var s = res.scores;
+    $('resCode').textContent = lead.code;
+    $('resName').textContent = info.name;
+    $('resTagline').textContent = info.tag;
+    current = { lead: lead, info: info, res: res };
+
+    $('healthScore').innerHTML = res.health + '<small> / 100</small>';
+    $('assetScore').innerHTML = res.asset + '<small> / 100</small>';
+    $('healthGrade').textContent = gradeOf(res.health) + ' · ' + AXES[0].short + ' ' + s[0] + ' / ' + AXES[1].short + ' ' + s[1];
+    $('assetGrade').textContent = gradeOf(res.asset) + ' · ' + AXES[2].short + ' ' + s[2] + ' / ' + AXES[3].short + ' ' + s[3];
+    $('healthBar').style.width = res.health + '%';
+    $('assetBar').style.width = res.asset + '%';
+
+    $('radarWrap').innerHTML = radarSVG(s);
+    $('radarLegend').innerHTML = AXES.map(function(a, i){
+      return '<div><span>' + a.short + '</span><b>' + s[i] + '</b></div>';
+    }).join('');
+
+    $('resStrengths').innerHTML = info.s.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+    $('resRisks').innerHTML = info.r.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+
+    var cards = [insCoverage(s[3]), insRenewal(answers[22] ? answers[22].v : 55), insPension(res.asset, answers[23] ? answers[23].v : 55)];
+    $('resInsights').innerHTML = cards.map(function(c){
+      return '<div class="insight' + (c[0] === '노후 준비' ? ' warm' : '') + '"><span class="tag">' + c[0] + '</span><h5>' + c[1] + '</h5><p>' + c[2] + '</p></div>';
+    }).join('');
+
+    $('consultDesc').textContent = lead.id === 'shared'
+      ? '이 결과는 지인이 공유한 리포트입니다. 나도 24문항으로 진단해 보세요.'
+      : lead.name + '님의 건강 ' + res.health + '점·자산 ' + res.asset + '점과 유형을 바탕으로 보험 빈틈, 보험료 가성비, 노후 준비를 한 장으로 정리한 무료 리포트를 신청할 수 있어요.';
+
+    updatePdfPanel(lead, res);
+    $('shareBoxWrap').classList.add('hidden');
+    showView('viewResult');
+  }
+
+  /* ---------- pdf panel ---------- */
+  function pdfGroupFor(scores){
+    var low = 0;
+    for (var i = 1; i < 4; i += 1){ if (scores[i] < scores[low]) low = i; }
+    return PDF_GROUPS[low] || PDF_GROUPS[0];
+  }
+
+  function updatePdfPanel(lead, res){
+    var panel = $('pdfPanel');
+    if (lead.id === 'shared'){ panel.classList.add('hidden'); return; }
+    panel.classList.remove('hidden');
+
+    var grp = pdfGroupFor(res.scores);
+    var unlocked = isValidEmail(lead.email);
+    var actions = $('pdfActions'), emailBtn = $('pdfEmailBtn');
+
+    if (unlocked){
+      panel.classList.remove('locked');
+      $('pdfPanelBadge').textContent = '🎁 이메일 혜택 · 준비 완료';
+      $('pdfPanelTitle').textContent = '내 결과 맞춤 체크리스트 PDF';
+      $('pdfPanelDesc').innerHTML = '<strong>GROUP ' + grp.key + ' · ' + grp.label + '</strong> 통합 체크리스트(A4 2페이지)를 지금 바로 내려받아 인쇄해 체크해 보세요. 가장 낮은 영역인 ‘' + grp.label + '’을 기준으로 만들었습니다.';
+      $('pdfOpenBtn').href = grp.file;
+      $('pdfSaveBtn').href = grp.file;
+      $('pdfSaveBtn').setAttribute('download', grp.file.split('/').pop());
+      actions.classList.remove('hidden');
+      emailBtn.classList.add('hidden');
+      $('pdfPanelNote').textContent = '휴대폰은 ‘PDF 저장’을 누르면 파일 앱에 저장됩니다.';
+    } else {
+      panel.classList.add('locked');
+      $('pdfPanelBadge').textContent = '📄 맞춤 체크리스트';
+      $('pdfPanelTitle').textContent = 'GROUP ' + grp.key + ' · ' + grp.label;
+      $('pdfPanelDesc').textContent = '이메일을 남기면 내 결과에 맞는 건강·자산 통합 체크리스트 PDF(A4 2페이지)를 바로 내려받을 수 있어요. 영업·스팸 메일은 보내지 않습니다.';
+      actions.classList.add('hidden');
+      emailBtn.classList.remove('hidden');
+      $('pdfPanelNote').textContent = '선택 입력이에요. 결과는 지금 화면 그대로 볼 수 있습니다.';
+    }
+  }
+
+  /* ---------- google form ---------- */
+  function postToForm(lead, res){
+    try{
+      var e = GFORM.entity;
+      var p = new URLSearchParams();
+      p.append('entry.' + e.name, lead.name || '');
+      p.append('entry.' + e.age, lead.age || '');
+      p.append('entry.' + e.code, lead.code || '');
+      p.append('entry.' + e.health, String(res.health));
+      p.append('entry.' + e.asset, String(res.asset));
+      (lead.concerns || []).forEach(function(c){ p.append('entry.' + e.interests, c); });
+      if (lead.phone) p.append('entry.' + e.phone, lead.phone);
+      if (lead.email) p.append('entry.' + e.email, lead.email);
+      if (lead.referrer) p.append('entry.' + e.referrer, lead.referrer);
+      fetch(GFORM.base + '/formResponse', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: p.toString()
+      }).catch(function(){});
+    } catch(err){}
+  }
+
+  /* ---------- result card ---------- */
+  function drawRoundRect(ctx, x, y, w, h, r){
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function drawRadarCanvas(ctx, cx, cy, R, scores){
+    var angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+    function pt(i, ratio){ return [cx + Math.cos(angles[i]) * R * ratio, cy + Math.sin(angles[i]) * R * ratio]; }
+    ctx.strokeStyle = '#D7E4E6'; ctx.lineWidth = 1.4;
+    [0.25, 0.5, 0.75, 1].forEach(function(ratio){
+      ctx.beginPath();
+      angles.forEach(function(_, i){ var p = pt(i, ratio); if (!i) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+      ctx.closePath(); ctx.stroke();
+    });
+    angles.forEach(function(_, i){ var p = pt(i, 1); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p[0], p[1]); ctx.stroke(); });
+    ctx.beginPath();
+    scores.forEach(function(s, i){ var p = pt(i, Math.max(0.06, s / 100)); if (!i) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(17,141,128,0.18)'; ctx.fill();
+    ctx.strokeStyle = '#118D80'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#118D80';
+    scores.forEach(function(s, i){ var p = pt(i, Math.max(0.06, s / 100)); ctx.beginPath(); ctx.arc(p[0], p[1], 4, 0, Math.PI * 2); ctx.fill(); });
+  }
+
+  function buildCard(lead, info, res){
+    var W = 720, H = 1040;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#F4F8F9'; ctx.fillRect(0, 0, W, H);
+
+    var grad = ctx.createLinearGradient(0, 0, W, 360);
+    grad.addColorStop(0, '#122F3E'); grad.addColorStop(0.6, '#1B4B5A'); grad.addColorStop(1, '#1E6470');
+    ctx.fillStyle = grad;
+    drawRoundRect(ctx, 24, 24, W - 48, 336, 26); ctx.fill();
+
+    ctx.fillStyle = '#F2C97F';
+    ctx.font = 'bold 16px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('HEALTH & ASSET LAB · REPORT 02', 52, 66);
+
+    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    drawRoundRect(ctx, 52, 88, 150, 42, 21); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 22px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(lead.code, 127, 116);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 30px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    var nameLine = lead.name + '님의 유형';
+    ctx.fillText(nameLine, 52, 184);
+
+    ctx.font = 'bold 26px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillStyle = '#F6D38A';
+    ctx.fillText(fitText(ctx, info.name, 560), 52, 228);
+
+    ctx.fillStyle = '#CFE6E4';
+    ctx.font = '18px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(fitText(ctx, info.tag, 560), 52, 266);
+
+    ctx.fillStyle = 'rgba(255,255,255,.1)';
+    drawRoundRect(ctx, 52, 292, 240, 46, 14); ctx.fill();
+    drawRoundRect(ctx, 304, 292, 240, 46, 14); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 20px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('건강 ' + res.health + '점', 70, 321);
+    ctx.fillText('자산 ' + res.asset + '점', 322, 321);
+
+    // radar
+    drawRadarCanvas(ctx, 210, 540, 120, res.scores);
+    ctx.fillStyle = '#5C7078';
+    ctx.font = 'bold 15px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('신체·피로', 210, 390);
+    ctx.textAlign = 'left';
+    ctx.fillText('식습관', 344, 546);
+    ctx.textAlign = 'center';
+    ctx.fillText('소비·저축', 210, 694);
+    ctx.textAlign = 'right';
+    ctx.fillText('보장·노후', 76, 546);
+
+    // axis numbers right side
+    ctx.textAlign = 'left';
+    var ys = [410, 474, 538, 602];
+    AXES.forEach(function(a, i){
+      ctx.fillStyle = '#12212B';
+      ctx.font = 'bold 19px -apple-system, "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(a.short, 400, ys[i]);
+      ctx.fillStyle = '#118D80';
+      ctx.font = 'bold 21px -apple-system, "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(String(res.scores[i]), 600, ys[i]);
+      ctx.fillStyle = '#E4EEEF';
+      drawRoundRect(ctx, 400, ys[i] + 12, 220, 8, 4); ctx.fill();
+      ctx.fillStyle = '#118D80';
+      drawRoundRect(ctx, 400, ys[i] + 12, 220 * res.scores[i] / 100, 8, 4); ctx.fill();
+    });
+
+    // footer block
+    ctx.fillStyle = '#FFFFFF';
+    drawRoundRect(ctx, 24, 736, W - 48, 240, 26); ctx.fill();
+    ctx.strokeStyle = '#DCE6E8'; ctx.lineWidth = 2;
+    drawRoundRect(ctx, 24, 736, W - 48, 240, 26); ctx.stroke();
+
+    ctx.fillStyle = '#118D80';
+    ctx.font = 'bold 18px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('💡 지금 가장 중요한 한 가지', 52, 780);
+    ctx.fillStyle = '#12212B';
+    ctx.font = 'bold 22px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(fitText(ctx, info.r[0], 600), 52, 818);
+
+    ctx.fillStyle = '#5C7078';
+    ctx.font = '17px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('24문항 정밀 진단 · 건강 점수와 자산 점수', 52, 862);
+    ctx.fillText('정확한 진단이 명쾌한 솔루션을 만듭니다', 52, 892);
+
+    ctx.fillStyle = '#E3A52C';
+    drawRoundRect(ctx, 52, 914, 316, 44, 12); ctx.fill();
+    ctx.fillStyle = '#231802';
+    ctx.font = 'bold 17px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('내 진단 결과도 확인해 보세요', 210, 942);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#8A9AA0';
+    ctx.font = '15px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(SHARE_URL.replace(/^https?:\/\//, ''), 360, 1010);
+
+    return cv.toDataURL('image/png');
+  }
+
+  function fitText(ctx, text, maxWidth){
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    var t = text;
+    while (t.length > 2 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
+    return t + '…';
+  }
+
+  function dataUrlToFile(dataUrl, filename){
+    try{
+      var parts = dataUrl.split(',');
+      var mime = (parts[0].match(/:(.*?);/) || [null, 'image/png'])[1];
+      var bin = atob(parts[1]);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+      return new File([bytes], filename, { type: mime });
+    } catch(e){ return null; }
+  }
+
+  /* ---------- form submit ---------- */
+  function showFormError(msg, targetId){
+    var err = $('formErr');
+    err.textContent = msg;
+    err.classList.remove('hidden');
+    var el = targetId ? $(targetId) : null;
+    if (el){
+      el.classList.add('invalid');
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){}
+    }
+  }
+
+  $('startBtn').addEventListener('click', function(){
+    qIndex = 0; answers = [];
+    renderQuestion();
+    showView('viewQuiz');
+  });
+  $('prevQBtn').addEventListener('click', function(){
+    if (qIndex > 0){ qIndex -= 1; renderQuestion(); }
+  });
+  $('quitBtn').addEventListener('click', function(){ showView('viewIntro'); });
+
+  document.querySelectorAll('#agePills .pill').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#agePills .pill').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      selectedAge = btn.dataset.age;
+    });
+  });
+  document.querySelectorAll('#concernPills .pill').forEach(function(btn){
+    btn.addEventListener('click', function(){ btn.classList.toggle('active'); });
+  });
+  ['inputName','inputEmail','inputPhone'].forEach(function(id){
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', function(){
+      el.classList.remove('invalid');
+      $('formErr').classList.add('hidden');
+    });
+  });
+  $('consentCheck').addEventListener('change', function(){ $('formErr').classList.add('hidden'); });
+
+  $('submitFormBtn').addEventListener('click', function(){
+    var name = $('inputName').value.trim();
+    var phone = $('inputPhone').value.trim();
+    var email = $('inputEmail').value.trim();
+    var referrer = $('inputReferrer').value.trim();
+    var consent = $('consentCheck').checked;
+    var concerns = Array.prototype.map.call(document.querySelectorAll('#concernPills .pill.active'), function(b){ return b.dataset.concern; });
+
+    ['inputName','inputEmail','inputPhone'].forEach(function(id){ $(id).classList.remove('invalid'); });
+    if (!name){ showFormError('이름 또는 닉네임을 입력해 주세요.', 'inputName'); return; }
+    if (!selectedAge){ showFormError('연령대를 선택해 주세요.'); return; }
+    var digits = phone.replace(/[^0-9]/g, '');
+    if (phone && (digits.length < 9 || digits.length > 11)){ showFormError('연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'inputPhone'); return; }
+    if (email && !isValidEmail(email)){ showFormError('이메일 형식이 올바르지 않아요. (예: example@email.com)', 'inputEmail'); return; }
+    if (!consent){ showFormError('개인정보 수집·이용 동의가 필요합니다.'); return; }
+    $('formErr').classList.add('hidden');
+
+    var res = calc();
+    var lead = { id: Date.now().toString(36), name: name, age: selectedAge, concerns: concerns, phone: phone, email: email, referrer: referrer, code: res.code };
+    postToForm(lead, res);
+    renderResult(lead, res);
+  });
+
+  /* ---------- pdf email shortcut ---------- */
+  $('pdfEmailBtn').addEventListener('click', function(){
+    showView('viewForm');
+    setTimeout(function(){
+      var el = $('inputEmail');
+      if (el){ try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); } catch(e){} }
+      showToast('이메일을 남기면 PDF가 바로 열려요');
+    }, 280);
+  });
+
+  $('consultBtn').addEventListener('click', function(){
+    showView('viewForm');
+    setTimeout(function(){
+      var el = $('inputPhone');
+      if (el){ try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); } catch(e){} }
+      showToast('연락처를 남기면 1:1 맞춤 리포트를 신청할 수 있어요');
+    }, 280);
+  });
+
+  /* ---------- share ---------- */
+  function shareText(){
+    return '나의 건강·자산관리 유형은 ' + current.lead.code + ' ' + current.info.name + '\n24문항으로 몸과 지갑을 한 번에 진단해 보세요\n' + SHARE_URL;
+  }
+  $('shareTestLinkBtn').addEventListener('click', async function(){
+    var text = shareText();
+    if (navigator.share){
+      try { await navigator.share({ title: '건강·자산관리 MBTI 정밀 진단', text: text }); return; }
+      catch(e){ if (e && e.name === 'AbortError') return; }
+    }
+    $('shareBoxText').value = text;
+    $('shareBoxWrap').classList.remove('hidden');
+    $('shareBoxText').focus(); $('shareBoxText').select();
+    showToast('공유 창이 안 열리면 아래 문구를 복사해 주세요');
+  });
+
+  $('shareCardImgBtn').addEventListener('click', function(){
+    if (!current) return;
+    var dataUrl = buildCard(current.lead, current.info, current.res);
+    var fname = 'health-asset-mbti-' + current.lead.code + '.png';
+    var file = dataUrlToFile(dataUrl, fname);
+    if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })){
+      navigator.share({ files: [file] }).catch(function(e){
+        if (e && e.name !== 'AbortError') showToast('이미지 공유가 안 되면 화면을 길게 눌러 저장해 주세요');
+      });
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = dataUrl; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    showToast('결과 카드를 이미지로 저장했어요');
+  });
+
+  $('restartBtn').addEventListener('click', function(){
+    $('inputName').value = ''; $('inputPhone').value = ''; $('inputEmail').value = ''; $('inputReferrer').value = '';
+    $('consentCheck').checked = false;
+    selectedAge = '';
+    answers = []; qIndex = 0;
+    document.querySelectorAll('#agePills .pill, #concernPills .pill').forEach(function(b){ b.classList.remove('active'); });
+    showView('viewIntro');
+  });
+  $('topBtn').addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---------- shared result via URL ---------- */
+  function loadFromQuery(){
+    try{
+      var qs = new URLSearchParams(window.location.search);
+      var code = (qs.get('r') || '').toUpperCase();
+      if (!code || !TYPES[code]) return;
+      var parts = (qs.get('s') || '60,60,60,60').split(',').map(function(n){
+        var v = parseInt(n, 10); return isNaN(v) ? 60 : Math.max(0, Math.min(100, v));
+      });
+      var scores = [parts[0], parts[1], parts[2], parts[3]];
+      var res = { code: code, scores: scores, health: Math.round((scores[0] + scores[1]) / 2), asset: Math.round((scores[2] + scores[3]) / 2) };
+      var lead = { id: 'shared', name: qs.get('n') || '지인', age: qs.get('a') || '', concerns: [], phone: '', email: '', referrer: '', code: code };
+      renderResult(lead, res);
+      $('consultPanel').classList.add('hidden');
+      var btn = $('consultBtn');
+      if (btn) btn.textContent = '나도 진단해 보기';
+    } catch(e){}
+  }
+
+  loadFromQuery();
+})();
+</script>
+</body>
+</html>
