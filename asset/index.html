@@ -786,6 +786,8 @@
       : lead.name + '님의 건강 ' + res.health + '점·자산 ' + res.asset + '점과 유형을 바탕으로 보험 빈틈, 보험료 가성비, 노후 준비를 한 장으로 정리한 무료 리포트를 신청할 수 있어요.';
 
     updatePdfPanel(lead, res);
+    if (lead.id === 'shared'){ $('consultPanel').classList.add('hidden'); }
+    else { $('consultPanel').classList.remove('hidden'); }
     $('shareBoxWrap').classList.add('hidden');
     showView('viewResult');
   }
@@ -801,6 +803,7 @@
     var panel = $('pdfPanel');
     if (lead.id === 'shared'){ panel.classList.add('hidden'); $('pdfSectionTitle').classList.add('hidden'); return; }
     panel.classList.remove('hidden');
+    $('pdfSectionTitle').classList.remove('hidden');
 
     var grp = pdfGroupFor(res.scores);
     var unlocked = isValidEmail(lead.email);
