@@ -94,7 +94,7 @@
     border-radius: 999px;
   }
 
-  .gfc-btn {
+  .info-btn {
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-muted);
@@ -108,7 +108,7 @@
     gap: 5px;
   }
 
-  .gfc-badge {
+  .info-badge {
     background: var(--accent);
     color: #fff;
     font-size: 11px;
@@ -399,6 +399,119 @@
     font-size: 11.5px;
     font-weight: 600;
     color: var(--text-muted);
+  }
+
+  /* 혜택 2단 안내 */
+  .benefit-stack {
+    display: grid;
+    gap: 10px;
+    margin: 4px 0 18px;
+  }
+
+  .benefit-card {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 13px 15px;
+  }
+
+  .benefit-card--now {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+  }
+
+  .benefit-card--raffle {
+    border-color: var(--border);
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+  }
+
+  .benefit-card .benefit-badge {
+    margin-bottom: 7px;
+  }
+
+  .benefit-badge--raffle {
+    background: var(--accent);
+  }
+
+  .field-hint {
+    font-size: 11.8px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin: 6px 2px 0;
+  }
+
+  /* 결과 화면 PDF 혜택 카드 */
+  .pdf-panel {
+    border: 1.5px solid var(--primary);
+    background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .pdf-panel.locked {
+    border-color: var(--border);
+    background: var(--surface-soft);
+  }
+
+  .pdf-panel-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--primary);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .pdf-panel.locked .pdf-panel-badge {
+    background: var(--text-muted);
+  }
+
+  .pdf-panel-title {
+    font-size: 16.5px;
+    line-height: 1.35;
+    margin: 9px 0 6px;
+  }
+
+  .pdf-panel-desc {
+    font-size: 12.8px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .pdf-panel-desc strong { color: var(--primary-dark); }
+
+  .pdf-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 13px;
+  }
+
+  .pdf-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    width: 100%;
+  }
+
+  .pdf-actions .btn-primary,
+  .pdf-actions .btn-secondary {
+    padding: 13px 8px;
+    font-size: 14.5px;
+  }
+
+  .pdf-panel-note {
+    margin: 10px 0 0;
+    font-size: 11.2px;
+    color: var(--text-muted);
+    text-align: center;
   }
 
   .input-box.invalid {
@@ -699,7 +812,7 @@
     z-index: 100;
   }
 
-  /* GFC Admin */
+  /* 관리자 화면 */
   .admin-header {
     display: flex;
     justify-content: space-between;
@@ -857,7 +970,7 @@
   <!-- 3. 고객 정보 수집 브릿지 -->
   <section id="viewForm" class="card hidden">
     <h2 class="form-title title-font">분석이 거의 끝났어요! 🎉</h2>
-    <p class="form-desc">내 건강 MBTI 결과 카드와 딱 맞는 관리 팁을 받기 위해 아래 정보만 가볍게 체크해 주세요.</p>
+    <p class="form-desc">결과 카드와 맞춤 관리 팁, 내 유형 체크리스트 PDF까지 — 아래 정보만 가볍게 체크해 주세요.</p>
 
     <div class="field">
       <label for="inputName">성함 또는 닉네임 <span class="req">*</span></label>
@@ -885,19 +998,27 @@
       </div>
     </div>
 
-    <div class="benefit-box">
-      <span class="benefit-badge">🎁 추첨 혜택 (선택 입력)</span>
-      <p class="benefit-desc">연락처나 이메일을 남겨 주시면 추첨을 통해 <strong>전문 컨설턴트의 유료 1:1 맞춤 건강·보장 리포트 상담</strong>을 무료로 진행해 드려요!<span class="benefit-note">미입력 시에도 결과는 바로 확인할 수 있어요 😊</span></p>
+    <div class="benefit-stack">
+      <div class="benefit-card benefit-card--now">
+        <span class="benefit-badge">🎁 전원 즉시 혜택 · 이메일만 입력</span>
+        <p class="benefit-desc">이메일만 적어 주시면 제출 직후 <strong>내 유형 맞춤 건강 체크리스트 PDF</strong>를 바로 내려받을 수 있어요.<span class="benefit-note">✅ 영업·스팸 전화 절대 없음 · 안내용 메일로만 사용해요</span></p>
+      </div>
+      <div class="benefit-card benefit-card--raffle">
+        <span class="benefit-badge benefit-badge--raffle">🎟️ 추가 추첨 혜택 · 연락처까지 입력</span>
+        <p class="benefit-desc">연락처까지 남겨 주시면 <strong>전문 컨설턴트의 1:1 맞춤 건강·보장 리포트 상담</strong>에 자동 응모돼요. (추첨)<span class="benefit-note">두 항목 모두 선택 입력이에요. 미입력 시에도 결과는 바로 확인됩니다 😊</span></p>
+      </div>
     </div>
 
     <div class="field">
-      <label for="inputPhone">연락처 <span class="opt">(선택 입력)</span></label>
-      <input type="tel" id="inputPhone" class="input-box" placeholder="010-0000-0000" maxlength="20" inputmode="tel" autocomplete="tel">
-    </div>
-
-    <div class="field">
-      <label for="inputEmail">이메일 <span class="opt">(선택 입력)</span></label>
+      <label for="inputEmail">이메일 <span class="opt">(선택 · 내 유형 PDF 받기)</span></label>
       <input type="email" id="inputEmail" class="input-box" placeholder="example@email.com" maxlength="60" inputmode="email" autocomplete="email" spellcheck="false">
+      <p class="field-hint">입력하면 내 유형 체크리스트 PDF를 바로 받을 수 있어요. 마케팅·영업 전화는 하지 않습니다.</p>
+    </div>
+
+    <div class="field">
+      <label for="inputPhone">연락처 <span class="opt">(선택 · 추첨 자동 응모)</span></label>
+      <input type="tel" id="inputPhone" class="input-box" placeholder="010-0000-0000" maxlength="20" inputmode="tel" autocomplete="tel">
+      <p class="field-hint">입력하면 1:1 맞춤 리포트 추첨에 자동 응모돼요. 당첨 안내 외에는 연락하지 않습니다.</p>
     </div>
 
     <div class="field">
@@ -908,10 +1029,11 @@
     <div class="privacy-box">
       <div class="privacy-box-title">🔒 개인정보 수집·이용 안내</div>
       <ul>
-        <li><strong>수집·이용 목적</strong>: 건강 MBTI 테스트 결과 제공, 추첨 및 무료 맞춤 건강·보장 리포트 안내·상담</li>
-        <li><strong>수집 항목</strong>: [필수] 성함(또는 닉네임), 연령대, 테스트 결과 유형 / [선택] 관심 건강 분야, 연락처, 이메일, 추천인</li>
+        <li><strong>수집·이용 목적</strong>: 건강 MBTI 테스트 결과 제공, 유형별 맞춤 건강 체크리스트 PDF 제공, 추첨 및 무료 맞춤 건강·보장 리포트 안내·상담</li>
+        <li><strong>수집 항목</strong>: [필수] 성함(또는 닉네임), 연령대, 테스트 결과 유형 / [선택] 관심 건강 분야, 이메일(체크리스트 PDF 제공), 연락처(추첨 응모), 추천인</li>
         <li><strong>보유·이용 기간</strong>: <strong>수집일로부터 1년</strong> (동의 철회 또는 상담 종료 시 지체 없이 파기, 단 관계 법령에 보존 의무가 있는 경우 해당 기간 보관)</li>
         <li><strong>제3자 제공 및 거부 권리</strong>: 수집된 정보는 본인 동의 없이 제3자에게 제공되지 않으며, 동의를 거부할 권리가 있습니다(단, 필수 항목 미동의 시 결과 및 리포트 안내가 제한될 수 있습니다).</li>
+        <li><strong>[선택] 항목 안내</strong>: 이메일·연락처는 선택 항목입니다. 미입력 시에도 결과 확인은 가능하며, 이메일 입력 시 영업·스팸 전화는 하지 않습니다.</li>
       </ul>
     </div>
 
@@ -931,6 +1053,18 @@
       <div class="result-art" id="resArt"></div>
       <h2 class="result-name title-font" id="resName">유형 이름</h2>
       <p class="result-tagline" id="resTagline">한 줄 요약</p>
+    </div>
+
+    <div class="pdf-panel locked" id="pdfPanel">
+      <span class="pdf-panel-badge" id="pdfPanelBadge">🎁 전원 즉시 혜택</span>
+      <h3 class="pdf-panel-title" id="pdfPanelTitle">내 유형 맞춤 체크리스트 PDF</h3>
+      <p class="pdf-panel-desc" id="pdfPanelDesc">이메일을 남기면 이 유형에 맞는 체크리스트 PDF를 바로 받을 수 있어요.</p>
+      <div class="pdf-actions" id="pdfActions">
+        <a class="btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📄 새 창에서 열기</a>
+        <a class="btn-secondary" id="pdfSaveBtn" href="#" download>⬇️ PDF 저장</a>
+      </div>
+      <button type="button" class="btn-secondary hidden" id="pdfEmailBtn" style="margin-top:10px;">✉️ 이메일 남기고 PDF 받기</button>
+      <p class="pdf-panel-note" id="pdfPanelNote"></p>
     </div>
 
     <div class="axis-card">
@@ -987,7 +1121,7 @@
     <button type="button" class="btn-secondary" id="restartBtn" style="margin-top:12px;">🩺 나도 새로운 테스트 시작하기</button>
 
     <div class="privacy-footer">
-      입력하신 정보는 추첨 및 무료 맞춤 건강·보장 리포트 안내·상담 목적으로만 활용되며, 수집일로부터 1년 보관 후(또는 철회 요청 시 즉시) 안전하게 파기됩니다.
+      입력하신 정보는 맞춤 체크리스트 PDF 제공, 추첨 및 무료 맞춤 건강·보장 리포트 안내·상담 목적으로만 활용되며, 수집일로부터 1년 보관 후(또는 철회 요청 시 즉시) 안전하게 파기됩니다.
     </div>
   </section>
 </div>
@@ -1145,6 +1279,65 @@
   let qIndex = 0;
   const answers = [];
   let currentResult = null;
+
+  // 유형 → 맞춤 체크리스트 PDF (index.html과 pdfs/ 폴더의 4개 파일을 연결)
+  const PDF_GROUPS = {
+    A: { file: 'pdfs/fatigue-care.pdf', label: '에너지 · 만성피로 회복', types: ['EPCH', 'ERCH', 'IPFH', 'IRCH'] },
+    B: { file: 'pdfs/sleep-stress.pdf', label: '수면 · 스트레스 · 멘탈 케어', types: ['EPFH', 'ERFH', 'IPCH', 'IRFH'] },
+    C: { file: 'pdfs/diet-metabolism.pdf', label: '대사 · 식습관 · 생활습관 교정', types: ['EPCS', 'ERCS', 'IPCS', 'IRCS'] },
+    D: { file: 'pdfs/preventive-check.pdf', label: '갓생 유지 · 정기검진 · 예방 관리', types: ['EPFS', 'ERFS', 'IPFS', 'IRFS'] }
+  };
+
+  function pdfGroupFor(code) {
+    const keys = Object.keys(PDF_GROUPS);
+    for (let i = 0; i < keys.length; i += 1) {
+      const g = PDF_GROUPS[keys[i]];
+      if (g.types.indexOf(code) !== -1) return { key: keys[i], file: g.file, label: g.label };
+    }
+    return { key: 'D', file: PDF_GROUPS.D.file, label: PDF_GROUPS.D.label };
+  }
+
+  function isValidEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v || '');
+  }
+
+  function updatePdfPanel(lead) {
+    const panel = $('pdfPanel');
+    if (!panel || !lead) return;
+    // 지인 공유 링크로 본 결과에는 신청 카드를 노출하지 않는다.
+    if (lead.id === 'shared') {
+      panel.classList.add('hidden');
+      return;
+    }
+    panel.classList.remove('hidden');
+
+    const grp = pdfGroupFor(lead.mbti);
+    const fileName = grp.file.split('/').pop();
+    const unlocked = isValidEmail(lead.email);
+    const actions = $('pdfActions');
+    const emailBtn = $('pdfEmailBtn');
+
+    if (unlocked) {
+      panel.classList.remove('locked');
+      $('pdfPanelBadge').textContent = '🎁 신청한 혜택 · 준비 완료';
+      $('pdfPanelTitle').textContent = '내 유형 맞춤 체크리스트 PDF가 준비됐어요';
+      $('pdfPanelDesc').innerHTML = `<strong>GROUP ${grp.key} · ${grp.label}</strong> 체크리스트 (A4 2페이지)를 지금 바로 내려받아 인쇄해 체크해 보세요.`;
+      $('pdfOpenBtn').href = grp.file;
+      $('pdfSaveBtn').href = grp.file;
+      $('pdfSaveBtn').setAttribute('download', fileName);
+      actions.classList.remove('hidden');
+      emailBtn.classList.add('hidden');
+      $('pdfPanelNote').textContent = `파일명: ${fileName} · 휴대폰은 'PDF 저장'을 누르면 파일 앱에 저장돼요.`;
+    } else {
+      panel.classList.add('locked');
+      $('pdfPanelBadge').textContent = '📄 맞춤 체크리스트';
+      $('pdfPanelTitle').textContent = `GROUP ${grp.key} · ${grp.label} 체크리스트`;
+      $('pdfPanelDesc').textContent = '이메일을 남기면 이 유형의 맞춤 체크리스트 PDF를 바로 받을 수 있어요. 입력한 메일로 영업·스팸 전화는 하지 않습니다.';
+      actions.classList.add('hidden');
+      emailBtn.classList.remove('hidden');
+      $('pdfPanelNote').textContent = '선택 입력이에요. 결과는 지금 화면 그대로 볼 수 있습니다.';
+    }
+  }
 
   const $ = id => document.getElementById(id);
   const views = ['viewIntro', 'viewQuiz', 'viewForm', 'viewResult', 'viewAdmin'];
@@ -1412,6 +1605,7 @@
     $('shareImgWrap').classList.add('hidden');
     $('shareBoxWrap').classList.add('hidden');
     currentResult = { lead, info, counts };
+    updatePdfPanel(lead);
     showView('viewResult');
   }
 
@@ -1747,6 +1941,18 @@
     } catch (e) {
       showCopyBox(text);
       showToast('아래 문구를 꾹 눌러 복사해 주세요');
+    }
+  });
+
+  // 이메일 미입력 상태에서 결과를 본 경우: 이메일을 남기러 폼으로 돌아간다.
+  $('pdfEmailBtn').addEventListener('click', () => {
+    showView('viewForm');
+    const el = $('inputEmail');
+    if (el) {
+      setTimeout(() => {
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); } catch (e) {}
+        showToast('이메일을 남기면 PDF가 바로 열려요');
+      }, 260);
     }
   });
 
