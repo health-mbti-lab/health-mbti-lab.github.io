@@ -248,7 +248,7 @@
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark">🧪</span>
+      <span class="brand-mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10 3v5.2L5.4 17a2.6 2.6 0 0 0 2.3 3.9h8.6a2.6 2.6 0 0 0 2.3-3.9L14 8.2V3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.4 14.5h9.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
       <span>건강 및 자산관리 연구소<small>HEALTH &amp; ASSET LAB</small></span>
     </div>
     <span class="lab-tag" id="topTag">LAB REPORT 02</span>
@@ -1096,14 +1096,19 @@
   }
   $('shareTestLinkBtn').addEventListener('click', async function(){
     var text = shareText();
-    if (navigator.share){
+    if (navigator.maxTouchPoints > 0 && navigator.share){
       try { await navigator.share({ title: '건강·자산관리 MBTI 정밀 진단', text: text }); return; }
       catch(e){ if (e && e.name === 'AbortError') return; }
     }
     $('shareBoxText').value = text;
     $('shareBoxWrap').classList.remove('hidden');
-    $('shareBoxText').focus(); $('shareBoxText').select();
-    showToast('공유 창이 안 열리면 아래 문구를 복사해 주세요');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('테스트 링크를 복사했어요');
+    } catch (e) {
+      $('shareBoxText').focus(); $('shareBoxText').select();
+      showToast('아래 문구를 길게 눌러 복사해 주세요');
+    }
   });
 
   $('shareCardImgBtn').addEventListener('click', function(){
