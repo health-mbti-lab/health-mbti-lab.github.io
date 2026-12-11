@@ -422,7 +422,7 @@
       <div class="sec-title">맞춤 체크 포인트 <em>CARE &amp; COVER</em></div>
       <div id="resInsights"></div>
 
-      <div class="sec-title">내 유형 맞춤 체크리스트 <em>PDF</em></div>
+      <div class="sec-title" id="pdfSectionTitle">내 유형 맞춤 체크리스트 <em>PDF</em></div>
       <div class="pdf-panel locked" id="pdfPanel">
         <span class="pdf-badge" id="pdfPanelBadge">📄 맞춤 체크리스트</span>
         <p class="pdf-title" id="pdfPanelTitle">건강·자산 통합 체크리스트</p>
@@ -799,7 +799,7 @@
 
   function updatePdfPanel(lead, res){
     var panel = $('pdfPanel');
-    if (lead.id === 'shared'){ panel.classList.add('hidden'); return; }
+    if (lead.id === 'shared'){ panel.classList.add('hidden'); $('pdfSectionTitle').classList.add('hidden'); return; }
     panel.classList.remove('hidden');
 
     var grp = pdfGroupFor(res.scores);
@@ -937,18 +937,8 @@
     ctx.fillText('건강 ' + res.health + '점', 70, 321);
     ctx.fillText('자산 ' + res.asset + '점', 322, 321);
 
-    // radar
-    drawRadarCanvas(ctx, 210, 540, 120, res.scores);
-    ctx.fillStyle = '#5C7078';
-    ctx.font = 'bold 15px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('신체·피로', 210, 390);
-    ctx.textAlign = 'left';
-    ctx.fillText('식습관', 344, 546);
-    ctx.textAlign = 'center';
-    ctx.fillText('소비·저축', 210, 694);
-    ctx.textAlign = 'right';
-    ctx.fillText('보장·노후', 76, 546);
+    // radar (축 이름은 오른쪽 목록이 담당)
+    drawRadarCanvas(ctx, 200, 540, 118, res.scores);
 
     // axis numbers right side
     ctx.textAlign = 'left';
