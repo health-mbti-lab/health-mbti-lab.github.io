@@ -468,6 +468,7 @@
     © 2026 HEALTH &amp; ASSET LAB
   </footer>
 </div>
+<iframe name="gformSink" title="응답 전송" style="position:absolute;width:0;height:0;border:0;opacity:0" aria-hidden="true"></iframe>
 <div id="toast"></div>
 
 <script>
@@ -827,22 +828,31 @@
   function postToForm(lead, res){
     try{
       var e = GFORM.entity;
-      var p = new URLSearchParams();
-      p.append('entry.' + e.name, lead.name || '');
-      p.append('entry.' + e.age, lead.age || '');
-      p.append('entry.' + e.code, lead.code || '');
-      p.append('entry.' + e.health, String(res.health));
-      p.append('entry.' + e.asset, String(res.asset));
-      (lead.concerns || []).forEach(function(c){ p.append('entry.' + e.interests, c); });
-      if (lead.phone) p.append('entry.' + e.phone, lead.phone);
-      if (lead.email) p.append('entry.' + e.email, lead.email);
-      if (lead.referrer) p.append('entry.' + e.referrer, lead.referrer);
-      fetch(GFORM.base + '/formResponse', {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: p.toString()
-      }).catch(function(){});
+      var f = document.createElement('form');
+      f.method = 'POST';
+      f.action = GFORM.base + '/formResponse';
+      f.target = 'gformSink';
+      f.style.display = 'none';
+      function add(name, value){
+        if (value === undefined || value === null || value === '') return;
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'entry.' + name;
+        input.value = value;
+        f.appendChild(input);
+      }
+      add(e.name, lead.name);
+      add(e.age, lead.age);
+      add(e.code, lead.code);
+      add(e.health, String(res.health));
+      add(e.asset, String(res.asset));
+      (lead.concerns || []).forEach(function(c){ add(e.interests, c); });
+      add(e.phone, lead.phone);
+      add(e.email, lead.email);
+      add(e.referrer, lead.referrer);
+      document.body.appendChild(f);
+      f.submit();
+      setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 1500);
     } catch(err){}
   }
 
