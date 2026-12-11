@@ -453,6 +453,10 @@
         <div class="copybox hidden" id="shareBoxWrap">
           <textarea id="shareBoxText" rows="3" readonly></textarea>
         </div>
+        <div class="hidden" id="shareCardWrap" style="margin-top:12px">
+          <img id="shareCardPreview" alt="내 결과 카드" style="width:100%;border-radius:14px;border:1px solid var(--line);display:block">
+          <a id="downloadCardLink" class="btn btn-ghost" download style="margin-top:8px;display:block">⬇️ 이미지로 저장하기</a>
+        </div>
       </div>
 
       <div class="res-foot">
@@ -1116,10 +1120,17 @@
     if (!current) return;
     var dataUrl = buildCard(current.lead, current.info, current.res);
     var fname = 'health-asset-mbti-' + current.lead.code + '.png';
+    $('shareCardPreview').src = dataUrl;
+    $('downloadCardLink').href = dataUrl;
+    $('downloadCardLink').download = fname;
+    $('shareCardWrap').classList.remove('hidden');
+    $('shareCardWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
     var file = dataUrlToFile(dataUrl, fname);
-    if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })){
+    var canNativeShare = navigator.maxTouchPoints > 0 && file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] });
+    if (canNativeShare){
       navigator.share({ files: [file] }).catch(function(e){
-        if (e && e.name !== 'AbortError') showToast('이미지 공유가 안 되면 화면을 길게 눌러 저장해 주세요');
+        if (e && e.name !== 'AbortError') showToast('이미지를 저장한 뒤 공유해 주세요');
       });
       return;
     }
