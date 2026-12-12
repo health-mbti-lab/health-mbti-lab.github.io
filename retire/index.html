@@ -707,6 +707,8 @@
   var $ = function(id){ return document.getElementById(id); };
   var views = ['viewIntro','viewQuiz','viewForm','viewResult'];
   var qIndex = 0, answers = [], selectedAge = '', current = null;
+  var mascotImg = new Image();
+  mascotImg.src = 'assets/mascot.jpg';
 
   function showView(name){
     views.forEach(function(v){ $(v).classList.toggle('hidden', v !== name); });
@@ -1008,6 +1010,17 @@
 
     ctx.fillStyle = 'rgba(255,255,255,.1)';
     drawRoundRect(ctx, 52, 336, 600, 30, 10); ctx.fill();
+
+    // 든든이 캐릭터 (원형)
+    if (mascotImg && mascotImg.complete && mascotImg.naturalWidth){
+      var mR = 62, mCx = 592, mCy = 176;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(mCx, mCy, mR, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+      ctx.drawImage(mascotImg, mCx - mR, mCy - mR, mR * 2, mR * 2);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(mCx, mCy, mR, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 4; ctx.stroke();
+    }
 
     // radar
     drawRadarCanvas(ctx, 200, 560, 112, res.scores);
