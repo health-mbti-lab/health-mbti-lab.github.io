@@ -734,19 +734,19 @@
       return p[0].toFixed(1) + ',' + p[1].toFixed(1);
     }).join(' ');
     var labels = [
-      { i: 0, anchor: 'middle', dy: -14 },
+      { i: 0, anchor: 'middle', dy: -16 },
       { i: 1, anchor: 'start', dx: 8 },
-      { i: 2, anchor: 'middle', dy: 18 },
+      { i: 2, anchor: 'middle', dy: 20 },
       { i: 3, anchor: 'end', dx: -8 }
     ].map(function(l){
       var p = pt(l.i, 1);
-      return '<text x="' + (p[0] + (l.dx || 0)).toFixed(1) + '" y="' + (p[1] + (l.dy || 4)).toFixed(1) + '" text-anchor="' + l.anchor + '" font-size="10.5" font-weight="700" fill="var(--muted)">' + AXES[l.i].short + '</text>';
+      return '<text x="' + (p[0] + (l.dx || 0)).toFixed(1) + '" y="' + (p[1] + (l.dy || 4)).toFixed(1) + '" text-anchor="' + l.anchor + '" font-size="12" font-weight="700" fill="var(--muted)">' + AXES[l.i].short + '</text>';
     }).join('');
     var dots = scores.map(function(s, i){
       var p = pt(i, Math.max(0.06, s / 100));
       return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" fill="var(--teal)"/>';
     }).join('');
-    return '<svg viewBox="0 0 260 244" role="img" aria-label="4축 밸런스 차트">'
+    return '<svg viewBox="-40 0 340 244" role="img" aria-label="4축 밸런스 차트">'
       + rings + spokes
       + '<polygon points="' + poly + '" fill="rgba(17,141,128,.18)" stroke="var(--teal)" stroke-width="2"/>'
       + dots + labels + '</svg>';
