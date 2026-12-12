@@ -1010,6 +1010,11 @@
 
     ctx.fillStyle = 'rgba(255,255,255,.1)';
     drawRoundRect(ctx, 52, 336, 600, 30, 10); ctx.fill();
+    ctx.fillStyle = '#CFE6E4';
+    ctx.font = 'bold 15px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('GROUP ' + info.pdf.group + ' · ' + info.pdf.label, 352, 356);
+    ctx.textAlign = 'left';
 
     // 든든이 캐릭터 (원형)
     if (mascotImg && mascotImg.complete && mascotImg.naturalWidth){
