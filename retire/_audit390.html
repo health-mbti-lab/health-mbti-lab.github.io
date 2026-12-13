@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>390px audit</title>
+<style>
+  html,body{margin:0;padding:0;background:#d9dee0;display:flex;justify-content:center}
+  iframe{border:0;width:390px;background:#fff;display:block}
+</style>
+</head>
+<body>
+<iframe id="f" title="audit"></iframe>
+<script>
+  var p = new URLSearchParams(location.search);
+  var h = parseInt(p.get('h') || '1400', 10);
+  var f = document.getElementById('f');
+  f.style.height = h + 'px';
+  var src = './';
+  if (p.get('grade')){
+    src += '?r=' + encodeURIComponent(p.get('grade')) +
+           '&s=' + encodeURIComponent(p.get('s') || '70,70,70,70') +
+           '&n=' + encodeURIComponent(p.get('n') || '테스트');
+  }
+  f.src = src;
+</script>
+</body>
+</html>
