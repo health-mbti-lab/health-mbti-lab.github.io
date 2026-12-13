@@ -797,6 +797,59 @@
     gap: 10px;
   }
 
+  .openchat-panel {
+    border: 1.5px solid rgba(227, 165, 44, 0.45);
+    background: #FFFBE6;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .openchat-panel {
+      background: #2B2A18;
+      border-color: rgba(240, 190, 91, 0.4);
+    }
+  }
+
+  .openchat-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0 0 4px;
+  }
+
+  .openchat-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+    line-height: 1.5;
+  }
+
+  .openchat-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    background: #FEE500;
+    color: #191919;
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 14px 16px;
+    border-radius: 13px;
+    box-shadow: 0 6px 16px rgba(227, 165, 44, 0.3);
+  }
+
+  .openchat-btn:active {
+    transform: translateY(1px);
+  }
+
+  .openchat-note {
+    margin: 9px 0 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
   .toast {
     position: fixed;
     left: 50%;
@@ -1103,6 +1156,13 @@
       <img id="shareCardPreview" alt="건강 MBTI 결과 카드" style="width:100%; border-radius:14px; border:1px solid var(--border); margin-top:6px;">
       <a id="downloadCardLink" download="health-mbti-card.png" class="btn-secondary" style="display:block; text-decoration:none; margin-top:10px; padding:10px;">⬇️ 이미지로 저장하기</a>
       <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">이미지를 길게 눌러 저장할 수도 있어요.</div>
+    </div>
+
+    <div class="openchat-panel">
+      <div class="openchat-title">💬 결과 해설을 1:1로 듣고 싶다면</div>
+      <p class="openchat-desc">내 유형의 체크 포인트와 생활 관리법, 궁금한 점을 카카오 오픈채팅에서 편하게 물어보세요.</p>
+      <a class="openchat-btn" href="https://open.kakao.com/o/sJfAve1i" target="_blank" rel="noopener noreferrer">💬 카카오 오픈채팅으로 1:1 상담하기</a>
+      <p class="openchat-note">카카오톡 앱에서 열려요 · 영업·권유 전화 없음</p>
     </div>
 
     <div class="share-panel">
