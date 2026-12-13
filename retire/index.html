@@ -70,15 +70,16 @@
 
   /* intro */
   .hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .hero-top{position:relative;background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 58%,#1E6470 100%);color:#fff;padding:22px 22px 20px}
+  .hero-art{position:relative;aspect-ratio:1400/788;background:#F7E8D8;overflow:hidden}
+  .hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-art::after{content:'';position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,rgba(18,49,65,0) 0%,rgba(18,49,65,.55) 62%,rgba(18,49,65,.92) 100%);pointer-events:none}
+  .hero-top{position:relative;background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 58%,#1E6470 100%);color:#fff;padding:18px 22px 20px;margin-top:-2px}
   .hero-top::after{content:'';position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.06)}
   .hero-eyebrow{font-size:10px;letter-spacing:.2em;font-weight:700;color:#F2C97F;margin-bottom:10px}
   .hero-top h1{margin:0;font-size:26px;line-height:1.3;letter-spacing:-.02em;font-weight:800}
   .hero-top h1 span{color:#F6D38A}
   .slogan{margin:12px 0 0;font-size:12.5px;color:#CFE6E4;letter-spacing:.01em}
   .hero-body{padding:18px 20px 20px;display:flex;gap:14px;align-items:center}
-  .mascot-wrap{flex:0 0 104px;width:104px;height:104px;border-radius:50%;overflow:hidden;background:#F1F5F5;border:3px solid var(--surface);box-shadow:0 6px 18px rgba(18,33,43,.14)}
-  .mascot-wrap img{width:100%;height:100%;object-fit:cover;display:block}
   .hero-copy{flex:1;min-width:0}
   .hero-copy p{margin:0 0 8px;font-size:13.5px;color:var(--muted);line-height:1.6}
   .hero-copy strong{color:var(--ink)}
@@ -102,11 +103,11 @@
 
   .grade-preview{margin:14px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
   .grade-preview h3{margin:0 0 10px;font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:800}
-  .grade-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px dashed var(--line);font-size:12px}
+  .grade-row{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px dashed var(--line);font-size:12px}
   .grade-row:first-of-type{border-top:0}
-  .grade-row .age{flex:0 0 52px;font-weight:800;color:var(--sun);font-size:13px}
+  .grade-row .age{flex:0 0 46px;font-weight:800;color:var(--sun);font-size:13px}
   .grade-row .nm{color:var(--ink);font-weight:700}
-  .grade-row .em{font-size:14px}
+  .grade-row .em{flex:0 0 36px;width:36px;height:36px;border-radius:11px;object-fit:cover;display:block;background:#F7E8D8}
 
   .trust{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--gold-soft);border:1px solid rgba(227,165,44,.28)}
   .trust p{margin:0;font-size:11.5px;color:#6B5313;line-height:1.6}
@@ -160,15 +161,14 @@
   .mini-step i.on{background:var(--teal);width:18px;border-radius:3px}
 
   /* result */
-  .res-hero{position:relative;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 62%,#1E6470 100%);color:#fff;border-radius:var(--radius);padding:20px 20px 22px;overflow:hidden;box-shadow:var(--shadow)}
+  .res-hero{position:relative;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 62%,#1E6470 100%);color:#fff;border-radius:var(--radius);padding:10px 10px 0;overflow:hidden;box-shadow:var(--shadow)}
   .res-hero::after{content:'';position:absolute;right:-70px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06)}
-  .res-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-  .res-avatar{flex:0 0 64px;width:64px;height:64px;border-radius:50%;overflow:hidden;border:2.5px solid rgba(255,255,255,.85);background:#fff}
-  .res-avatar img{width:100%;height:100%;object-fit:cover}
-  .res-codebox{flex:1;min-width:0}
+  .res-art{position:relative;z-index:1;border-radius:16px;overflow:hidden;background:#F7E8D8;aspect-ratio:1/1;max-height:300px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+  .res-art img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+  .res-body{position:relative;z-index:1;padding:14px 10px 20px}
   .res-code{font-size:10.5px;letter-spacing:.18em;color:#F2C97F;font-weight:800}
-  .res-name{font-size:19px;font-weight:800;line-height:1.3;margin:2px 0 0}
-  .age-badge{margin:16px 0 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+  .res-name{font-size:21px;font-weight:800;line-height:1.3;margin:3px 0 0;letter-spacing:-.01em}
+  .age-badge{margin:12px 0 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
   .age-num{flex:0 0 auto;display:flex;align-items:baseline;gap:2px;color:#F6D38A}
   .age-num b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em}
   .age-num span{font-size:16px;font-weight:800}
@@ -279,13 +279,15 @@
     <!-- ============ INTRO ============ -->
     <section id="viewIntro">
       <div class="hero">
+        <div class="hero-art">
+          <img src="assets/retire-hero.jpg" width="1400" height="788" alt="든든이와 젤리 4총사가 수영장 튜브 위에서 노트북과 커피·주스로 일하며 여유를 즐기는 모습">
+        </div>
         <div class="hero-top">
           <div class="hero-eyebrow">3RD LAB REPORT · RETIREMENT AGE</div>
           <h1>내 인생 2막은<br><span>몇 살에</span> 시작될까?</h1>
           <p class="slogan">“정확한 진단이 명쾌한 솔루션을 만듭니다”</p>
         </div>
         <div class="hero-body">
-          <div class="mascot-wrap"><img src="assets/mascot.jpg" alt="건강 및 자산관리 연구소 마스코트 든든이"></div>
           <div class="hero-copy">
             <p>건강·저축·연금·보장 <strong>4축 16문항 · 약 2분</strong>이면 내 <strong>예상 퇴직 나이</strong>와 4축 밸런스가 나옵니다.</p>
             <div class="meta-chips"><span>16문항</span><span>약 2분</span><span>무료</span></div>
@@ -309,12 +311,12 @@
 
       <div class="grade-preview">
         <h3>결과는 이렇게 나옵니다</h3>
-        <div class="grade-row"><span class="age">55세</span><span class="em">🏖️</span><span class="nm">자유의 조기퇴직러</span></div>
-        <div class="grade-row"><span class="age">62세</span><span class="em">🎓</span><span class="nm">정년 맞춤 모범생</span></div>
-        <div class="grade-row"><span class="age">68세</span><span class="em">🔥</span><span class="nm">아직 현역 열정러</span></div>
-        <div class="grade-row"><span class="age">75세</span><span class="em">🛵</span><span class="nm">반퇴(반은 퇴직) 투잡러</span></div>
-        <div class="grade-row"><span class="age">88세</span><span class="em">⏳</span><span class="nm">은퇴 유예 시니어</span></div>
-        <div class="grade-row"><span class="age">108세</span><span class="em">🏆</span><span class="nm">평생 현역 레전드</span></div>
+        <div class="grade-row"><img class="em" src="assets/retire-55-t.jpg" width="36" height="36" alt="" loading="lazy"><span class="age">55세</span><span class="nm">자유의 조기퇴직러</span></div>
+        <div class="grade-row"><img class="em" src="assets/retire-62-t.jpg" width="36" height="36" alt="" loading="lazy"><span class="age">62세</span><span class="nm">정년 맞춤 모범생</span></div>
+        <div class="grade-row"><img class="em" src="assets/retire-68-t.jpg" width="36" height="36" alt="" loading="lazy"><span class="age">68세</span><span class="nm">아직 현역 열정러</span></div>
+        <div class="grade-row"><img class="em" src="assets/retire-75-t.jpg" width="36" height="36" alt="" loading="lazy"><span class="age">75세</span><span class="nm">반퇴(반은 퇴직) 투잡러</span></div>
+        <div class="grade-row"><img class="em" src="assets/retire-88-t.jpg" width="36" height="36" alt="" loading="lazy"><span class="age">88세</span><span class="nm">은퇴 유예 시니어</span></div>
+        <div class="grade-row"><img class="em" src="assets/retire-108-t.jpg" width="36" height="36" alt="" loading="lazy"><span class="age">108세</span><span class="nm">평생 현역 레전드</span></div>
       </div>
 
       <div class="trust">
@@ -413,21 +415,19 @@
     <!-- ============ RESULT ============ -->
     <section id="viewResult" class="hidden">
       <div class="res-hero">
-        <div class="res-top">
-          <div class="res-avatar"><img src="assets/mascot.jpg" alt="든든이"></div>
-          <div class="res-codebox">
-            <div class="res-code" id="resCode">REPORT 03</div>
-            <div class="res-name" id="resName">아직 현역 열정러</div>
+        <div class="res-art"><img id="resArt" src="assets/retire-68.jpg" width="800" height="800" alt="아직 현역 열정러 일러스트"></div>
+        <div class="res-body">
+          <div class="res-code" id="resCode">REPORT 03</div>
+          <div class="res-name" id="resName">아직 현역 열정러</div>
+          <div class="age-badge">
+            <div>
+              <div class="age-label">예상 퇴직 나이</div>
+              <div class="age-num"><b id="resAge">68</b><span>세</span></div>
+            </div>
+            <div class="age-emoji" id="resEmoji">🔥</div>
           </div>
+          <p class="res-tag" id="resTagline"></p>
         </div>
-        <div class="age-badge">
-          <div>
-            <div class="age-label">예상 퇴직 나이</div>
-            <div class="age-num"><b id="resAge">68</b><span>세</span></div>
-          </div>
-          <div class="age-emoji" id="resEmoji">🔥</div>
-        </div>
-        <p class="res-tag" id="resTagline"></p>
       </div>
 
       <div class="mini-scores" id="miniScores"></div>
@@ -722,8 +722,22 @@
   var $ = function(id){ return document.getElementById(id); };
   var views = ['viewIntro','viewQuiz','viewForm','viewResult'];
   var qIndex = 0, answers = [], selectedAge = '', current = null;
-  var mascotImg = new Image();
-  mascotImg.src = 'assets/mascot.jpg';
+  var ART = {};
+  [55, 62, 68, 75, 88, 108].forEach(function(n){
+    var im = new Image();
+    im.src = 'assets/retire-' + n + '.jpg';
+    ART[n] = im;
+  });
+  function ensureArt(info){
+    return new Promise(function(resolve){
+      var im = ART[info.age];
+      if (!im){ resolve(null); return; }
+      if (im.complete && im.naturalWidth){ resolve(im); return; }
+      im.addEventListener('load', function(){ resolve(im); });
+      im.addEventListener('error', function(){ resolve(null); });
+      setTimeout(function(){ resolve(im.naturalWidth ? im : null); }, 6000);
+    });
+  }
 
   function showView(name){
     views.forEach(function(v){ $(v).classList.toggle('hidden', v !== name); });
@@ -833,6 +847,10 @@
     var s = res.scores;
     $('resCode').textContent = 'REPORT 03 · ' + info.pdf.group;
     $('resName').textContent = info.name;
+    var artEl = $('resArt');
+    var artSrc = 'assets/retire-' + info.age + '.jpg';
+    if (artEl.getAttribute('src') !== artSrc) artEl.setAttribute('src', artSrc);
+    artEl.alt = '예상 퇴직 나이 ' + info.age + '세 · ' + info.name + ' 캐릭터 일러스트';
     $('resAge').textContent = info.age;
     $('resEmoji').textContent = info.emoji;
     $('resTagline').textContent = info.tag;
@@ -983,112 +1001,133 @@
     return t + '…';
   }
 
-  function buildCard(lead, info, res){
-    var W = 720, H = 1060;
+  var CARD_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+
+  function wrapLines(ctx, text, maxWidth, maxLines){
+    var words = String(text).split(' ');
+    var lines = [], line = '';
+    for (var i = 0; i < words.length; i += 1){
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxWidth && line){
+        lines.push(line);
+        line = words[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    if (lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      lines[maxLines - 1] = fitText(ctx, lines[maxLines - 1] + '…', maxWidth);
+    }
+    return lines;
+  }
+
+  function buildCard(lead, info, res, art){
+    var W = 720, H = 1200;
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
     ctx.fillStyle = '#F4F8F9'; ctx.fillRect(0, 0, W, H);
 
-    var grad = ctx.createLinearGradient(0, 0, W, 380);
-    grad.addColorStop(0, '#122F3E'); grad.addColorStop(0.6, '#1B4B5A'); grad.addColorStop(1, '#1E6470');
-    ctx.fillStyle = grad;
-    drawRoundRect(ctx, 24, 24, W - 48, 356, 26); ctx.fill();
+    /* 1) 큰 캐릭터 일러스트 (상단) */
+    ctx.save();
+    drawRoundRect(ctx, 24, 24, W - 48, 330, 30); ctx.clip();
+    if (art && art.naturalWidth){
+      var bw = W - 48, bh = 330;
+      var sc = Math.max(bw / art.naturalWidth, bh / art.naturalHeight);
+      var dw = art.naturalWidth * sc, dh = art.naturalHeight * sc;
+      ctx.drawImage(art, 24 + (bw - dw) / 2, 24 + (bh - dh) / 2, dw, dh);
+    } else {
+      ctx.fillStyle = '#F7E8D8'; ctx.fillRect(24, 24, W - 48, 330);
+    }
+    ctx.restore();
 
+    /* 2) 네이비 정보 패널 */
+    var ng = ctx.createLinearGradient(24, 366, W, 716);
+    ng.addColorStop(0, '#122F3E'); ng.addColorStop(0.6, '#1B4B5A'); ng.addColorStop(1, '#1E6470');
+    ctx.fillStyle = ng;
+    drawRoundRect(ctx, 24, 366, W - 48, 350, 30); ctx.fill();
+
+    ctx.textAlign = 'left';
     ctx.fillStyle = '#F2C97F';
-    ctx.font = 'bold 16px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText('HEALTH & ASSET LAB · REPORT 03', 52, 66);
-
-    ctx.fillStyle = 'rgba(255,255,255,.14)';
-    drawRoundRect(ctx, 52, 88, 250, 42, 21); ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 20px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('예상 퇴직 나이', 177, 116);
-    ctx.textAlign = 'left';
+    ctx.font = 'bold 15px ' + CARD_FONT;
+    ctx.fillText('HEALTH & ASSET LAB · REPORT 03 · GROUP ' + info.pdf.group, 52, 404);
 
     ctx.fillStyle = '#F6D38A';
-    ctx.font = 'bold 84px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText(String(info.age), 50, 236);
+    ctx.font = 'bold 90px ' + CARD_FONT;
+    ctx.fillText(String(info.age), 48, 502);
     var ageW = ctx.measureText(String(info.age)).width;
-    ctx.font = 'bold 30px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText('세', 56 + ageW, 236);
+    ctx.font = 'bold 30px ' + CARD_FONT;
+    ctx.fillText('세', 56 + ageW, 502);
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 30px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText(fitText(ctx, info.emoji + ' ' + info.name, 600), 52, 286);
+    ctx.font = 'bold 29px ' + CARD_FONT;
+    ctx.fillText(fitText(ctx, info.name, 600), 52, 556);
 
     ctx.fillStyle = '#CFE6E4';
-    ctx.font = '17px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText(fitText(ctx, lead.name + '님의 4축 평균 ' + res.total + '점', 600), 52, 320);
+    ctx.font = '16px ' + CARD_FONT;
+    ctx.fillText(fitText(ctx, lead.name + '님의 4축 평균 ' + res.total + '점', 600), 52, 590);
 
-    ctx.fillStyle = 'rgba(255,255,255,.1)';
-    drawRoundRect(ctx, 52, 336, 600, 30, 10); ctx.fill();
-    ctx.fillStyle = '#CFE6E4';
-    ctx.font = 'bold 15px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('GROUP ' + info.pdf.group + ' · ' + info.pdf.label, 352, 356);
-    ctx.textAlign = 'left';
+    ctx.font = '15px ' + CARD_FONT;
+    var tagLines = wrapLines(ctx, info.tag, 612, 2);
+    tagLines.forEach(function(line, i){ ctx.fillText(line, 52, 626 + i * 25); });
 
-    // 든든이 캐릭터 (원형)
-    if (mascotImg && mascotImg.complete && mascotImg.naturalWidth){
-      var mR = 62, mCx = 592, mCy = 176;
-      ctx.save();
-      ctx.beginPath(); ctx.arc(mCx, mCy, mR, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
-      ctx.drawImage(mascotImg, mCx - mR, mCy - mR, mR * 2, mR * 2);
-      ctx.restore();
-      ctx.beginPath(); ctx.arc(mCx, mCy, mR, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 4; ctx.stroke();
-    }
+    /* 3) 레이더 + 4축 점수 */
+    ctx.fillStyle = '#5C7078';
+    ctx.font = 'bold 14px ' + CARD_FONT;
+    ctx.fillText('4축 밸런스 · LAB CHART', 52, 754);
 
-    // radar
-    drawRadarCanvas(ctx, 200, 560, 112, res.scores);
+    drawRadarCanvas(ctx, 190, 862, 96, res.scores);
 
-    var ys = [450, 514, 578, 642];
+    var ys = [778, 834, 890, 946];
     AXES.forEach(function(a, i){
       ctx.textAlign = 'left';
       ctx.fillStyle = '#12212B';
-      ctx.font = 'bold 19px -apple-system, "Apple SD Gothic Neo", sans-serif';
-      ctx.fillText(a.short, 400, ys[i]);
-      ctx.fillStyle = '#118D80';
-      ctx.font = 'bold 21px -apple-system, "Apple SD Gothic Neo", sans-serif';
-      ctx.fillText(String(res.scores[i]), 600, ys[i]);
+      ctx.font = 'bold 18px ' + CARD_FONT;
+      ctx.fillText(a.short, 396, ys[i]);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = res.scores[i] < 50 ? '#DE5B3E' : '#118D80';
+      ctx.font = 'bold 21px ' + CARD_FONT;
+      ctx.fillText(String(res.scores[i]), 684, ys[i]);
+      ctx.textAlign = 'left';
       ctx.fillStyle = '#E4EEEF';
-      drawRoundRect(ctx, 400, ys[i] + 12, 220, 8, 4); ctx.fill();
-      ctx.fillStyle = '#118D80';
-      drawRoundRect(ctx, 400, ys[i] + 12, 220 * res.scores[i] / 100, 8, 4); ctx.fill();
+      drawRoundRect(ctx, 396, ys[i] + 11, 288, 8, 4); ctx.fill();
+      ctx.fillStyle = res.scores[i] < 50 ? '#DE5B3E' : '#118D80';
+      drawRoundRect(ctx, 396, ys[i] + 11, 288 * Math.max(4, res.scores[i]) / 100, 8, 4); ctx.fill();
     });
 
-    // footer
+    /* 4) 하단 조언 · 링크 */
     ctx.fillStyle = '#FFFFFF';
-    drawRoundRect(ctx, 24, 744, W - 48, 252, 26); ctx.fill();
+    drawRoundRect(ctx, 24, 976, W - 48, 200, 30); ctx.fill();
     ctx.strokeStyle = '#DCE6E8'; ctx.lineWidth = 2;
-    drawRoundRect(ctx, 24, 744, W - 48, 252, 26); ctx.stroke();
+    drawRoundRect(ctx, 24, 976, W - 48, 200, 30); ctx.stroke();
 
+    ctx.textAlign = 'left';
     ctx.fillStyle = '#118D80';
-    ctx.font = 'bold 18px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText('💡 핵심 한 줄 조언', 52, 788);
+    ctx.font = 'bold 16px ' + CARD_FONT;
+    ctx.fillText('핵심 한 줄 조언', 52, 1018);
+
     ctx.fillStyle = '#12212B';
-    ctx.font = 'bold 21px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText(fitText(ctx, info.adviceTitle, 600), 52, 824);
+    ctx.font = 'bold 21px ' + CARD_FONT;
+    ctx.fillText(fitText(ctx, info.adviceTitle, 600), 52, 1052);
 
     ctx.fillStyle = '#5C7078';
-    ctx.font = '17px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText('4축 16문항 · 건강 체력 / 저축·고정지출 / 연금·노후자산 / 보장·비상금', 52, 862);
-    ctx.fillText('정확한 진단이 명쾌한 솔루션을 만듭니다', 52, 892);
+    ctx.font = '15px ' + CARD_FONT;
+    ctx.fillText('4축 16문항 · 건강 체력 / 저축·고정지출 / 연금·노후자산 / 보장·비상금', 52, 1084);
 
     ctx.fillStyle = '#E3A52C';
-    drawRoundRect(ctx, 52, 916, 316, 44, 12); ctx.fill();
+    drawRoundRect(ctx, 52, 1100, 300, 42, 12); ctx.fill();
     ctx.fillStyle = '#231802';
-    ctx.font = 'bold 17px -apple-system, "Apple SD Gothic Neo", sans-serif';
+    ctx.font = 'bold 16px ' + CARD_FONT;
     ctx.textAlign = 'center';
-    ctx.fillText('내 퇴직 나이도 확인해 보세요', 210, 944);
+    ctx.fillText('내 퇴직 나이도 확인해 보세요', 202, 1127);
+    ctx.textAlign = 'left';
 
-    ctx.textAlign = 'center';
     ctx.fillStyle = '#8A9AA0';
-    ctx.font = '15px -apple-system, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText(SHARE_URL.replace(/^https?:\/\//, ''), 360, 1026);
+    ctx.font = '15px ' + CARD_FONT;
+    ctx.fillText(SHARE_URL.replace(/^https?:\/\//, ''), 372, 1127);
+    ctx.fillText('건강 및 자산관리 연구소', 52, 1162);
 
     return cv.toDataURL('image/png');
   }
@@ -1230,9 +1269,10 @@
     }
   });
 
-  $('shareCardImgBtn').addEventListener('click', function(){
+  $('shareCardImgBtn').addEventListener('click', async function(){
     if (!current) return;
-    var dataUrl = buildCard(current.lead, current.info, current.res);
+    var art = await ensureArt(current.info);
+    var dataUrl = buildCard(current.lead, current.info, current.res, art);
     var fname = 'retire-age-' + current.res.grade + '.png';
     $('shareCardPreview').src = dataUrl;
     $('downloadCardLink').href = dataUrl;
