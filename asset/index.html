@@ -169,6 +169,7 @@
   .perk-txt strong{color:#F8E1AC}
   .perk-note{position:relative;margin:0;padding-top:9px;border-top:1px dashed rgba(240,190,91,.38);
     font-size:10.6px;line-height:1.5;color:#B7D2C9;font-weight:600}
+  .field-hint{font-size:10.8px;line-height:1.5;color:var(--muted);margin:5px 2px 0}
   .consent{display:flex;gap:10px;align-items:flex-start;background:var(--surface-soft);border-radius:14px;padding:13px;margin:4px 0 14px;font-size:11px;color:var(--muted);line-height:1.6}
   .consent input{margin:2px 0 0;flex:0 0 18px;width:18px;height:18px;accent-color:var(--teal)}
   .consent b{color:var(--ink);font-size:11.5px}
@@ -383,7 +384,7 @@
             </li>
             <li>
               <span class="perk-no">2</span>
-              <span class="perk-txt"><b>VIP·기업 컨설팅 전문가 1:1 무료 리포트</b>연락처 남기면 맞춤 리모델링·노후 상담 신청</span>
+              <span class="perk-txt"><b>VIP·기업 컨설팅 전문가 1:1 무료 리포트</b>연락처 남기면 1:1 맞춤 상담 신청</span>
             </li>
           </ul>
           <p class="perk-note">※ 선택 입력이며, 미입력 시에도 결과는 바로 확인됩니다. 영업·권유 전화는 하지 않습니다.</p>
@@ -391,11 +392,13 @@
         <div class="field">
           <label for="inputEmail">이메일 <span>(선택 · 체크리스트 PDF)</span></label>
           <input class="input" id="inputEmail" type="email" inputmode="email" maxlength="60" placeholder="example@email.com" autocomplete="email">
+          <p class="field-hint">결과 화면에서 건강·자산 통합 체크리스트 PDF를 바로 내려받을 수 있어요.</p>
         </div>
 
         <div class="field">
           <label for="inputPhone">연락처 <span>(선택 · 1:1 리포트 응모)</span></label>
           <input class="input" id="inputPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+          <p class="field-hint">입력하면 추첨으로 1:1 무료 맞춤 리모델링·노후 리포트 상담에 응모됩니다. 영업·권유 전화는 하지 않습니다.</p>
         </div>
 
         <div class="field" style="margin-bottom:0">
