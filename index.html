@@ -433,6 +433,130 @@
     background: var(--accent);
   }
 
+  /* 혜택 CTA 배너 (연락처·이메일 입력 유도) */
+  .perk {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 15px 16px 13px;
+    margin: 6px 0 16px;
+    background: linear-gradient(152deg, #0B352D 0%, #12604F 52%, #0D4A3E 100%);
+    border: 1.5px solid rgba(233, 196, 122, 0.85);
+    box-shadow: 0 10px 24px rgba(11, 53, 45, 0.22), 0 0 0 4px rgba(233, 196, 122, 0.10);
+    color: #F4FBF8;
+  }
+
+  .perk::after {
+    content: '';
+    position: absolute;
+    right: -46px;
+    top: -58px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(233, 196, 122, 0.30), rgba(233, 196, 122, 0) 68%);
+    pointer-events: none;
+  }
+
+  .perk-ribbon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.8px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #3B2A05;
+    background: linear-gradient(135deg, #F8E4B4, #E9C47A);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .perk-title {
+    position: relative;
+    margin: 9px 0 10px;
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  .perk-title em {
+    font-style: normal;
+    color: #F6DDA6;
+  }
+
+  .perk-list {
+    position: relative;
+    list-style: none;
+    margin: 0 0 10px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .perk-list li {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+  }
+
+  .perk-no {
+    flex: 0 0 19px;
+    width: 19px;
+    height: 19px;
+    margin-top: 1px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #123A2F;
+    background: linear-gradient(135deg, #F9E7BD, #E4BC70);
+  }
+
+  .perk-txt {
+    font-size: 12.4px;
+    line-height: 1.45;
+    color: #D6EAE4;
+  }
+
+  .perk-txt b {
+    display: block;
+    font-size: 12.9px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .perk-txt strong {
+    color: #F6DDA6;
+  }
+
+  .perk-tag {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(233, 196, 122, 0.75);
+    font-size: 9.8px;
+    font-weight: 800;
+    color: #F6DDA6;
+    vertical-align: 1px;
+    white-space: nowrap;
+  }
+
+  .perk-note {
+    position: relative;
+    margin: 0;
+    padding-top: 9px;
+    border-top: 1px dashed rgba(233, 196, 122, 0.38);
+    font-size: 10.8px;
+    line-height: 1.5;
+    color: #BBD3CB;
+    font-weight: 600;
+  }
+
   .field-hint {
     font-size: 11.8px;
     line-height: 1.5;
@@ -1053,15 +1177,20 @@
       </div>
     </div>
 
-    <div class="benefit-stack">
-      <div class="benefit-card benefit-card--now">
-        <span class="benefit-badge">🎁 전원 즉시 혜택 · 이메일만 입력</span>
-        <p class="benefit-desc">이메일만 적어 주시면 제출 직후 <strong>내 유형 맞춤 건강 체크리스트 PDF</strong>를 바로 내려받을 수 있어요.<span class="benefit-note">✅ 영업·스팸 전화 절대 없음 · 안내용 메일로만 사용해요</span></p>
-      </div>
-      <div class="benefit-card benefit-card--raffle">
-        <span class="benefit-badge benefit-badge--raffle">🎟️ 추가 추첨 혜택 · 연락처까지 입력</span>
-        <p class="benefit-desc">연락처까지 남겨 주시면 <strong>전문 컨설턴트의 1:1 맞춤 건강·보장 리포트 상담</strong>에 자동 응모돼요. (추첨)<span class="benefit-note">두 항목 모두 선택 입력이에요. 미입력 시에도 결과는 바로 확인됩니다 😊</span></p>
-      </div>
+    <div class="perk">
+      <span class="perk-ribbon">🎁 선택 입력 · 제출하면 바로</span>
+      <h3 class="perk-title">지금 연락처·이메일 남기면 <em>받는 혜택</em></h3>
+      <ul class="perk-list">
+        <li>
+          <span class="perk-no">1</span>
+          <span class="perk-txt"><b>내 유형 맞춤 건강 체크리스트 PDF</b>이메일만 남기면 <strong>즉시 다운로드</strong></span>
+        </li>
+        <li>
+          <span class="perk-no">2</span>
+          <span class="perk-txt"><b>VIP·기업 컨설팅 전문가 1:1 무료 리포트</b>연락처까지 남기면 맞춤 건강·보장 상담<span class="perk-tag">추첨</span></span>
+        </li>
+      </ul>
+      <p class="perk-note">※ 선택 입력이며, 미입력 시에도 결과는 바로 확인됩니다. 영업·권유 전화는 하지 않습니다.</p>
     </div>
 
     <div class="field">
