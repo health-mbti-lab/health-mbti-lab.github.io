@@ -1012,6 +1012,70 @@
     gap: 10px;
   }
 
+  /* 결과 최상단 공유 CTA */
+  .share-first {
+    border: 1.5px solid var(--primary);
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .share-first-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+  }
+
+  .share-first-title {
+    font-size: 18px;
+    margin: 0 0 4px;
+    word-break: keep-all;
+  }
+
+  .share-first-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .share-first-preview {
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .share-first-preview img {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  .share-first-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin: 8px 0 0;
+  }
+
+  .pdf-type-link {
+    display: block;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .openchat-panel {
     border: 1.5px solid rgba(227, 165, 44, 0.45);
     background: #FFFBE6;
@@ -1247,6 +1311,22 @@
       <p class="result-tagline" id="resTagline">한 줄 요약</p>
     </div>
 
+    <!-- 결과 최상단 공유 CTA: 연락처를 남기지 않아도 확산에 기여 -->
+    <div class="share-first" id="shareFirst">
+      <span class="share-first-badge">🎉 진단 완료</span>
+      <h3 class="share-first-title">내 결과 카드 공유하기</h3>
+      <p class="share-first-desc">연락처를 남기지 않아도 내 결과 카드를 만들어 바로 보낼 수 있어요.</p>
+      <div class="btn-stack">
+        <button type="button" class="btn-primary" id="topShareCardBtn">🖼️ 내 결과 카드 만들기 · 공유</button>
+        <button type="button" class="btn-secondary" id="topShareLinkBtn">🔗 테스트 링크 복사</button>
+      </div>
+      <div class="share-first-preview hidden" id="topShareCardWrap">
+        <img id="topShareCardPreview" alt="내 결과 카드">
+        <a id="topShareCardSave" class="btn-secondary" download style="display:block; margin-top:10px; text-align:center; text-decoration:none;">⬇️ 이미지로 저장하기</a>
+        <p class="share-first-hint">이미지를 길게 눌러 저장해도 돼요.</p>
+      </div>
+    </div>
+
     <!-- DB 수집 1) 이메일 1칸 → 체크리스트 PDF -->
     <div class="db-block" id="dbBlock">
       <div class="pdf-panel locked" id="pdfPanel">
@@ -1262,12 +1342,13 @@
           </label>
           <p class="err-msg hidden" id="dbEmailErr">이메일을 확인해 주세요.</p>
           <button type="button" class="btn-primary" id="dbEmailSubmit">체크리스트 PDF 즉시 받기</button>
-          <p class="db-hint">제출하면 PDF가 새 창에서 열리고, 아래에 저장 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
+          <p class="db-hint">제출하면 체크리스트 PDF가 바로 다운로드되고, 아래에 다시 받기 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
         </div>
         <div class="pdf-actions hidden" id="pdfActions">
-          <a class="btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📄 새 창에서 열기</a>
+          <a class="btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📥 체크리스트 PDF 바로 열기 / 다시 받기</a>
           <a class="btn-secondary" id="pdfSaveBtn" href="#" download>⬇️ PDF 저장</a>
         </div>
+        <a class="pdf-type-link hidden" id="pdfTypeLink" href="#" target="_blank" rel="noopener">내 유형 맞춤 체크리스트 PDF 보기 →</a>
         <details class="db-privacy">
           <summary>개인정보 수집·이용 안내</summary>
           <ul>
@@ -1372,6 +1453,9 @@
 (function() {
   const GFORM_KEY = 'health_mbti_gform';
   const DEFAULT_SHARE_URL = 'https://is.gd/Omqqnh'; // 단축 URL → https://health-mbti-lab.github.io/
+  // 이메일 1칸 제출 후 즉시 내려받는 무료 맞춤 체크리스트(5분 건강·자산 점검표, A4 2페이지)
+  const CHECKLIST_PDF = '/assets/health-asset-checklist.pdf';
+  const CHECKLIST_PDF_NAME = 'health-asset-checklist.pdf';
 
   // 채널 유입 추적: /go/ 허브와 채널 링크의 ?ch=yt·ig·tt·th·nb·nc 를 세션에 유지하고 폼에 [ch:xx]로 남긴다.
   const CH_KEY = 'hal_ch';
@@ -1567,30 +1651,53 @@
     panel.classList.remove('hidden');
 
     const grp = pdfGroupFor(lead.mbti);
-    const fileName = grp.file.split('/').pop();
     const unlocked = isValidEmail(lead.email);
     const form = $('dbEmailForm');
     const actions = $('pdfActions');
 
     if (unlocked) {
       panel.classList.remove('locked');
-      $('pdfPanelBadge').textContent = '🎁 신청 완료 · 준비됨';
-      $('pdfPanelTitle').textContent = '내 유형 맞춤 체크리스트 PDF';
-      $('pdfPanelDesc').innerHTML = `<strong>GROUP ${grp.key} · ${grp.label}</strong> 체크리스트 (A4 2페이지)를 지금 바로 내려받아 인쇄해 체크해 보세요.`;
-      $('pdfOpenBtn').href = grp.file;
-      $('pdfSaveBtn').href = grp.file;
-      $('pdfSaveBtn').setAttribute('download', fileName);
+      $('pdfPanelBadge').textContent = '✅ 신청 완료 · PDF 준비됨';
+      $('pdfPanelTitle').textContent = '체크리스트 PDF가 준비됐어요';
+      $('pdfPanelDesc').innerHTML = '지금 바로 <strong>체크리스트 PDF가 다운로드</strong>되며, 1:1 맞춤 리포트 추첨 안내는 입력하신 이메일로 전달됩니다.';
+      $('pdfOpenBtn').href = CHECKLIST_PDF;
+      $('pdfSaveBtn').href = CHECKLIST_PDF;
+      $('pdfSaveBtn').setAttribute('download', CHECKLIST_PDF_NAME);
+      const typeLink = $('pdfTypeLink');
+      if (typeLink) {
+        typeLink.href = grp.file;
+        typeLink.textContent = `내 유형 맞춤 체크리스트 PDF (GROUP ${grp.key} · ${grp.label}) 보기 →`;
+        typeLink.classList.remove('hidden');
+      }
       if (form) form.classList.add('hidden');
       actions.classList.remove('hidden');
-      $('pdfPanelNote').textContent = `파일명: ${fileName} · 휴대폰은 'PDF 저장'을 누르면 파일 앱에 저장돼요.`;
+      $('pdfPanelNote').textContent = `파일명: ${CHECKLIST_PDF_NAME} · 휴대폰은 ‘PDF 저장’을 누르면 파일 앱에 저장돼요.`;
     } else {
       panel.classList.add('locked');
       $('pdfPanelBadge').textContent = '🎁 이메일 1칸으로 즉시 받기';
-      $('pdfPanelTitle').textContent = '내 유형 맞춤 체크리스트 PDF';
-      $('pdfPanelDesc').textContent = '지금 보는 유형에 맞는 체크리스트 PDF(A4 2페이지)예요. 이메일 한 칸만 남기면 바로 내려받을 수 있어요.';
+      $('pdfPanelTitle').textContent = '무료 맞춤 체크리스트 PDF 2종';
+      $('pdfPanelDesc').innerHTML = '이메일 한 칸만 남기면 <strong>5분 건강·자산 점검표(A4 2페이지)</strong>가 바로 내려받아지고, 내 유형 맞춤 체크리스트도 함께 볼 수 있어요.';
       if (form) form.classList.remove('hidden');
       actions.classList.add('hidden');
+      const typeLink = $('pdfTypeLink');
+      if (typeLink) typeLink.classList.add('hidden');
       $('pdfPanelNote').textContent = '선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.';
+    }
+  }
+
+  // 브라우저 팝업 차단과 무관하게 내려받도록 download 속성 링크를 직접 누른다.
+  function triggerChecklistDownload() {
+    try {
+      const a = document.createElement('a');
+      a.href = CHECKLIST_PDF;
+      a.download = CHECKLIST_PDF_NAME;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return true;
+    } catch (e) {
+      return false;
     }
   }
 
@@ -1865,6 +1972,7 @@
     updatePdfPanel(lead);
     const db = $('dbBlock');
     if (db) db.classList.toggle('hidden', lead.id === 'shared');
+    if ($('shareFirst')) $('shareFirst').classList.toggle('hidden', lead.id === 'shared');
     $('vipPanel').classList.toggle('hidden', lead.id === 'shared');
     showView('viewResult');
   }
@@ -1917,7 +2025,7 @@
     if (el) el.classList.remove('invalid');
   }
 
-  // (a) 이메일 1칸 + 동의 → Google Form 전송 후 체크리스트 PDF 즉시 열기
+  // (a) 이메일 1칸 + 동의 → Google Form 전송 후 체크리스트 PDF 즉시 다운로드
   $('dbEmailSubmit').addEventListener('click', () => {
     const email = $('dbEmail').value.trim();
     if (!isValidEmail(email)) {
@@ -1939,9 +2047,8 @@
     }
     updatePdfPanel(lead);
 
-    const grp = pdfGroupFor(lead.mbti);
-    try { window.open(grp.file, '_blank'); } catch (e) {}
-    showToast('PDF가 열렸어요! 아래 저장 버튼으로 보관하세요');
+    triggerChecklistDownload();
+    showToast('체크리스트 PDF를 내려받았어요! 아래 버튼으로 다시 열 수 있어요');
   });
 
   // (b) VIP·기업 1:1 무료 리포트 추첨 (연락처·선택 입력)
@@ -2103,7 +2210,7 @@
     return canvas.toDataURL('image/png');
   }
 
-  $('shareCardImgBtn').addEventListener('click', async () => {
+  async function shareResultCard() {
     if (!currentResult) return;
     const { lead, info } = currentResult;
     const counts = currentResult.counts || calcMBTI().counts;
@@ -2113,9 +2220,20 @@
     $('downloadCardLink').href = dataUrl;
     $('downloadCardLink').download = fname;
     $('shareImgWrap').classList.remove('hidden');
+    // 상단 CTA에서도 같은 카드를 바로 보여 준다(공유 시트가 안 열리는 환경 대비)
+    if ($('topShareCardWrap')) {
+      $('topShareCardPreview').src = dataUrl;
+      $('topShareCardSave').href = dataUrl;
+      $('topShareCardSave').download = fname;
+      $('topShareCardWrap').classList.remove('hidden');
+    }
     const file = dataUrlToFile(dataUrl, fname);
-    tryShareImageOnly(file, dataUrl, fname);
-  });
+    return tryShareImageOnly(file, dataUrl, fname);
+  }
+
+  $('shareCardImgBtn').addEventListener('click', shareResultCard);
+  if ($('topShareCardBtn')) $('topShareCardBtn').addEventListener('click', shareResultCard);
+  if ($('topShareLinkBtn')) $('topShareLinkBtn').addEventListener('click', () => { $('copyTestLinkBtn').click(); });
 
   $('shareTestLinkBtn').addEventListener('click', async () => {
     const text = getTestLinkText();
@@ -2148,6 +2266,7 @@
     ['dbConsent', 'vipConsent'].forEach(id => { const el = $(id); if (el) el.checked = false; });
     if ($('vipForm')) $('vipForm').classList.remove('hidden');
     if ($('vipDone')) $('vipDone').classList.add('hidden');
+    if ($('topShareCardWrap')) $('topShareCardWrap').classList.add('hidden');
     clearDbError('dbEmailErr', 'dbEmail');
     clearDbError('vipErr', 'dbPhone');
     qIndex = 0;

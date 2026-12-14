@@ -273,6 +273,17 @@
   .share-panel p{margin:0 0 11px;font-size:11.5px;color:var(--muted);line-height:1.55}
   .share-actions{display:grid;gap:8px}
   .share-actions .btn{padding:13px;font-size:13.5px;border-radius:13px}
+
+  /* 결과 최상단 공유 CTA */
+  .share-first{background:var(--surface);border:1.6px solid var(--teal);border-radius:20px;padding:16px;margin:14px 0 0;box-shadow:var(--shadow)}
+  .share-first-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--teal-ink);background:var(--teal-soft);border-radius:999px;padding:4px 9px;margin-bottom:8px}
+  .share-first-title{margin:0 0 4px;font-size:16px;font-weight:800;word-break:keep-all}
+  .share-first-desc{margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .share-first .share-actions{grid-template-columns:1fr}
+  .share-first-preview{margin-top:12px;text-align:center}
+  .share-first-preview img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+  .share-first-hint{margin:8px 0 0;font-size:11px;color:var(--muted)}
+  .pdf-type-link{display:block;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--teal-ink);text-decoration:underline;text-underline-offset:2px}
   .copybox{margin-top:10px}
   .copybox textarea{width:100%;border:1.4px solid var(--line);border-radius:12px;background:var(--surface-soft);color:var(--ink);padding:11px;font-size:12px;font-family:inherit;resize:none}
 
@@ -386,6 +397,22 @@
         </div>
       </div>
 
+      <!-- 결과 최상단 공유 CTA: 연락처를 남기지 않아도 확산에 기여 -->
+      <div class="share-first" id="shareFirst">
+        <span class="share-first-badge">🎉 진단 완료</span>
+        <h4 class="share-first-title">내 결과 카드 공유하기</h4>
+        <p class="share-first-desc">연락처를 남기지 않아도 내 결과 카드를 만들어 바로 보낼 수 있어요.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" id="topShareCardBtn">🖼️ 내 결과 카드 만들기 · 공유</button>
+          <button type="button" class="btn btn-ghost" id="topShareLinkBtn">🔗 테스트 링크 복사</button>
+        </div>
+        <div class="share-first-preview hidden" id="topShareCardWrap">
+          <img id="topShareCardPreview" alt="내 결과 카드">
+          <a id="topShareCardSave" class="btn btn-ghost" download style="margin-top:10px;display:block">⬇️ 이미지로 저장하기</a>
+          <p class="share-first-hint">이미지를 길게 눌러 저장해도 돼요.</p>
+        </div>
+      </div>
+
       <div class="sec-title">4축 밸런스 <em>LAB CHART</em></div>
       <div class="radar-card">
         <div id="radarWrap"></div>
@@ -396,8 +423,8 @@
       <div class="db-block" id="dbBlock">
         <div class="pdf-panel locked" id="pdfPanel">
           <span class="pdf-badge" id="pdfPanelBadge">🎁 30초 입력으로 즉시 받기</span>
-          <p class="pdf-title" id="pdfPanelTitle">내 결과 맞춤 체크리스트 PDF</p>
-          <p class="pdf-desc" id="pdfPanelDesc">가장 보완이 필요한 영역에 맞춘 건강·자산 통합 체크리스트 PDF(A4 2페이지)예요. 이메일과 연령대만 고르면 바로 내려받을 수 있어요.</p>
+          <p class="pdf-title" id="pdfPanelTitle">무료 맞춤 체크리스트 PDF 2종</p>
+          <p class="pdf-desc" id="pdfPanelDesc">이메일과 연령대만 고르면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아지고, 내 결과 맞춤 체크리스트도 함께 볼 수 있어요.</p>
           <div id="dbEmailForm">
             <div class="field">
               <label for="dbEmail">이메일 <span>(필수)</span></label>
@@ -419,12 +446,13 @@
             </label>
             <p class="form-err hidden" id="dbEmailErr"></p>
             <button type="button" class="btn btn-primary" id="dbEmailSubmit">체크리스트 PDF 즉시 받기</button>
-            <p class="db-hint">제출하면 PDF가 새 창에서 열리고, 아래에 저장 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
+            <p class="db-hint">제출하면 체크리스트 PDF가 바로 다운로드되고, 아래에 다시 받기 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
           </div>
           <div class="pdf-actions hidden" id="pdfActions">
-            <a class="btn btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">PDF 열기</a>
-            <a class="btn btn-ghost" id="pdfSaveBtn" href="#" download>PDF 저장</a>
+            <a class="btn btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📥 체크리스트 PDF 바로 열기 / 다시 받기</a>
+            <a class="btn btn-ghost" id="pdfSaveBtn" href="#" download>⬇️ PDF 저장</a>
           </div>
+          <a class="pdf-type-link hidden" id="pdfTypeLink" href="#" target="_blank" rel="noopener">내 결과 맞춤 체크리스트 PDF 보기 →</a>
           <details class="db-privacy">
             <summary>개인정보 수집·이용 안내</summary>
             <ul>
@@ -513,6 +541,9 @@
 
   /* ---------- config ---------- */
   var SHARE_URL = 'https://is.gd/lIUS0u';
+  // 이메일 1칸 제출 후 즉시 내려받는 무료 맞춤 체크리스트(5분 건강·자산 점검표, A4 2페이지)
+  var CHECKLIST_PDF = '/assets/health-asset-checklist.pdf';
+  var CHECKLIST_PDF_NAME = 'health-asset-checklist.pdf';
 
   // 채널 유입 추적: ?ch=yt·ig·tt·th·nb·nc 를 세션에 유지하고 폼 '추천인' 필드에 [ch:xx]로 남긴다.
   var CH_KEY = 'hal_ch';
@@ -844,6 +875,7 @@
 
     updatePdfPanel(lead, res);
     $('dbBlock').classList.toggle('hidden', lead.id === 'shared');
+    if ($('shareFirst')) $('shareFirst').classList.toggle('hidden', lead.id === 'shared');
     $('shareBoxWrap').classList.add('hidden');
     showView('viewResult');
   }
@@ -863,27 +895,48 @@
     var grp = pdfGroupFor(res.scores);
     var unlocked = isValidEmail(lead.email);
     var actions = $('pdfActions'), form = $('dbEmailForm');
+    var typeLink = $('pdfTypeLink');
 
     if (unlocked){
       panel.classList.remove('locked');
-      $('pdfPanelBadge').textContent = '🎁 신청 완료 · 준비됨';
-      $('pdfPanelTitle').textContent = '내 결과 맞춤 체크리스트 PDF';
-      $('pdfPanelDesc').innerHTML = '<strong>GROUP ' + grp.key + ' · ' + grp.label + '</strong> 통합 체크리스트(A4 2페이지)를 지금 바로 내려받아 인쇄해 체크해 보세요.';
-      $('pdfOpenBtn').href = grp.file;
-      $('pdfSaveBtn').href = grp.file;
-      $('pdfSaveBtn').setAttribute('download', grp.file.split('/').pop());
+      $('pdfPanelBadge').textContent = '✅ 신청 완료 · PDF 준비됨';
+      $('pdfPanelTitle').textContent = '체크리스트 PDF가 준비됐어요';
+      $('pdfPanelDesc').innerHTML = '지금 바로 <b>체크리스트 PDF가 다운로드</b>되며, 1:1 맞춤 리포트 추첨 안내는 입력하신 이메일로 전달됩니다.';
+      $('pdfOpenBtn').href = CHECKLIST_PDF;
+      $('pdfSaveBtn').href = CHECKLIST_PDF;
+      $('pdfSaveBtn').setAttribute('download', CHECKLIST_PDF_NAME);
+      if (typeLink){
+        typeLink.href = grp.file;
+        typeLink.textContent = '내 결과 맞춤 체크리스트 PDF (GROUP ' + grp.key + ' · ' + grp.label + ') 보기 →';
+        typeLink.classList.remove('hidden');
+      }
       form.classList.add('hidden');
       actions.classList.remove('hidden');
-      $('pdfPanelNote').textContent = '휴대폰은 ‘PDF 저장’을 누르면 파일 앱에 저장됩니다.';
+      $('pdfPanelNote').textContent = '파일명: ' + CHECKLIST_PDF_NAME + ' · 휴대폰은 ‘PDF 저장’을 누르면 파일 앱에 저장됩니다.';
     } else {
       panel.classList.add('locked');
       $('pdfPanelBadge').textContent = '🎁 30초 입력으로 즉시 받기';
-      $('pdfPanelTitle').textContent = '내 결과 맞춤 체크리스트 PDF';
-      $('pdfPanelDesc').textContent = '가장 보완이 필요한 영역에 맞춘 건강·자산 통합 체크리스트 PDF(A4 2페이지)예요. 이메일과 연령대만 고르면 바로 내려받을 수 있어요.';
+      $('pdfPanelTitle').textContent = '무료 맞춤 체크리스트 PDF 2종';
+      $('pdfPanelDesc').innerHTML = '이메일과 연령대만 고르면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아지고, 내 결과 맞춤 체크리스트도 함께 볼 수 있어요.';
       form.classList.remove('hidden');
       actions.classList.add('hidden');
+      if (typeLink) typeLink.classList.add('hidden');
       $('pdfPanelNote').textContent = '선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.';
     }
+  }
+
+  /* 브라우저 팝업 차단과 무관하게 내려받도록 download 속성 링크를 직접 누른다. */
+  function triggerChecklistDownload(){
+    try {
+      var a = document.createElement('a');
+      a.href = CHECKLIST_PDF;
+      a.download = CHECKLIST_PDF_NAME;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return true;
+    } catch(e){ return false; }
   }
 
   /* ---------- google form ---------- */
@@ -1105,8 +1158,8 @@
     if (!lead.emailSent){ postToForm(lead, current.res); lead.emailSent = true; }
     updatePdfPanel(lead, current.res);
 
-    try { window.open(pdfGroupFor(current.res.scores).file, '_blank'); } catch(e){}
-    showToast('PDF가 열렸어요! 아래 저장 버튼으로 보관하세요');
+    triggerChecklistDownload();
+    showToast('체크리스트 PDF를 내려받았어요! 아래 버튼으로 다시 열 수 있어요');
   });
 
   if (!DB_AGE_REQUIRED){ $('dbAgeField').classList.add('hidden'); }
@@ -1164,7 +1217,11 @@
     }
   });
 
-  $('shareCardImgBtn').addEventListener('click', function(){
+  $('shareCardImgBtn').addEventListener('click', function(){ shareResultCard(false); });
+  $('topShareCardBtn').addEventListener('click', function(){ shareResultCard(true); });
+  $('topShareLinkBtn').addEventListener('click', function(){ $('shareTestLinkBtn').click(); });
+
+  function shareResultCard(fromTop){
     if (!current) return;
     var dataUrl = buildCard(current.lead, current.info, current.res);
     var fname = 'health-asset-mbti-' + current.lead.code + '.png';
@@ -1172,7 +1229,13 @@
     $('downloadCardLink').href = dataUrl;
     $('downloadCardLink').download = fname;
     $('shareCardWrap').classList.remove('hidden');
-    $('shareCardWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if ($('topShareCardWrap')){
+      $('topShareCardPreview').src = dataUrl;
+      $('topShareCardSave').href = dataUrl;
+      $('topShareCardSave').download = fname;
+      $('topShareCardWrap').classList.remove('hidden');
+    }
+    if (!fromTop) $('shareCardWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
     var file = dataUrlToFile(dataUrl, fname);
     var canNativeShare = navigator.maxTouchPoints > 0 && file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] });
@@ -1186,7 +1249,7 @@
     a.href = dataUrl; a.download = fname;
     document.body.appendChild(a); a.click(); a.remove();
     showToast('결과 카드를 이미지로 저장했어요');
-  });
+  }
 
   $('restartBtn').addEventListener('click', function(){
     $('dbEmail').value = ''; $('dbPhone').value = '';
@@ -1194,6 +1257,7 @@
     dbAge = '';
     Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(b){ b.classList.remove('active'); });
     $('vipForm').classList.remove('hidden'); $('vipDone').classList.add('hidden');
+    if ($('topShareCardWrap')) $('topShareCardWrap').classList.add('hidden');
     clearDbError('dbEmailErr', 'dbEmail'); clearDbError('vipErr', 'dbPhone');
     answers = []; qIndex = 0; current = null;
     showView('viewIntro');
