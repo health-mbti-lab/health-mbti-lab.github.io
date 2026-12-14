@@ -236,6 +236,24 @@
   .pdf-actions .btn{padding:12px;font-size:13px;border-radius:13px}
   .pdf-note{margin:9px 0 0;font-size:10.5px;color:var(--muted)}
 
+  .db-block{display:grid;gap:11px;margin:14px 0 4px}
+  .db-block .pdf-panel{margin-top:0}
+  .db-block .pdf-desc{margin-bottom:13px}
+  .db-block .field{margin-bottom:10px}
+  .db-block .consent{margin:0 0 10px;background:transparent;border:1px dashed var(--line);padding:10px 11px;font-size:10.6px;line-height:1.5}
+  .db-block .form-err{margin:0 0 10px}
+  .db-hint{margin:8px 0 0;font-size:10.4px;color:var(--muted);line-height:1.5}
+  .db-privacy{margin:11px 0 0;font-size:10.4px;color:var(--muted);line-height:1.55}
+  .db-privacy summary{cursor:pointer;font-weight:700;color:var(--teal-ink);outline:none}
+  .db-privacy ul{margin:6px 0 0;padding-left:16px}
+  .db-privacy li{margin-bottom:3px}
+  .vip-panel{background:linear-gradient(150deg,var(--surface) 0%,var(--gold-soft) 130%);border:1.4px solid var(--line);border-radius:20px;padding:16px}
+  .vip-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#7A5300;background:var(--gold-soft);border:1px solid rgba(227,165,44,.4);border-radius:999px;padding:4px 9px;margin-bottom:8px}
+  .vip-title{font-size:14.5px;font-weight:800;margin:0 0 6px;line-height:1.4}
+  .vip-desc{margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.6}
+  .vip-desc strong{color:var(--ink)}
+  .vip-done{margin:0;font-size:12px;font-weight:700;color:var(--teal-ink);line-height:1.5}
+
   .consult{background:linear-gradient(155deg,#123141,#1B4B5A 62%,#1E6470);color:#fff;border-radius:20px;padding:18px;margin-top:14px}
   .consult .k{font-size:10px;letter-spacing:.16em;font-weight:800;color:#F2C97F;margin-bottom:6px}
   .consult h4{margin:0 0 6px;font-size:16px;font-weight:800;line-height:1.4}
@@ -317,7 +335,7 @@
 
       <div class="trust">
         <b>🔒 개인정보·영업 안내</b>
-        <p>이름·연령대만으로 결과를 볼 수 있고, 이메일과 연락처는 모두 <strong>선택</strong>입니다. 남긴 연락처로 영업·권유 전화는 하지 않으며, 1:1 맞춤 리포트 상담을 신청한 경우에만 연락드립니다.</p>
+        <p>이름·연령대·이메일 없이 <strong>문항만 고르면 결과가 바로</strong> 열립니다. 이메일과 연락처는 결과 화면에서 <strong>원할 때만</strong> 남기는 선택 입력이고, 남긴 연락처로 영업·권유 전화는 하지 않습니다.</p>
       </div>
     </section>
 
@@ -338,83 +356,6 @@
         <button type="button" class="link-btn hidden" id="prevQBtn">← 이전 질문</button>
         <button type="button" class="link-btn" id="quitBtn">처음으로</button>
       </div>
-    </section>
-
-    <!-- ============ FORM ============ -->
-    <section id="viewForm" class="hidden">
-      <div class="mini-step"><i class="on"></i><i class="on"></i><i></i></div>
-      <h2 class="page-title">진단 완료! 결과 리포트 준비</h2>
-      <p class="page-sub">24문항을 모두 마쳤습니다. 아래 정보를 확인하면 <strong>건강·자산 점수와 맞춤 리포트</strong>가 바로 열립니다.</p>
-
-      <div class="panel">
-        <div class="field">
-          <label for="inputName">이름 또는 닉네임 <span>(필수)</span></label>
-          <input class="input" id="inputName" type="text" maxlength="20" placeholder="리포트에 표시할 이름" autocomplete="nickname">
-        </div>
-        <div class="field">
-          <label>연령대 <span>(필수)</span></label>
-          <div class="pills" id="agePills">
-            <button type="button" class="pill" data-age="20대">20대</button>
-            <button type="button" class="pill" data-age="30대">30대</button>
-            <button type="button" class="pill" data-age="40대">40대</button>
-            <button type="button" class="pill" data-age="50대">50대</button>
-            <button type="button" class="pill" data-age="60대 이상">60대 이상</button>
-          </div>
-        </div>
-        <div class="field" style="margin-bottom:0">
-          <label>가장 궁금한 영역 <span>(선택 · 복수 가능)</span></label>
-          <div class="pills" id="concernPills">
-            <button type="button" class="pill" data-concern="내 보험 구멍 찾기">내 보험 구멍</button>
-            <button type="button" class="pill" data-concern="보험료 가성비·갱신 리스크">보험료 가성비</button>
-            <button type="button" class="pill" data-concern="노후·연금 준비">노후·연금</button>
-            <button type="button" class="pill" data-concern="건강검진·생활습관">검진·습관</button>
-            <button type="button" class="pill" data-concern="비상금·저축 습관">비상금·저축</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="perk">
-          <span class="perk-ribbon">🎁 선택 입력 · 제출하면 바로</span>
-          <h3 class="perk-title">지금 연락처·이메일 남기면 <em>받는 혜택</em></h3>
-          <ul class="perk-list">
-            <li>
-              <span class="perk-no">1</span>
-              <span class="perk-txt"><b>건강·자산 통합 체크리스트 PDF</b>이메일만 남기면 <strong>즉시 다운로드</strong></span>
-            </li>
-            <li>
-              <span class="perk-no">2</span>
-              <span class="perk-txt"><b>VIP·기업 컨설팅 전문가 1:1 무료 리포트</b>연락처 남기면 1:1 맞춤 상담 신청</span>
-            </li>
-          </ul>
-          <p class="perk-note">※ 선택 입력이며, 미입력 시에도 결과는 바로 확인됩니다. 영업·권유 전화는 하지 않습니다.</p>
-        </div>
-        <div class="field">
-          <label for="inputEmail">이메일 <span>(선택 · 체크리스트 PDF)</span></label>
-          <input class="input" id="inputEmail" type="email" inputmode="email" maxlength="60" placeholder="example@email.com" autocomplete="email">
-          <p class="field-hint">메일 발송이 아니라 결과 화면에서 건강·자산 통합 체크리스트 PDF를 바로 내려받는 방식이에요.</p>
-        </div>
-
-        <div class="field">
-          <label for="inputPhone">연락처 <span>(선택 · 1:1 리포트 응모)</span></label>
-          <input class="input" id="inputPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
-          <p class="field-hint">입력하면 추첨으로 1:1 무료 맞춤 리모델링·노후 리포트 상담에 응모됩니다. 영업·권유 전화는 하지 않습니다.</p>
-        </div>
-
-        <div class="field" style="margin-bottom:0">
-          <label for="inputReferrer">추천인 <span>(선택)</span></label>
-          <input class="input" id="inputReferrer" type="text" maxlength="20" placeholder="알려준 분의 이름">
-        </div>
-      </div>
-
-      <div class="consent">
-        <input type="checkbox" id="consentCheck">
-        <label for="consentCheck">개인정보 수집·이용에 동의합니다. <b>(필수)</b><br>수집 항목: 이름, 연령대, 이메일·연락처(입력 시), 진단 결과 · 이용 목적: 결과 리포트 제공, 체크리스트 안내, 1:1 맞춤 상담 · 보관 기간: 상담 종료 후 6개월. 동의하지 않아도 결과는 볼 수 있습니다.</label>
-      </div>
-
-      <p class="form-err hidden" id="formErr"></p>
-      <button type="button" class="btn btn-primary" id="submitFormBtn">내 결과 리포트 열기</button>
-      <p class="hero-note">입력한 정보는 Google 설문지로만 전송되며 이 페이지에 저장되지 않습니다.</p>
     </section>
 
     <!-- ============ RESULT ============ -->
@@ -451,6 +392,72 @@
         <div class="radar-legend" id="radarLegend"></div>
       </div>
 
+      <!-- DB 수집 1) 이메일 1칸 → 체크리스트 PDF / 2) VIP 연락처 -->
+      <div class="db-block" id="dbBlock">
+        <div class="pdf-panel locked" id="pdfPanel">
+          <span class="pdf-badge" id="pdfPanelBadge">🎁 30초 입력으로 즉시 받기</span>
+          <p class="pdf-title" id="pdfPanelTitle">내 결과 맞춤 체크리스트 PDF</p>
+          <p class="pdf-desc" id="pdfPanelDesc">가장 보완이 필요한 영역에 맞춘 건강·자산 통합 체크리스트 PDF(A4 2페이지)예요. 이메일과 연령대만 고르면 바로 내려받을 수 있어요.</p>
+          <div id="dbEmailForm">
+            <div class="field">
+              <label for="dbEmail">이메일 <span>(필수)</span></label>
+              <input class="input" id="dbEmail" type="email" inputmode="email" maxlength="60" placeholder="example@email.com" autocomplete="email">
+            </div>
+            <div class="field" id="dbAgeField">
+              <label>연령대 <span>(필수 선택)</span></label>
+              <div class="pills" id="dbAgePills">
+                <button type="button" class="pill" data-age="20대">20대</button>
+                <button type="button" class="pill" data-age="30대">30대</button>
+                <button type="button" class="pill" data-age="40대">40대</button>
+                <button type="button" class="pill" data-age="50대">50대</button>
+                <button type="button" class="pill" data-age="60대 이상">60대 이상</button>
+              </div>
+            </div>
+            <label class="consent" for="dbConsent">
+              <input type="checkbox" id="dbConsent">
+              <span><b>[필수]</b> 체크리스트 PDF 발송을 위한 이메일·진단 결과 수집·이용에 동의합니다.</span>
+            </label>
+            <p class="form-err hidden" id="dbEmailErr"></p>
+            <button type="button" class="btn btn-primary" id="dbEmailSubmit">체크리스트 PDF 즉시 받기</button>
+            <p class="db-hint">제출하면 PDF가 새 창에서 열리고, 아래에 저장 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
+          </div>
+          <div class="pdf-actions hidden" id="pdfActions">
+            <a class="btn btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">PDF 열기</a>
+            <a class="btn btn-ghost" id="pdfSaveBtn" href="#" download>PDF 저장</a>
+          </div>
+          <details class="db-privacy">
+            <summary>개인정보 수집·이용 안내</summary>
+            <ul>
+              <li>수집·이용 목적: 진단 결과 리포트 제공, 체크리스트 PDF 제공, 1:1 무료 리포트 추첨 안내</li>
+              <li>수집 항목: [필수] 이메일, 진단 결과 / [선택] 연락처</li>
+              <li>보유·이용 기간: 수집일로부터 1년 (철회 요청 시 즉시 파기)</li>
+              <li>제3자 제공 없음 · 동의를 거부할 권리가 있으며, 거부해도 결과는 볼 수 있습니다.</li>
+            </ul>
+          </details>
+          <p class="pdf-note" id="pdfPanelNote">선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.</p>
+        </div>
+
+        <div class="vip-panel" id="vipPanel">
+          <span class="vip-badge">👑 추첨 · 선택 입력</span>
+          <h4 class="vip-title">VIP·기업 컨설팅 전문가 1:1 무료 리포트</h4>
+          <p class="vip-desc">연락처를 남기면 매주 추첨으로 <strong>보험 빈틈·보험료 가성비·노후 준비를 한 장으로 정리한 1:1 맞춤 리포트</strong>를 받을 수 있어요. 남기지 않아도 결과와 체크리스트는 그대로 이용됩니다.</p>
+          <div id="vipForm">
+            <div class="field">
+              <label for="dbPhone">연락처 <span>(선택)</span></label>
+              <input class="input" id="dbPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+            </div>
+            <label class="consent" for="vipConsent">
+              <input type="checkbox" id="vipConsent">
+              <span><b>[필수]</b> 추첨 응모를 위한 연락처 수집·이용에 동의합니다.</span>
+            </label>
+            <p class="form-err hidden" id="vipErr"></p>
+            <button type="button" class="btn btn-ghost" id="dbVipSubmit">연락처 남기고 무료 추첨 응모</button>
+            <p class="db-hint">당첨 안내 외에는 연락하지 않습니다.</p>
+          </div>
+          <p class="vip-done hidden" id="vipDone">✅ 응모 완료! 추첨 결과는 남긴 연락처로만 안내드립니다.</p>
+        </div>
+      </div>
+
       <div class="sec-title">이 유형의 강점과 주의점 <em>TYPE NOTE</em></div>
       <div class="sr-grid">
         <div class="sr good"><h5>💪 지금 잘하고 있는 것</h5><ul id="resStrengths"></ul></div>
@@ -459,27 +466,6 @@
 
       <div class="sec-title">맞춤 체크 포인트 <em>CARE &amp; COVER</em></div>
       <div id="resInsights"></div>
-
-      <div class="sec-title" id="pdfSectionTitle">내 유형 맞춤 체크리스트 <em>PDF</em></div>
-      <div class="pdf-panel locked" id="pdfPanel">
-        <span class="pdf-badge" id="pdfPanelBadge">📄 맞춤 체크리스트</span>
-        <p class="pdf-title" id="pdfPanelTitle">건강·자산 통합 체크리스트</p>
-        <p class="pdf-desc" id="pdfPanelDesc">이메일을 남기면 내 결과에 맞는 체크리스트 PDF(A4 2페이지)를 바로 받을 수 있어요.</p>
-        <div class="pdf-actions hidden" id="pdfActions">
-          <a class="btn btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">PDF 열기</a>
-          <a class="btn btn-ghost" id="pdfSaveBtn" href="#" download>PDF 저장</a>
-        </div>
-        <button type="button" class="btn btn-primary hidden" id="pdfEmailBtn">이메일 남기고 PDF 받기</button>
-        <p class="pdf-note" id="pdfPanelNote">선택 입력이에요. 결과는 지금 화면 그대로 볼 수 있습니다.</p>
-      </div>
-
-      <div class="consult" id="consultPanel">
-        <div class="k">1:1 FREE REPORT</div>
-        <h4>이 진단을 ‘맞춤 리포트’로<br>정리해 드립니다</h4>
-        <p id="consultDesc">점수와 유형을 바탕으로 보험 빈틈, 보험료 가성비, 노후 준비를 한 장으로 정리한 무료 리포트를 신청할 수 있어요.</p>
-        <button type="button" class="btn" id="consultBtn">연락처 남기고 맞춤 리포트 신청</button>
-        <p class="tiny">영업·권유 전화 없음 · 신청한 경우에만 안내</p>
-      </div>
 
       <div class="openchat">
         <div class="k">1:1 OPEN CHAT</div>
@@ -527,6 +513,27 @@
 
   /* ---------- config ---------- */
   var SHARE_URL = 'https://is.gd/lIUS0u';
+
+  // 채널 유입 추적: ?ch=yt·ig·tt·th·nb·nc 를 세션에 유지하고 폼 '추천인' 필드에 [ch:xx]로 남긴다.
+  var CH_KEY = 'hal_ch';
+  var CH = (function(){
+    try{
+      var q = (new URLSearchParams(window.location.search).get('ch') || '').trim().toLowerCase();
+      if (q) sessionStorage.setItem(CH_KEY, q.slice(0, 12));
+      return sessionStorage.getItem(CH_KEY) || '';
+    } catch(e){ return ''; }
+  })();
+  function withChannel(value){
+    var base = (value || '').trim();
+    if (!CH) return base;
+    return base ? base + ' [ch:' + CH + ']' : '[ch:' + CH + ']';
+  }
+
+  // 2·3탄 폼의 '연령대'는 필수 선택형(RADIO)이라, 옵션에 없는 값은 구글이 거부한다.
+  // 그래서 이메일만 남길 때도 연령대 1탭을 받는다. 폼 연령대 문항에 '미입력' 옵션을 추가하면
+  // DB_AGE_REQUIRED = false 로 바꾸고 연령대 칩을 숨길 수 있다(그때는 '미입력'으로 전송).
+  var DB_AGE_REQUIRED = true;
+  var DB_AGE_SKIP = '미입력';
   var GFORM = {
     base: 'https://docs.google.com/forms/d/e/1FAIpQLScZnjVYYH6ruV5BqmR7iItXXxenF-2U5BTDf_lY-2ahTRP30w',
     entity: {
@@ -670,8 +677,8 @@
 
   /* ---------- helpers ---------- */
   var $ = function(id){ return document.getElementById(id); };
-  var views = ['viewIntro','viewQuiz','viewForm','viewResult'];
-  var qIndex = 0, answers = [], selectedAge = '', current = null;
+  var views = ['viewIntro','viewQuiz','viewResult'];
+  var qIndex = 0, answers = [], current = null, dbAge = '';
 
   function showView(name){
     views.forEach(function(v){ $(v).classList.toggle('hidden', v !== name); });
@@ -688,6 +695,14 @@
   function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v || ''); }
 
   /* ---------- quiz ---------- */
+  // 모든 문항을 마치면 입력창 없이 곧바로 결과를 공개한다.
+  function finishQuiz(){
+    var res = calc();
+    var lead = { id: Date.now().toString(36), name: '', age: '', concerns: [], phone: '', email: '', referrer: '', code: res.code };
+    renderResult(lead, res);
+    showToast('진단 완료! 결과가 열렸어요');
+  }
+
   function renderQuestion(){
     var item = QUESTIONS[qIndex];
     var total = QUESTIONS.length;
@@ -709,7 +724,7 @@
       btn.addEventListener('click', function(){
         answers[qIndex] = { axis: item.axis, v: opt.v };
         if (qIndex < total - 1){ qIndex += 1; renderQuestion(); }
-        else { showView('viewForm'); }
+        else { finishQuiz(); }
       });
       wrap.appendChild(btn);
     });
@@ -827,13 +842,8 @@
       return '<div class="insight' + (c[0] === '노후 준비' ? ' warm' : '') + '"><span class="tag">' + c[0] + '</span><h5>' + c[1] + '</h5><p>' + c[2] + '</p></div>';
     }).join('');
 
-    $('consultDesc').textContent = lead.id === 'shared'
-      ? '이 결과는 지인이 공유한 리포트입니다. 나도 24문항으로 진단해 보세요.'
-      : lead.name + '님의 건강 ' + res.health + '점·자산 ' + res.asset + '점과 유형을 바탕으로 보험 빈틈, 보험료 가성비, 노후 준비를 한 장으로 정리한 무료 리포트를 신청할 수 있어요.';
-
     updatePdfPanel(lead, res);
-    if (lead.id === 'shared'){ $('consultPanel').classList.add('hidden'); }
-    else { $('consultPanel').classList.remove('hidden'); }
+    $('dbBlock').classList.toggle('hidden', lead.id === 'shared');
     $('shareBoxWrap').classList.add('hidden');
     showView('viewResult');
   }
@@ -847,33 +857,32 @@
 
   function updatePdfPanel(lead, res){
     var panel = $('pdfPanel');
-    if (lead.id === 'shared'){ panel.classList.add('hidden'); $('pdfSectionTitle').classList.add('hidden'); return; }
+    if (lead.id === 'shared'){ panel.classList.add('hidden'); return; }
     panel.classList.remove('hidden');
-    $('pdfSectionTitle').classList.remove('hidden');
 
     var grp = pdfGroupFor(res.scores);
     var unlocked = isValidEmail(lead.email);
-    var actions = $('pdfActions'), emailBtn = $('pdfEmailBtn');
+    var actions = $('pdfActions'), form = $('dbEmailForm');
 
     if (unlocked){
       panel.classList.remove('locked');
-      $('pdfPanelBadge').textContent = '🎁 이메일 혜택 · 준비 완료';
+      $('pdfPanelBadge').textContent = '🎁 신청 완료 · 준비됨';
       $('pdfPanelTitle').textContent = '내 결과 맞춤 체크리스트 PDF';
-      $('pdfPanelDesc').innerHTML = '<strong>GROUP ' + grp.key + ' · ' + grp.label + '</strong> 통합 체크리스트(A4 2페이지)를 지금 바로 내려받아 인쇄해 체크해 보세요. 가장 낮은 영역인 ‘' + grp.label + '’을 기준으로 만들었습니다.';
+      $('pdfPanelDesc').innerHTML = '<strong>GROUP ' + grp.key + ' · ' + grp.label + '</strong> 통합 체크리스트(A4 2페이지)를 지금 바로 내려받아 인쇄해 체크해 보세요.';
       $('pdfOpenBtn').href = grp.file;
       $('pdfSaveBtn').href = grp.file;
       $('pdfSaveBtn').setAttribute('download', grp.file.split('/').pop());
+      form.classList.add('hidden');
       actions.classList.remove('hidden');
-      emailBtn.classList.add('hidden');
       $('pdfPanelNote').textContent = '휴대폰은 ‘PDF 저장’을 누르면 파일 앱에 저장됩니다.';
     } else {
       panel.classList.add('locked');
-      $('pdfPanelBadge').textContent = '📄 맞춤 체크리스트';
-      $('pdfPanelTitle').textContent = 'GROUP ' + grp.key + ' · ' + grp.label;
-      $('pdfPanelDesc').textContent = '이메일을 남기면 내 결과에 맞는 건강·자산 통합 체크리스트 PDF(A4 2페이지)를 바로 내려받을 수 있어요. 영업·스팸 메일은 보내지 않습니다.';
+      $('pdfPanelBadge').textContent = '🎁 30초 입력으로 즉시 받기';
+      $('pdfPanelTitle').textContent = '내 결과 맞춤 체크리스트 PDF';
+      $('pdfPanelDesc').textContent = '가장 보완이 필요한 영역에 맞춘 건강·자산 통합 체크리스트 PDF(A4 2페이지)예요. 이메일과 연령대만 고르면 바로 내려받을 수 있어요.';
+      form.classList.remove('hidden');
       actions.classList.add('hidden');
-      emailBtn.classList.remove('hidden');
-      $('pdfPanelNote').textContent = '선택 입력이에요. 결과는 지금 화면 그대로 볼 수 있습니다.';
+      $('pdfPanelNote').textContent = '선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.';
     }
   }
 
@@ -888,21 +897,22 @@
       f.style.display = 'none';
       function add(name, value){
         if (value === undefined || value === null || value === '') return;
+        // 아래 이름·연령대는 폼에서 필수라, 결과 선공개 후 이메일만 남긴 참여자는 익명·미기재로 기록한다.
         var input = document.createElement('input');
         input.type = 'hidden';
         input.name = 'entry.' + name;
         input.value = value;
         f.appendChild(input);
       }
-      add(e.name, lead.name);
-      add(e.age, lead.age);
+      add(e.name, lead.name || '익명');
+      add(e.age, lead.age || DB_AGE_SKIP);
       add(e.code, lead.code);
       add(e.health, String(res.health));
       add(e.asset, String(res.asset));
       (lead.concerns || []).forEach(function(c){ add(e.interests, c); });
       add(e.phone, lead.phone);
       add(e.email, lead.email);
-      add(e.referrer, lead.referrer);
+      add(e.referrer, withChannel(lead.referrer));
       document.body.appendChild(f);
       f.submit();
       setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 1500);
@@ -1056,18 +1066,6 @@
     } catch(e){ return null; }
   }
 
-  /* ---------- form submit ---------- */
-  function showFormError(msg, targetId){
-    var err = $('formErr');
-    err.textContent = msg;
-    err.classList.remove('hidden');
-    var el = targetId ? $(targetId) : null;
-    if (el){
-      el.classList.add('invalid');
-      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e){}
-    }
-  }
-
   $('startBtn').addEventListener('click', function(){
     qIndex = 0; answers = [];
     renderQuestion();
@@ -1078,66 +1076,72 @@
   });
   $('quitBtn').addEventListener('click', function(){ showView('viewIntro'); });
 
-  document.querySelectorAll('#agePills .pill').forEach(function(btn){
+  function showDbError(errId, msg, fieldId){
+    var err = $(errId);
+    if (err){ err.textContent = msg; err.classList.remove('hidden'); }
+    var el = fieldId ? $(fieldId) : null;
+    if (!el) return;
+    if (el.type === 'checkbox'){ el.focus(); return; }
+    el.classList.add('invalid');
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); } catch(e){}
+  }
+  function clearDbError(errId, fieldId){
+    var err = $(errId); if (err) err.classList.add('hidden');
+    var el = fieldId ? $(fieldId) : null; if (el && el.type !== 'checkbox') el.classList.remove('invalid');
+  }
+
+  /* (a) 이메일 1칸 + 동의 → Google Form 전송 후 체크리스트 PDF 즉시 열기 */
+  $('dbEmailSubmit').addEventListener('click', function(){
+    var email = $('dbEmail').value.trim();
+    if (!isValidEmail(email)){ showDbError('dbEmailErr', '이메일 형식을 확인해 주세요. (예: example@email.com)', 'dbEmail'); return; }
+    if (DB_AGE_REQUIRED && !dbAge){ showDbError('dbEmailErr', '연령대를 선택해 주세요. (폼 필수 항목)', 'dbAgeField'); return; }
+    if (!$('dbConsent').checked){ showDbError('dbEmailErr', '개인정보 수집·이용에 동의해 주세요.', 'dbConsent'); return; }
+    if (!current || !current.lead) return;
+    clearDbError('dbEmailErr', 'dbEmail');
+
+    var lead = current.lead;
+    lead.email = email;
+    lead.age = dbAge || DB_AGE_SKIP;
+    if (!lead.emailSent){ postToForm(lead, current.res); lead.emailSent = true; }
+    updatePdfPanel(lead, current.res);
+
+    try { window.open(pdfGroupFor(current.res.scores).file, '_blank'); } catch(e){}
+    showToast('PDF가 열렸어요! 아래 저장 버튼으로 보관하세요');
+  });
+
+  if (!DB_AGE_REQUIRED){ $('dbAgeField').classList.add('hidden'); }
+  Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(btn){
     btn.addEventListener('click', function(){
-      document.querySelectorAll('#agePills .pill').forEach(function(b){ b.classList.remove('active'); });
+      Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(b){ b.classList.remove('active'); });
       btn.classList.add('active');
-      selectedAge = btn.dataset.age;
+      dbAge = btn.dataset.age;
+      clearDbError('dbEmailErr');
     });
   });
-  document.querySelectorAll('#concernPills .pill').forEach(function(btn){
-    btn.addEventListener('click', function(){ btn.classList.toggle('active'); });
-  });
-  ['inputName','inputEmail','inputPhone'].forEach(function(id){
-    var el = $(id); if (!el) return;
-    el.addEventListener('input', function(){
-      el.classList.remove('invalid');
-      $('formErr').classList.add('hidden');
-    });
-  });
-  $('consentCheck').addEventListener('change', function(){ $('formErr').classList.add('hidden'); });
 
-  $('submitFormBtn').addEventListener('click', function(){
-    var name = $('inputName').value.trim();
-    var phone = $('inputPhone').value.trim();
-    var email = $('inputEmail').value.trim();
-    var referrer = $('inputReferrer').value.trim();
-    var consent = $('consentCheck').checked;
-    var concerns = Array.prototype.map.call(document.querySelectorAll('#concernPills .pill.active'), function(b){ return b.dataset.concern; });
-
-    ['inputName','inputEmail','inputPhone'].forEach(function(id){ $(id).classList.remove('invalid'); });
-    if (!name){ showFormError('이름 또는 닉네임을 입력해 주세요.', 'inputName'); return; }
-    if (!selectedAge){ showFormError('연령대를 선택해 주세요.'); return; }
+  /* (b) VIP·기업 1:1 무료 리포트 추첨 (연락처·선택) */
+  $('dbVipSubmit').addEventListener('click', function(){
+    var phone = $('dbPhone').value.trim();
     var digits = phone.replace(/[^0-9]/g, '');
-    if (phone && (digits.length < 9 || digits.length > 11)){ showFormError('연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'inputPhone'); return; }
-    if (email && !isValidEmail(email)){ showFormError('이메일 형식이 올바르지 않아요. (예: example@email.com)', 'inputEmail'); return; }
-    if (!consent){ showFormError('개인정보 수집·이용 동의가 필요합니다.'); return; }
-    $('formErr').classList.add('hidden');
+    if (!phone || digits.length < 9 || digits.length > 11){ showDbError('vipErr', '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'dbPhone'); return; }
+    if (DB_AGE_REQUIRED && !dbAge){ showDbError('vipErr', '위 체크리스트 카드에서 연령대를 먼저 선택해 주세요.', 'dbAgeField'); return; }
+    if (!$('vipConsent').checked){ showDbError('vipErr', '연락처 수집·이용에 동의해 주세요.', 'vipConsent'); return; }
+    if (!current || !current.lead) return;
+    clearDbError('vipErr', 'dbPhone');
 
-    var res = calc();
-    var lead = { id: Date.now().toString(36), name: name, age: selectedAge, concerns: concerns, phone: phone, email: email, referrer: referrer, code: res.code };
-    postToForm(lead, res);
-    renderResult(lead, res);
+    var lead = current.lead;
+    lead.phone = phone;
+    lead.age = dbAge || DB_AGE_SKIP;
+    if (!lead.phoneSent){ postToForm(lead, current.res); lead.phoneSent = true; }
+    $('vipForm').classList.add('hidden');
+    $('vipDone').classList.remove('hidden');
+    showToast('1:1 무료 리포트 추첨에 응모했어요');
   });
 
-  /* ---------- pdf email shortcut ---------- */
-  $('pdfEmailBtn').addEventListener('click', function(){
-    showView('viewForm');
-    setTimeout(function(){
-      var el = $('inputEmail');
-      if (el){ try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); } catch(e){} }
-      showToast('이메일을 남기면 PDF가 바로 열려요');
-    }, 280);
-  });
-
-  $('consultBtn').addEventListener('click', function(){
-    showView('viewForm');
-    setTimeout(function(){
-      var el = $('inputPhone');
-      if (el){ try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); } catch(e){} }
-      showToast('연락처를 남기면 1:1 맞춤 리포트를 신청할 수 있어요');
-    }, 280);
-  });
+  $('dbEmail').addEventListener('input', function(){ clearDbError('dbEmailErr', 'dbEmail'); });
+  $('dbPhone').addEventListener('input', function(){ clearDbError('vipErr', 'dbPhone'); });
+  $('dbConsent').addEventListener('change', function(){ clearDbError('dbEmailErr'); });
+  $('vipConsent').addEventListener('change', function(){ clearDbError('vipErr'); });
 
   /* ---------- share ---------- */
   function shareText(){
@@ -1185,11 +1189,13 @@
   });
 
   $('restartBtn').addEventListener('click', function(){
-    $('inputName').value = ''; $('inputPhone').value = ''; $('inputEmail').value = ''; $('inputReferrer').value = '';
-    $('consentCheck').checked = false;
-    selectedAge = '';
-    answers = []; qIndex = 0;
-    document.querySelectorAll('#agePills .pill, #concernPills .pill').forEach(function(b){ b.classList.remove('active'); });
+    $('dbEmail').value = ''; $('dbPhone').value = '';
+    $('dbConsent').checked = false; $('vipConsent').checked = false;
+    dbAge = '';
+    Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(b){ b.classList.remove('active'); });
+    $('vipForm').classList.remove('hidden'); $('vipDone').classList.add('hidden');
+    clearDbError('dbEmailErr', 'dbEmail'); clearDbError('vipErr', 'dbPhone');
+    answers = []; qIndex = 0; current = null;
     showView('viewIntro');
   });
   $('topBtn').addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -1207,9 +1213,6 @@
       var res = { code: code, scores: scores, health: Math.round((scores[0] + scores[1]) / 2), asset: Math.round((scores[2] + scores[3]) / 2) };
       var lead = { id: 'shared', name: qs.get('n') || '지인', age: qs.get('a') || '', concerns: [], phone: '', email: '', referrer: '', code: code };
       renderResult(lead, res);
-      $('consultPanel').classList.add('hidden');
-      var btn = $('consultBtn');
-      if (btn) btn.textContent = '나도 진단해 보기';
     } catch(e){}
   }
 

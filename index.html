@@ -729,6 +729,108 @@
     margin: -8px 0 12px;
   }
 
+  /* 결과 화면 DB 수집 (이메일 1칸 + VIP 연락처) */
+  .db-block {
+    display: grid;
+    gap: 12px;
+    margin: 4px 0 16px;
+  }
+
+  .db-block .pdf-panel {
+    margin-bottom: 0;
+  }
+
+  .db-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    margin: 0 0 7px;
+  }
+
+  .db-hint {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin: 8px 2px 0;
+  }
+
+  .db-consent {
+    margin: 11px 0 12px;
+    font-size: 11.8px;
+    line-height: 1.45;
+  }
+
+  .db-privacy {
+    margin: 10px 0 0;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .db-privacy summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--primary-dark);
+    outline: none;
+  }
+
+  .db-privacy ul {
+    margin: 7px 0 0;
+    padding-left: 16px;
+  }
+
+  .db-privacy li { margin-bottom: 3px; }
+
+  .vip-panel {
+    border: 1.5px solid var(--border);
+    background: linear-gradient(135deg, #FFFCF3, var(--surface));
+    border-radius: 18px;
+    padding: 15px 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .vip-panel {
+      background: linear-gradient(135deg, #262218, var(--surface));
+    }
+  }
+
+  .vip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #6B4A05;
+    background: linear-gradient(135deg, #F8E4B4, #E9C47A);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .vip-title {
+    font-size: 15.5px;
+    line-height: 1.35;
+    margin: 0 0 6px;
+  }
+
+  .vip-desc {
+    font-size: 12.4px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+  }
+
+  .vip-desc strong { color: var(--text); }
+
+  .vip-done {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.5;
+  }
+
   /* Result */
   .result-banner {
     text-align: center;
@@ -1110,6 +1212,7 @@
       <span class="chip">⏱️ 2분 정밀 테스트</span>
       <span class="chip">🧬 16가지 건강 유형</span>
       <span class="chip">📋 맞춤 건강 팁</span>
+      <span class="chip">🔓 입력 없이 결과 먼저</span>
     </div>
     <button type="button" class="btn-primary" id="startBtn">테스트 시작하기</button>
   </section>
@@ -1133,90 +1236,6 @@
     </div>
   </section>
 
-  <!-- 3. 고객 정보 수집 브릿지 -->
-  <section id="viewForm" class="card hidden">
-    <h2 class="form-title title-font">분석이 거의 끝났어요! 🎉</h2>
-    <p class="form-desc">결과 카드와 맞춤 관리 팁, 내 유형 체크리스트 PDF까지 — 아래 정보만 가볍게 체크해 주세요.</p>
-
-    <div class="field">
-      <label for="inputName">성함 또는 닉네임 <span class="req">*</span></label>
-      <input type="text" id="inputName" class="input-box" placeholder="예: 김건강 또는 닉네임" maxlength="20">
-    </div>
-
-    <div class="field">
-      <label>연령대 <span class="req">*</span></label>
-      <div class="pill-grid" id="agePills">
-        <button type="button" class="select-pill" data-age="20대">20대</button>
-        <button type="button" class="select-pill" data-age="30대">30대</button>
-        <button type="button" class="select-pill" data-age="40대">40대</button>
-        <button type="button" class="select-pill" data-age="50대 이상">50대 이상</button>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>요즘 가장 신경 쓰이는 건강 고민 (복수 선택)</label>
-      <div class="pill-grid" id="concernPills">
-        <button type="button" class="select-pill" data-concern="암·큰 병 걱정">암·큰 병 걱정</button>
-        <button type="button" class="select-pill" data-concern="만성피로·수면">만성피로·수면</button>
-        <button type="button" class="select-pill" data-concern="혈압·혈당·체중">혈압·혈당·체중</button>
-        <button type="button" class="select-pill" data-concern="치아·실손·일상질병">치아·실손·일상질병</button>
-        <button type="button" class="select-pill" data-concern="노후·연금 준비">노후·연금 준비</button>
-      </div>
-    </div>
-
-    <div class="perk">
-      <span class="perk-ribbon">🎁 선택 입력 · 제출하면 바로</span>
-      <h3 class="perk-title">지금 연락처·이메일 남기면 <em>받는 혜택</em></h3>
-      <ul class="perk-list">
-        <li>
-          <span class="perk-no">1</span>
-          <span class="perk-txt"><b>내 유형 맞춤 건강 체크리스트 PDF</b>이메일만 남기면 <strong>즉시 다운로드</strong></span>
-        </li>
-        <li>
-          <span class="perk-no">2</span>
-          <span class="perk-txt"><b>VIP·기업 컨설팅 전문가 1:1 무료 리포트</b>연락처 남기면 추첨 응모</span>
-        </li>
-      </ul>
-      <p class="perk-note">※ 선택 입력이며, 미입력 시에도 결과는 바로 확인됩니다. 영업·권유 전화는 하지 않습니다.</p>
-    </div>
-
-    <div class="field">
-      <label for="inputEmail">이메일 <span class="opt">(선택 · 내 유형 PDF 받기)</span></label>
-      <input type="email" id="inputEmail" class="input-box" placeholder="example@email.com" maxlength="60" inputmode="email" autocomplete="email" spellcheck="false">
-      <p class="field-hint">입력하면 내 유형 체크리스트 PDF를 바로 받을 수 있어요. 마케팅·영업 전화는 하지 않습니다.</p>
-    </div>
-
-    <div class="field">
-      <label for="inputPhone">연락처 <span class="opt">(선택 · 추첨 자동 응모)</span></label>
-      <input type="tel" id="inputPhone" class="input-box" placeholder="010-0000-0000" maxlength="20" inputmode="tel" autocomplete="tel">
-      <p class="field-hint">입력하면 1:1 맞춤 리포트 추첨에 자동 응모돼요. 당첨 안내 외에는 연락하지 않습니다.</p>
-    </div>
-
-    <div class="field">
-      <label for="inputReferrer">추천인 (소개해 주신 분이 있다면 입력)</label>
-      <input type="text" id="inputReferrer" class="input-box" placeholder="예: 홍길동" maxlength="20">
-    </div>
-
-    <div class="privacy-box">
-      <div class="privacy-box-title">🔒 개인정보 수집·이용 안내</div>
-      <ul>
-        <li><strong>수집·이용 목적</strong>: 건강 MBTI 테스트 결과 제공, 유형별 맞춤 건강 체크리스트 PDF 제공, 추첨 및 무료 맞춤 건강·보장 리포트 안내·상담</li>
-        <li><strong>수집 항목</strong>: [필수] 성함(또는 닉네임), 연령대, 테스트 결과 유형 / [선택] 관심 건강 분야, 이메일(체크리스트 PDF 제공), 연락처(추첨 응모), 추천인</li>
-        <li><strong>보유·이용 기간</strong>: <strong>수집일로부터 1년</strong> (동의 철회 또는 상담 종료 시 지체 없이 파기, 단 관계 법령에 보존 의무가 있는 경우 해당 기간 보관)</li>
-        <li><strong>제3자 제공 및 거부 권리</strong>: 수집된 정보는 본인 동의 없이 제3자에게 제공되지 않으며, 동의를 거부할 권리가 있습니다(단, 필수 항목 미동의 시 결과 및 리포트 안내가 제한될 수 있습니다).</li>
-        <li><strong>[선택] 항목 안내</strong>: 이메일·연락처는 선택 항목입니다. 미입력 시에도 결과 확인은 가능하며, 이메일 입력 시 영업·스팸 전화는 하지 않습니다.</li>
-      </ul>
-    </div>
-
-    <label class="consent-row">
-      <input type="checkbox" id="consentCheck">
-      <span><strong>[필수]</strong> 위 개인정보 수집·이용 및 보유 기간(1년) 안내를 확인하였으며, 이에 동의합니다.</span>
-    </label>
-
-    <div class="err-msg hidden" id="formErr">필수 항목을 확인해 주세요!</div>
-    <button type="button" class="btn-primary" id="submitFormBtn">내 건강 MBTI 결과 보기</button>
-  </section>
-
   <!-- 4. 결과 화면 -->
   <section id="viewResult" class="card hidden">
     <div class="result-banner">
@@ -1226,16 +1245,57 @@
       <p class="result-tagline" id="resTagline">한 줄 요약</p>
     </div>
 
-    <div class="pdf-panel locked" id="pdfPanel">
-      <span class="pdf-panel-badge" id="pdfPanelBadge">🎁 전원 즉시 혜택</span>
-      <h3 class="pdf-panel-title" id="pdfPanelTitle">내 유형 맞춤 체크리스트 PDF</h3>
-      <p class="pdf-panel-desc" id="pdfPanelDesc">이메일을 남기면 이 유형에 맞는 체크리스트 PDF를 바로 받을 수 있어요.</p>
-      <div class="pdf-actions" id="pdfActions">
-        <a class="btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📄 새 창에서 열기</a>
-        <a class="btn-secondary" id="pdfSaveBtn" href="#" download>⬇️ PDF 저장</a>
+    <!-- DB 수집 1) 이메일 1칸 → 체크리스트 PDF -->
+    <div class="db-block" id="dbBlock">
+      <div class="pdf-panel locked" id="pdfPanel">
+        <span class="pdf-panel-badge" id="pdfPanelBadge">🎁 이메일 1칸으로 즉시 받기</span>
+        <h3 class="pdf-panel-title" id="pdfPanelTitle">내 유형 맞춤 체크리스트 PDF</h3>
+        <p class="pdf-panel-desc" id="pdfPanelDesc">지금 보는 유형에 맞는 체크리스트 PDF(A4 2페이지)예요. 이메일 한 칸만 남기면 바로 내려받을 수 있어요.</p>
+        <div id="dbEmailForm">
+          <label class="db-label" for="dbEmail">이메일 <span class="req">*</span></label>
+          <input type="email" id="dbEmail" class="input-box" placeholder="example@email.com" maxlength="60" inputmode="email" autocomplete="email" spellcheck="false">
+          <label class="consent-row db-consent">
+            <input type="checkbox" id="dbConsent">
+            <span><strong>[필수]</strong> 체크리스트 PDF 발송을 위한 이메일·진단 결과 수집·이용에 동의합니다.</span>
+          </label>
+          <p class="err-msg hidden" id="dbEmailErr">이메일을 확인해 주세요.</p>
+          <button type="button" class="btn-primary" id="dbEmailSubmit">체크리스트 PDF 즉시 받기</button>
+          <p class="db-hint">제출하면 PDF가 새 창에서 열리고, 아래에 저장 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
+        </div>
+        <div class="pdf-actions hidden" id="pdfActions">
+          <a class="btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📄 새 창에서 열기</a>
+          <a class="btn-secondary" id="pdfSaveBtn" href="#" download>⬇️ PDF 저장</a>
+        </div>
+        <details class="db-privacy">
+          <summary>개인정보 수집·이용 안내</summary>
+          <ul>
+            <li>수집·이용 목적: 건강 MBTI 결과 제공, 유형별 체크리스트 PDF 제공, 1:1 무료 리포트 추첨 안내</li>
+            <li>수집 항목: [필수] 이메일, 테스트 결과 유형 / [선택] 연락처</li>
+            <li>보유·이용 기간: 수집일로부터 1년 (철회 요청 시 즉시 파기)</li>
+            <li>제3자 제공 없음 · 동의를 거부할 권리가 있으며, 거부해도 결과 확인은 가능합니다.</li>
+          </ul>
+        </details>
+        <p class="pdf-panel-note" id="pdfPanelNote">선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.</p>
       </div>
-      <button type="button" class="btn-secondary hidden" id="pdfEmailBtn" style="margin-top:10px;">✉️ 이메일 남기고 PDF 받기</button>
-      <p class="pdf-panel-note" id="pdfPanelNote"></p>
+
+      <!-- DB 수집 2) VIP·기업 1:1 리포트 추첨 (연락처·선택) -->
+      <div class="vip-panel" id="vipPanel">
+        <span class="vip-badge">👑 추첨 · 선택 입력</span>
+        <h3 class="vip-title">VIP·기업 컨설팅 전문가 1:1 무료 리포트</h3>
+        <p class="vip-desc">연락처를 남기면 매주 추첨으로 <strong>1:1 맞춤 건강·보장 리포트</strong>를 받을 수 있어요. 남기지 않아도 결과와 체크리스트는 그대로 이용됩니다.</p>
+        <div id="vipForm">
+          <label class="db-label" for="dbPhone">연락처 <span class="opt">(선택)</span></label>
+          <input type="tel" id="dbPhone" class="input-box" placeholder="010-0000-0000" maxlength="20" inputmode="tel" autocomplete="tel">
+          <label class="consent-row db-consent">
+            <input type="checkbox" id="vipConsent">
+            <span><strong>[필수]</strong> 추첨 응모를 위한 연락처 수집·이용에 동의합니다.</span>
+          </label>
+          <p class="err-msg hidden" id="vipErr">연락처를 확인해 주세요.</p>
+          <button type="button" class="btn-secondary" id="dbVipSubmit">연락처 남기고 무료 추첨 응모</button>
+          <p class="db-hint">당첨 안내 외에는 연락하지 않습니다.</p>
+        </div>
+        <p class="vip-done hidden" id="vipDone">✅ 응모 완료! 추첨 결과는 남긴 연락처로만 안내드립니다.</p>
+      </div>
     </div>
 
     <div class="axis-card">
@@ -1310,6 +1370,21 @@
 (function() {
   const GFORM_KEY = 'health_mbti_gform';
   const DEFAULT_SHARE_URL = 'https://is.gd/Omqqnh'; // 단축 URL → https://health-mbti-lab.github.io/
+
+  // 채널 유입 추적: /go/ 허브와 채널 링크의 ?ch=yt·ig·tt·th·nb·nc 를 세션에 유지하고 폼에 [ch:xx]로 남긴다.
+  const CH_KEY = 'hal_ch';
+  const CH = (function() {
+    try {
+      const q = (new URLSearchParams(window.location.search).get('ch') || '').trim().toLowerCase();
+      if (q) sessionStorage.setItem(CH_KEY, q.slice(0, 12));
+      return sessionStorage.getItem(CH_KEY) || '';
+    } catch (e) { return ''; }
+  })();
+  function withChannel(value) {
+    const base = (value || '').trim();
+    if (!CH) return base;
+    return base ? base + ' [ch:' + CH + ']' : '[ch:' + CH + ']';
+  }
 
   const QUESTIONS = [
     // E vs I (5문항), P vs R (5문항), F vs C (5문항), S vs H (5문항) — 총 20문항
@@ -1492,33 +1567,33 @@
     const grp = pdfGroupFor(lead.mbti);
     const fileName = grp.file.split('/').pop();
     const unlocked = isValidEmail(lead.email);
+    const form = $('dbEmailForm');
     const actions = $('pdfActions');
-    const emailBtn = $('pdfEmailBtn');
 
     if (unlocked) {
       panel.classList.remove('locked');
-      $('pdfPanelBadge').textContent = '🎁 신청한 혜택 · 준비 완료';
-      $('pdfPanelTitle').textContent = '내 유형 맞춤 체크리스트 PDF가 준비됐어요';
+      $('pdfPanelBadge').textContent = '🎁 신청 완료 · 준비됨';
+      $('pdfPanelTitle').textContent = '내 유형 맞춤 체크리스트 PDF';
       $('pdfPanelDesc').innerHTML = `<strong>GROUP ${grp.key} · ${grp.label}</strong> 체크리스트 (A4 2페이지)를 지금 바로 내려받아 인쇄해 체크해 보세요.`;
       $('pdfOpenBtn').href = grp.file;
       $('pdfSaveBtn').href = grp.file;
       $('pdfSaveBtn').setAttribute('download', fileName);
+      if (form) form.classList.add('hidden');
       actions.classList.remove('hidden');
-      emailBtn.classList.add('hidden');
       $('pdfPanelNote').textContent = `파일명: ${fileName} · 휴대폰은 'PDF 저장'을 누르면 파일 앱에 저장돼요.`;
     } else {
       panel.classList.add('locked');
-      $('pdfPanelBadge').textContent = '📄 맞춤 체크리스트';
-      $('pdfPanelTitle').textContent = `GROUP ${grp.key} · ${grp.label} 체크리스트`;
-      $('pdfPanelDesc').textContent = '이메일을 남기면 이 유형의 맞춤 체크리스트 PDF를 바로 받을 수 있어요. 입력한 메일로 영업·스팸 전화는 하지 않습니다.';
+      $('pdfPanelBadge').textContent = '🎁 이메일 1칸으로 즉시 받기';
+      $('pdfPanelTitle').textContent = '내 유형 맞춤 체크리스트 PDF';
+      $('pdfPanelDesc').textContent = '지금 보는 유형에 맞는 체크리스트 PDF(A4 2페이지)예요. 이메일 한 칸만 남기면 바로 내려받을 수 있어요.';
+      if (form) form.classList.remove('hidden');
       actions.classList.add('hidden');
-      emailBtn.classList.remove('hidden');
-      $('pdfPanelNote').textContent = '선택 입력이에요. 결과는 지금 화면 그대로 볼 수 있습니다.';
+      $('pdfPanelNote').textContent = '선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.';
     }
   }
 
   const $ = id => document.getElementById(id);
-  const views = ['viewIntro', 'viewQuiz', 'viewForm', 'viewResult', 'viewAdmin'];
+  const views = ['viewIntro', 'viewQuiz', 'viewResult'];
 
   function showView(name) {
     views.forEach(v => $(v).classList.toggle('hidden', v !== name));
@@ -1533,22 +1608,21 @@
     window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
   }
 
-  function getLeads() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveLeads(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    updateBadge();
-  }
-
-  function updateBadge() {
-    $('leadCountBadge').textContent = getLeads().length;
+  // 모든 문항을 마치면 입력창 없이 곧바로 결과를 공개한다.
+  function finishQuiz() {
+    const res = calcMBTI();
+    const lead = {
+      id: Date.now().toString(36),
+      name: '',
+      age: '',
+      concerns: [],
+      phone: '',
+      email: '',
+      referrer: '',
+      mbti: res.code
+    };
+    renderResult(lead, res.counts);
+    showToast('진단 완료! 결과가 열렸어요');
   }
 
   function renderQuestion() {
@@ -1578,7 +1652,7 @@
           qIndex += 1;
           renderQuestion();
         } else {
-          showView('viewForm');
+          finishQuiz();
         }
       });
       wrap.appendChild(btn);
@@ -1740,15 +1814,16 @@
           const [k, v] = pair.split('=').map(s => s && s.trim());
           if (k && v) map[k] = v.startsWith('entry.') ? v : `entry.${v}`;
         });
-        if (map.name) params.append(map.name, lead.name || '');
-        if (map.age) params.append(map.age, lead.age || '');
+        // 이름·연령대는 폼에서 필수라, 결과 선공개 후 이메일만 남긴 참여자는 익명·미기재로 기록한다.
+        if (map.name) params.append(map.name, lead.name || '익명');
+        if (map.age) params.append(map.age, lead.age || '미기재');
         if (map.mbti) params.append(map.mbti, lead.mbti || '');
         if (map.concerns) params.append(map.concerns, (lead.concerns && lead.concerns.join(', ')) || '없음');
         if (map.phone) params.append(map.phone, lead.phone || '');
         // 폼의 이메일 문항이 필수(required=true)라 빈 값으로 보내면 응답이 거부된다.
         // 앱에서는 선택 입력이므로, 비었을 때는 '미입력'으로 전송해 응답이 유실되지 않게 한다.
         if (map.email) params.append(map.email, lead.email || '미입력');
-        if (map.referrer) params.append(map.referrer, lead.referrer || '');
+        if (map.referrer) params.append(map.referrer, withChannel(lead.referrer));
       }
       fetch(u.toString(), {
         method: 'POST',
@@ -1777,63 +1852,19 @@
 
     $('resStrengths').innerHTML = info.s.map(x => `<li>${x}</li>`).join('');
     $('resRisks').innerHTML = info.r.map(x => `<li>${x}</li>`).join('');
-    $('resTipTitle').textContent = `💡 ${lead.name}님(${lead.age}) 맞춤 체크 포인트`;
+    const who = lead.name ? `${lead.name}님` : '내 유형';
+    const ageTag = lead.age ? `(${lead.age})` : '';
+    $('resTipTitle').textContent = `💡 ${who}${ageTag} 맞춤 체크 포인트`;
     $('resTipBody').textContent = buildTip(lead.mbti, lead.age, lead.concerns);
 
     $('shareImgWrap').classList.add('hidden');
     $('shareBoxWrap').classList.add('hidden');
     currentResult = { lead, info, counts };
     updatePdfPanel(lead);
+    const db = $('dbBlock');
+    if (db) db.classList.toggle('hidden', lead.id === 'shared');
+    $('vipPanel').classList.toggle('hidden', lead.id === 'shared');
     showView('viewResult');
-  }
-
-  function renderAdmin() {
-    const leads = getLeads();
-    $('statTotal').textContent = `${leads.length}명`;
-    $('statPhone').textContent = `${leads.filter(l => l.phone).length}명`;
-
-    const list = $('leadList');
-    if (!leads.length) {
-      list.innerHTML = '<div class="empty-box">아직 참여한 고객이 없어요.<br>테스트를 완료하면 여기에 자동으로 쌓입니다!</div>';
-      return;
-    }
-
-    list.innerHTML = '';
-    leads.slice().reverse().forEach(item => {
-      const info = TYPES[item.mbti] || { name: item.mbti, emoji: '🩺' };
-      const card = document.createElement('div');
-      card.className = 'lead-item';
-      const concernHtml = (item.concerns && item.concerns.length)
-        ? item.concerns.map(c => `<span class="mini-tag">${c}</span>`).join('')
-        : '<span class="mini-tag">선택 고민 없음</span>';
-
-      card.innerHTML = `
-        <div class="lead-top">
-          <span class="lead-name">${item.name} (${item.age})</span>
-          <span class="lead-type">${info.emoji} ${item.mbti} · ${info.name}</span>
-        </div>
-        <div class="lead-meta">📞 ${item.phone || '연락처 미입력'} · ✉️ ${item.email || '이메일 미입력'} · 🤝 추천인: ${item.referrer || '없음'} · 🕒 ${item.createdAt}</div>
-        <div class="lead-concerns">${concernHtml}</div>
-        <div class="lead-actions">
-          <button type="button" class="del-btn" data-id="${item.id}">삭제</button>
-        </div>
-      `;
-
-      const delBtn = card.querySelector('.del-btn');
-      delBtn.addEventListener('click', () => {
-        if (delBtn.dataset.confirm === '1') {
-          const next = getLeads().filter(l => l.id !== item.id);
-          saveLeads(next);
-          renderAdmin();
-          showToast('삭제했어요');
-        } else {
-          delBtn.dataset.confirm = '1';
-          delBtn.textContent = '한 번 더 누르면 삭제';
-        }
-      });
-
-      list.appendChild(card);
-    });
   }
 
   // Event bindings
@@ -1862,97 +1893,85 @@
     }
   });
 
-  let selectedAge = '';
-  document.querySelectorAll('#agePills .select-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#agePills .select-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedAge = btn.dataset.age;
-    });
-  });
-
-  document.querySelectorAll('#concernPills .select-pill').forEach(btn => {
-    btn.addEventListener('click', () => btn.classList.toggle('active'));
-  });
-
-  function showFormError(msg, targetId) {
-    const err = $('formErr');
-    err.textContent = msg;
-    err.classList.remove('hidden');
-    const el = targetId ? document.getElementById(targetId) : null;
-    if (el) {
-      if (el.type === 'text' || el.type === 'tel' || el.type === 'email') el.classList.add('invalid');
-      if (typeof el.focus === 'function') el.focus({ preventScroll: true });
-      if (typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  function showDbError(errId, msg, fieldId) {
+    const err = $(errId);
+    if (err) {
+      err.textContent = msg;
+      err.classList.remove('hidden');
     }
+    const el = fieldId ? $(fieldId) : null;
+    if (!el) return;
+    el.classList.add('invalid');
+    try {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.focus({ preventScroll: true });
+    } catch (e) {}
   }
 
-  ['inputName', 'inputPhone', 'inputEmail', 'consentCheck'].forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const clearErr = () => {
-      el.classList.remove('invalid');
-      $('formErr').classList.add('hidden');
-    };
-    el.addEventListener('input', clearErr);
-    el.addEventListener('change', clearErr);
+  function clearDbError(errId, fieldId) {
+    const err = $(errId);
+    if (err) err.classList.add('hidden');
+    const el = fieldId ? $(fieldId) : null;
+    if (el) el.classList.remove('invalid');
+  }
+
+  // (a) 이메일 1칸 + 동의 → Google Form 전송 후 체크리스트 PDF 즉시 열기
+  $('dbEmailSubmit').addEventListener('click', () => {
+    const email = $('dbEmail').value.trim();
+    if (!isValidEmail(email)) {
+      showDbError('dbEmailErr', '이메일 형식을 확인해 주세요. (예: example@email.com)', 'dbEmail');
+      return;
+    }
+    if (!$('dbConsent').checked) {
+      showDbError('dbEmailErr', '개인정보 수집·이용에 동의해 주세요.', 'dbConsent');
+      return;
+    }
+    if (!currentResult || !currentResult.lead) return;
+    clearDbError('dbEmailErr', 'dbEmail');
+
+    const lead = currentResult.lead;
+    lead.email = email;
+    if (!lead.emailSent) {
+      submitToGform(lead);
+      lead.emailSent = true;
+    }
+    updatePdfPanel(lead);
+
+    const grp = pdfGroupFor(lead.mbti);
+    try { window.open(grp.file, '_blank'); } catch (e) {}
+    showToast('PDF가 열렸어요! 아래 저장 버튼으로 보관하세요');
   });
 
-  $('submitFormBtn').addEventListener('click', () => {
-    const name = $('inputName').value.trim();
-    const phone = $('inputPhone').value.trim();
-    const email = $('inputEmail').value.trim();
-    const referrer = $('inputReferrer').value.trim();
-    const consent = $('consentCheck').checked;
-    const concerns = Array.from(document.querySelectorAll('#concernPills .select-pill.active'))
-      .map(b => b.dataset.concern);
+  // (b) VIP·기업 1:1 무료 리포트 추첨 (연락처·선택 입력)
+  $('dbVipSubmit').addEventListener('click', () => {
+    const phone = $('dbPhone').value.trim();
+    const digits = phone.replace(/[^0-9]/g, '');
+    if (!phone || digits.length < 9 || digits.length > 11) {
+      showDbError('vipErr', '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'dbPhone');
+      return;
+    }
+    if (!$('vipConsent').checked) {
+      showDbError('vipErr', '연락처 수집·이용에 동의해 주세요.', 'vipConsent');
+      return;
+    }
+    if (!currentResult || !currentResult.lead) return;
+    clearDbError('vipErr', 'dbPhone');
 
-    const phoneDigits = phone.replace(/[^0-9]/g, '');
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
-    ['inputName', 'inputPhone', 'inputEmail'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('invalid');
-    });
-
-    if (!name) {
-      showFormError('성함(닉네임)을 입력해 주세요.', 'inputName');
-      return;
+    const lead = currentResult.lead;
+    lead.phone = phone;
+    if (!lead.phoneSent) {
+      submitToGform(lead);
+      lead.phoneSent = true;
     }
-    if (!selectedAge) {
-      showFormError('연령대를 선택해 주세요!');
-      return;
-    }
-    // 연락처·이메일은 선택 입력: 비어 있으면 통과, 입력했을 때만 형식을 확인한다.
-    if (phone && (phoneDigits.length < 9 || phoneDigits.length > 11)) {
-      showFormError('연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'inputPhone');
-      return;
-    }
-    if (email && !emailPattern.test(email)) {
-      showFormError('이메일 형식이 올바르지 않아요. (예: example@email.com)', 'inputEmail');
-      return;
-    }
-    if (!consent) {
-      showFormError('개인정보 수집·이용 안내에 동의해 주세요!', 'consentCheck');
-      return;
-    }
-    $('formErr').classList.add('hidden');
-
-    const res = calcMBTI();
-    const mbti = res.code;
-    const lead = {
-      id: Date.now().toString(36),
-      name,
-      age: selectedAge,
-      concerns,
-      phone,
-      email,
-      referrer,
-      mbti
-    };
-
-    submitToGform(lead);
-    renderResult(lead, res.counts);
+    $('vipForm').classList.add('hidden');
+    $('vipDone').classList.remove('hidden');
+    showToast('1:1 무료 리포트 추첨에 응모했어요');
   });
+
+  $('dbEmail').addEventListener('input', () => clearDbError('dbEmailErr', 'dbEmail'));
+  $('dbPhone').addEventListener('input', () => clearDbError('vipErr', 'dbPhone'));
+  $('dbConsent').addEventListener('change', () => clearDbError('dbEmailErr'));
+  $('vipConsent').addEventListener('change', () => clearDbError('vipErr'));
 
   function showCopyBox(text) {
     $('shareBoxText').value = text;
@@ -2032,7 +2051,7 @@
 
     ctx.fillStyle = '#1F2421';
     ctx.font = 'bold 34px sans-serif';
-    ctx.fillText(`${lead.name}님은 '${info.name}'`, 360, 246);
+    ctx.fillText(`${lead.name ? lead.name + '님은' : '나는'} '${info.name}'`, 360, 246);
 
     ctx.fillStyle = '#5D6B66';
     ctx.font = '20px sans-serif';
@@ -2077,7 +2096,7 @@
     ctx.fillStyle = '#33413C';
     ctx.font = '19px sans-serif';
     ctx.fillText(info.s[0].slice(0, 34), 72, 764);
-    ctx.fillText(`추천인: ${lead.name} · 🩺 건강 MBTI Lab`, 72, 796);
+    ctx.fillText('🩺 건강 MBTI Lab · 나의 건강 사용설명서', 72, 796);
 
     return canvas.toDataURL('image/png');
   }
@@ -2122,35 +2141,23 @@
     }
   });
 
-  // 이메일 미입력 상태에서 결과를 본 경우: 이메일을 남기러 폼으로 돌아간다.
-  $('pdfEmailBtn').addEventListener('click', () => {
-    showView('viewForm');
-    const el = $('inputEmail');
-    if (el) {
-      setTimeout(() => {
-        try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); } catch (e) {}
-        showToast('이메일을 남기면 PDF가 바로 열려요');
-      }, 260);
-    }
-  });
-
   $('restartBtn').addEventListener('click', () => {
-    $('inputName').value = '';
-    $('inputPhone').value = '';
-    $('inputEmail').value = '';
-    $('inputReferrer').value = '';
-    selectedAge = '';
-    document.querySelectorAll('#agePills .select-pill, #concernPills .select-pill').forEach(b => b.classList.remove('active'));
+    ['dbEmail', 'dbPhone'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+    ['dbConsent', 'vipConsent'].forEach(id => { const el = $(id); if (el) el.checked = false; });
+    if ($('vipForm')) $('vipForm').classList.remove('hidden');
+    if ($('vipDone')) $('vipDone').classList.add('hidden');
+    clearDbError('dbEmailErr', 'dbEmail');
+    clearDbError('vipErr', 'dbPhone');
+    qIndex = 0;
+    answers.length = 0;
+    currentResult = null;
     showView('viewIntro');
   });
 
   function loadFromQueryParams() {
     try {
       const qs = new URLSearchParams(window.location.search);
-      const ref = qs.get('ref');
-      if (ref && $('inputReferrer')) {
-        $('inputReferrer').value = ref;
-      }
+      const ref = qs.get('ref') || '';
       const r = (qs.get('r') || '').toUpperCase();
       if (r && TYPES[r]) {
         const pArr = (qs.get('p') || '60,60,60,60').split(',').map(n => Math.max(0, Math.min(100, parseInt(n, 10) || 50)));
@@ -2166,7 +2173,8 @@
           age: qs.get('a') || '30대',
           concerns: [],
           phone: '',
-          referrer: ref || '',
+          email: '',
+          referrer: ref,
           mbti: r,
           createdAt: ''
         };
