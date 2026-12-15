@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>🏢 합동 비서실 — 다중 피클 실시간 협업 보드</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --primary: #1f3a8a;
+      --primary-soft: #eef2ff;
+      --wait-bg: #f3f4f6; --wait-fg: #4b5563;
+      --prog-bg: #dbeafe; --prog-fg: #1d4ed8;
+      --rep-bg: #fef3c7;  --rep-fg: #b45309;
+      --done-bg: #dcfce7; --done-fg: #15803d;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; }
+
+    /* PIN Lock */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.08);
+      text-align: center;
+    }
+    .lock-box h1 { margin: 0 0 6px; font-size: 20px; }
+    .lock-box p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+    .lock-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #f9fafb; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1e3a8a; opacity: 0.94; }
+    .btn-danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .title-area h1 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 8px; }
+    .title-area .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .sync-pill {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 600;
+    }
+    .sync-pill.off { background: #fef3c7; color: #92400e; }
+
+    /* Setup Banner */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .panel h2 { margin: 0 0 8px; font-size: 15px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="text"], input[type="url"], textarea, select {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .grow { flex: 1 1 260px; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Task Cards */
+    .grid { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.03);
+    }
+    .card.done { opacity: 0.72; }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-assignee { background: var(--primary-soft); color: var(--primary); }
+    .badge-대기 { background: var(--wait-bg); color: var(--wait-fg); }
+    .badge-진행중 { background: var(--prog-bg); color: var(--prog-fg); }
+    .badge-보고도착 { background: var(--rep-bg); color: var(--rep-fg); }
+    .badge-완료 { background: var(--done-bg); color: var(--done-fg); }
+
+    .memo-box {
+      width: 100%;
+      min-height: 58px;
+      resize: vertical;
+      margin-bottom: 10px;
+      background: #f9fafb;
+    }
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .hidden { display: none !important; }
+    pre.code {
+      background: #111827;
+      color: #f9fafb;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-box">
+      <h1>🏢 합동 비서실</h1>
+      <p>산타킴 × 다중 피클 실시간 협업 보드<br/>입장 PIN을 입력해 주세요 (기본: 2026)</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
+      <button id="unlockBtn" class="btn btn-primary" style="width:100%;">입장하기</button>
+      <div id="pinErr" style="color:#dc2626; font-size:12px; margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="wrap hidden">
+    <div class="header">
+      <div class="title-area">
+        <h1>🏢 합동 비서실</h1>
+        <div class="sub">Google 시트 실시간 DB 연동 · 메인/세컨/추가 피클 공용 보드</div>
+      </div>
+      <div class="header-actions">
+        <span id="syncPill" class="sync-pill off">DB 미연결</span>
+        <button id="refreshBtn" class="btn btn-sm">🔄 새로고침</button>
+        <button id="toggleGuideBtn" class="btn btn-sm">🤖 다른 피클 연동</button>
+        <button id="toggleConfigBtn" class="btn btn-sm">⚙️ DB 설정</button>
+      </div>
+    </div>
+
+    <!-- Config Panel -->
+    <div id="configPanel" class="panel hidden">
+      <h2>⚙️ Google Apps Script Web App 연결</h2>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+        Apps Script 배포 후 받은 <strong>웹 앱 URL (https://script.google.com/macros/s/.../exec)</strong>을 붙여 넣으세요.
+        URL 끝에 <code>?api=주소</code>를 붙여 공유하면 다른 기기·피클도 한 번에 연결됩니다.
+      </p>
+      <div class="row">
+        <input id="apiUrlInput" class="grow" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        <button id="saveApiBtn" class="btn btn-primary">연결 저장</button>
+        <button id="copyShareLinkBtn" class="btn">🔗 연결 포함 링크 복사</button>
+      </div>
+    </div>
+
+    <!-- Guide Panel -->
+    <div id="guidePanel" class="panel hidden">
+      <h2>🤖 다른 피클(세컨 피클 등)에게 전달할 협업 지침</h2>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">
+        아래 문구를 복사해서 세컨 피클 채팅창에 붙여 넣으면, 세컨 피클이 직접 작업 목록을 읽고 결과를 DB에 쓸 수 있습니다.
+      </p>
+      <pre id="picklePromptBox" class="code"></pre>
+      <button id="copyPromptBtn" class="btn btn-primary btn-sm">📋 피클 연동 지침 복사</button>
+    </div>
+
+    <!-- Add Task Panel -->
+    <div class="panel">
+      <h2>➕ 새 협업 작업 올리기</h2>
+      <div class="row" style="margin-bottom:8px;">
+        <input id="newTitle" class="grow" type="text" placeholder="작업 제목 (예: 이번 주 OX 퀴즈 카피 3세트 작성)" />
+        <select id="newAssignee">
+          <option value="세컨 피클">세컨 피클</option>
+          <option value="메인 피클">메인 피클</option>
+          <option value="제3 피클">제3 피클</option>
+          <option value="꼼꼼이">꼼꼼이</option>
+          <option value="산타킴">산타킴</option>
+        </select>
+        <select id="newAuthor">
+          <option value="산타킴">작성: 산타킴</option>
+          <option value="메인 피클">작성: 메인 피클</option>
+          <option value="세컨 피클">작성: 세컨 피클</option>
+        </select>
+      </div>
+      <div class="row">
+        <input id="newMemo" class="grow" type="text" placeholder="요청 상세 내용 / 기준 / 참고 링크" />
+        <button id="addTaskBtn" class="btn btn-primary">등록하기</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <div class="tabs" id="statusTabs">
+        <button class="tab active" data-status="전체">전체</button>
+        <button class="tab" data-status="대기">대기</button>
+        <button class="tab" data-status="진행중">진행중</button>
+        <button class="tab" data-status="보고도착">보고도착</button>
+        <button class="tab" data-status="완료">완료</button>
+      </div>
+      <div>
+        <select id="assigneeFilter">
+          <option value="전체">담당: 전체</option>
+          <option value="메인 피클">담당: 메인 피클</option>
+          <option value="세컨 피클">담당: 세컨 피클</option>
+          <option value="제3 피클">담당: 제3 피클</option>
+          <option value="꼼꼼이">담당: 꼼꼼이</option>
+          <option value="산타킴">담당: 산타킴</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Task List -->
+    <div id="taskList" class="grid"></div>
+  </div>
+
+  <script>
+    const PIN_KEY = 'office_hq_pin_ok';
+    const API_KEY = 'office_hq_api_url';
+    const DEFAULT_PIN = '2026';
+
+    let tasks = [];
+    let statusFilter = '전체';
+    let assigneeFilter = '전체';
+    let deleteConfirmId = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    // Check URL param ?api=...
+    const params = new URLSearchParams(location.search);
+    if (params.get('api')) {
+      localStorage.setItem(API_KEY, params.get('api').trim());
+    }
+
+    function getApiUrl() {
+      return (localStorage.getItem(API_KEY) || '').trim();
+    }
+
+    function updateGuideBox() {
+      const api = getApiUrl() || '[여기에 Apps Script 웹 앱 URL 입력]';
+      $('picklePromptBox').textContent =
+`우리 합동 비서실 실시간 DB API 주소야:
+${api}
+
+1) 할 일 목록 읽기: 위 주소로 GET 요청
+2) 작업 상태/결과 보고 쓰기: 위 주소로 POST (Content-Type: text/plain, JSON 본문)
+예시:
+{"action":"upsert","id":"작업ID","status":"보고도착","memo":"결과 요약 내용","updated_by":"세컨 피클"}
+
+먼저 GET으로 내 담당('세컨 피클') 대기 작업을 읽고, 진행 후 결과를 POST로 올려 줘.`;
+    }
+
+    function unlock() {
+      const val = $('pinInput').value.trim();
+      if (val === DEFAULT_PIN) {
+        sessionStorage.setItem(PIN_KEY, '1');
+        $('lockScreen').classList.add('hidden');
+        $('app').classList.remove('hidden');
+        initApp();
+      } else {
+        $('pinErr').textContent = 'PIN이 맞지 않아요. (기본값: 2026)';
+      }
+    }
+
+    $('unlockBtn').addEventListener('click', unlock);
+    $('pinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
+
+    if (sessionStorage.getItem(PIN_KEY) === '1') {
+      $('lockScreen').classList.add('hidden');
+      $('app').classList.remove('hidden');
+    }
+
+    async function fetchTasks(silent = false) {
+      const api = getApiUrl();
+      if (!api) {
+        $('syncPill').textContent = 'DB 미연결 (⚙️ 설정 필요)';
+        $('syncPill').classList.add('off');
+        $('configPanel').classList.remove('hidden');
+        renderTasks();
+        return;
+      }
+      try {
+        const res = await fetch(api + (api.includes('?') ? '&' : '?') + 't=' + Date.now());
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.tasks)) {
+          tasks = data.tasks;
+          $('syncPill').textContent = '실시간 연결됨 · ' + (data.updated_at || '방금');
+          $('syncPill').classList.remove('off');
+          renderTasks();
+        }
+      } catch (err) {
+        if (!silent) alert('DB 불러오기 실패: ' + err.message);
+        $('syncPill').textContent = '연결 확인 필요';
+        $('syncPill').classList.add('off');
+      }
+    }
+
+    async function postAction(payload) {
+      const api = getApiUrl();
+      if (!api) {
+        alert('먼저 상단 [⚙️ DB 설정]에서 Apps Script URL을 연결해 주세요.');
+        $('configPanel').classList.remove('hidden');
+        return;
+      }
+      try {
+        const res = await fetch(api, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.tasks)) {
+          tasks = data.tasks;
+          renderTasks();
+        } else {
+          alert('저장 오류: ' + (data && data.error ? data.error : '알 수 없음'));
+        }
+      } catch (err) {
+        alert('저장 실패: ' + err.message);
+      }
+    }
+
+    function renderTasks() {
+      const listEl = $('taskList');
+      listEl.innerHTML = '';
+
+      const filtered = tasks.slice().reverse().filter((t) => {
+        if (statusFilter !== '전체' && t.status !== statusFilter) return false;
+        if (assigneeFilter !== '전체' && t.assignee !== assigneeFilter) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'panel';
+        empty.style.textAlign = 'center';
+        empty.style.color = 'var(--muted)';
+        empty.textContent = getApiUrl()
+          ? '해당 조건의 작업이 없습니다.'
+          : '상단 [⚙️ DB 설정]에 Apps Script 웹 앱 URL을 넣으면 구글 시트 작업 목록이 실시간으로 표시됩니다.';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((t) => {
+        const card = document.createElement('div');
+        card.className = 'card' + (t.status === '완료' ? ' done' : '');
+
+        const top = document.createElement('div');
+        top.className = 'card-top';
+
+        const title = document.createElement('h3');
+        title.className = 'card-title';
+        title.textContent = t.title;
+
+        const badges = document.createElement('div');
+        badges.className = 'badges';
+        const bAss = document.createElement('span');
+        bAss.className = 'badge badge-assignee';
+        bAss.textContent = t.assignee || '미지정';
+        const bSt = document.createElement('span');
+        bSt.className = 'badge badge-' + (t.status || '대기');
+        bSt.textContent = t.status || '대기';
+        badges.append(bAss, bSt);
+
+        top.append(title, badges);
+
+        const memo = document.createElement('textarea');
+        memo.className = 'memo-box';
+        memo.value = t.memo || '';
+        memo.placeholder = '진행 상황이나 결과 보고 메모를 남기세요...';
+
+        const foot = document.createElement('div');
+        foot.className = 'card-foot';
+
+        const meta = document.createElement('span');
+        meta.textContent = `ID: ${t.id} · 수정: ${t.updated_at || '-'} (${t.updated_by || '-'})`;
+
+        const ctrls = document.createElement('div');
+        ctrls.className = 'card-controls';
+
+        const stSel = document.createElement('select');
+        ['대기', '진행중', '보고도착', '완료'].forEach((s) => {
+          const opt = document.createElement('option');
+          opt.value = s; opt.textContent = s;
+          if (t.status === s) opt.selected = true;
+          stSel.appendChild(opt);
+        });
+        stSel.addEventListener('change', () => {
+          postAction({ action: 'upsert', id: t.id, status: stSel.value, memo: memo.value, updated_by: '웹보드' });
+        });
+
+        const asSel = document.createElement('select');
+        ['메인 피클', '세컨 피클', '제3 피클', '꼼꼼이', '산타킴'].forEach((a) => {
+          const opt = document.createElement('option');
+          opt.value = a; opt.textContent = a;
+          if (t.assignee === a) opt.selected = true;
+          asSel.appendChild(opt);
+        });
+        asSel.addEventListener('change', () => {
+          postAction({ action: 'upsert', id: t.id, assignee: asSel.value, memo: memo.value, updated_by: '웹보드' });
+        });
+
+        const saveMemoBtn = document.createElement('button');
+        saveMemoBtn.className = 'btn btn-sm btn-primary';
+        saveMemoBtn.textContent = '메모 저장';
+        saveMemoBtn.addEventListener('click', () => {
+          postAction({ action: 'upsert', id: t.id, memo: memo.value, updated_by: '웹보드' });
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn btn-sm btn-danger';
+        delBtn.textContent = deleteConfirmId === t.id ? '정말 삭제?' : '삭제';
+        delBtn.addEventListener('click', () => {
+          if (deleteConfirmId === t.id) {
+            deleteConfirmId = null;
+            postAction({ action: 'delete', id: t.id });
+          } else {
+            deleteConfirmId = t.id;
+            renderTasks();
+          }
+        });
+
+        ctrls.append(asSel, stSel, saveMemoBtn, delBtn);
+        foot.append(meta, ctrls);
+        card.append(top, memo, foot);
+        listEl.appendChild(card);
+      });
+    }
+
+    function initApp() {
+      $('apiUrlInput').value = getApiUrl();
+      updateGuideBox();
+      fetchTasks(true);
+      setInterval(() => fetchTasks(true), 5000);
+    }
+
+    $('refreshBtn').addEventListener('click', () => fetchTasks(false));
+    $('toggleConfigBtn').addEventListener('click', () => $('configPanel').classList.toggle('hidden'));
+    $('toggleGuideBtn').addEventListener('click', () => {
+      updateGuideBox();
+      $('guidePanel').classList.toggle('hidden');
+    });
+
+    $('saveApiBtn').addEventListener('click', () => {
+      const url = $('apiUrlInput').value.trim();
+      localStorage.setItem(API_KEY, url);
+      updateGuideBox();
+      $('configPanel').classList.add('hidden');
+      fetchTasks(false);
+    });
+
+    $('copyShareLinkBtn').addEventListener('click', () => {
+      const url = $('apiUrlInput').value.trim() || getApiUrl();
+      const share = location.origin + location.pathname + (url ? '?api=' + encodeURIComponent(url) : '');
+      navigator.clipboard.writeText(share).then(() => alert('연결 링크를 복사했어요!'));
+    });
+
+    $('copyPromptBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText($('picklePromptBox').textContent).then(() => alert('피클 연동 지침을 복사했어요!'));
+    });
+
+    $('addTaskBtn').addEventListener('click', async () => {
+      const title = $('newTitle').value.trim();
+      if (!title) { alert('작업 제목을 입력해 주세요.'); return; }
+      await postAction({
+        action: 'upsert',
+        id: 'task-' + Date.now(),
+        title: title,
+        assignee: $('newAssignee').value,
+        status: '대기',
+        memo: $('newMemo').value.trim(),
+        updated_by: $('newAuthor').value
+      });
+      $('newTitle').value = '';
+      $('newMemo').value = '';
+    });
+
+    document.querySelectorAll('#statusTabs .tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#statusTabs .tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        statusFilter = btn.dataset.status;
+        renderTasks();
+      });
+    });
+
+    $('assigneeFilter').addEventListener('change', (e) => {
+      assigneeFilter = e.target.value;
+      renderTasks();
+    });
+
+    if (sessionStorage.getItem(PIN_KEY) === '1') {
+      initApp();
+    }
+  </script>
+</body>
+</html>
