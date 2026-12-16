@@ -779,7 +779,7 @@
     } else {
       ctx.fillStyle = '#12212B';
       ctx.font = 'bold 24px ' + CARD_FONT;
-      ctx.fillText('뚜렷한 약한 고리 없음', 52, y);
+      ctx.fillText(current.shared ? '직접 계산하면 취약 영역까지' : '뚜렷한 약한 고리 없음', 52, y);
       y += 56;
     }
 
