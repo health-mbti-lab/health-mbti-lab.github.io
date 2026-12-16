@@ -439,7 +439,7 @@
     var burden = total - covered + nonCover;
 
     var order = Object.keys(cats).sort(function(a, b){ return cats[a] - cats[b]; });
-    var weak = order.slice(0, 2);
+    var weak = order.filter(function(k){ return cats[k] < 80; }).slice(0, 2);
     var strong = order.slice().reverse().filter(function(k){ return cats[k] >= 60; }).slice(0, 2);
 
     var res = { durability:durability, health:health, cover:cover, cats:cats, total:total, covered:covered, nonCover:nonCover, burden:burden, weak:weak, strong:strong };
@@ -488,12 +488,16 @@
 
     // 취약 영역
     var wc = '';
-    res.weak.forEach(function(key, i){
-      var c = CATS[key], v = res.cats[key];
-      wc += '<div class="insight"><span class="tag">취약 영역 ' + (i + 1) + ' · ' + v + '점</span>' +
-            '<h5>' + c.icon + ' ' + c.label + ' — ' + (v < 40 ? '지금 가장 약한 고리' : '한 칸만 보강하면 좋은 곳') + '</h5>' +
-            '<p>' + c.advice + '</p></div>';
-    });
+    if (res.weak.length){
+      res.weak.forEach(function(key, i){
+        var c = CATS[key], v = res.cats[key];
+        wc += '<div class="insight"><span class="tag">취약 영역 ' + (i + 1) + ' · ' + v + '점</span>' +
+              '<h5>' + c.icon + ' ' + c.label + ' — ' + (v < 40 ? '지금 가장 약한 고리' : '한 칸만 보강하면 좋은 곳') + '</h5>' +
+              '<p>' + c.advice + '</p></div>';
+      });
+    } else {
+      wc = '<div class="insight warm"><span class="tag">취약 영역 없음</span><h5>지금은 뚜렷한 약한 고리가 없어요</h5><p>이 상태를 유지하는 것만으로도 충분합니다. 1년에 한 번 보장 점검일만 정해 두세요.</p></div>';
+    }
     $('weakCards').innerHTML = wc;
 
     // 강점/주의
@@ -504,6 +508,7 @@
       st = '<li>아직 60점을 넘긴 영역이 없어요. 아래 처방 중 하나만 4주 해 보면 첫 강점이 생깁니다.</li>';
     }
     res.weak.forEach(function(key){ rk += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — ' + CATS[key].gap + '</li>'; });
+    if (!res.weak.length) rk = '<li>지금은 80점 아래로 떨어지는 영역이 없어요. 갱신·납입 일정만 챙기면 충분합니다.</li>';
     $('resStrengths').innerHTML = st;
     $('resRisks').innerHTML = rk;
 
@@ -760,12 +765,19 @@
     ctx.font = 'bold 17px ' + CARD_FONT;
     ctx.fillText('취약 영역', 52, 632);
     var y = 676;
-    res.weak.forEach(function(k){
+    if (res.weak.length){
+      res.weak.forEach(function(k){
+        ctx.fillStyle = '#12212B';
+        ctx.font = 'bold 24px ' + CARD_FONT;
+        ctx.fillText(CATS[k].icon + ' ' + CATS[k].label + '  ' + res.cats[k] + '점', 52, y);
+        y += 56;
+      });
+    } else {
       ctx.fillStyle = '#12212B';
       ctx.font = 'bold 24px ' + CARD_FONT;
-      ctx.fillText(CATS[k].icon + ' ' + CATS[k].label + '  ' + res.cats[k] + '점', 52, y);
+      ctx.fillText('뚜렷한 약한 고리 없음', 52, y);
       y += 56;
-    });
+    }
 
     ctx.fillStyle = '#5C7078';
     ctx.font = '17px ' + CARD_FONT;
