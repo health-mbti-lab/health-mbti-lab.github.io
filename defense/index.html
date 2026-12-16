@@ -440,7 +440,7 @@
 
     var order = Object.keys(cats).sort(function(a, b){ return cats[a] - cats[b]; });
     var weak = order.slice(0, 2);
-    var strong = order.slice().reverse().slice(0, 2);
+    var strong = order.slice().reverse().filter(function(k){ return cats[k] >= 60; }).slice(0, 2);
 
     var res = { durability:durability, health:health, cover:cover, cats:cats, total:total, covered:covered, nonCover:nonCover, burden:burden, weak:weak, strong:strong };
     var lead = { name:'', age:'', concerns:['보장·비상금 점검'], phone:'', email:'', referrer:'', emailSent:false, phoneSent:false };
@@ -498,7 +498,11 @@
 
     // 강점/주의
     var st = '', rk = '';
-    res.strong.forEach(function(key){ st += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — ' + CATS[key].good + '</li>'; });
+    if (res.strong.length){
+      res.strong.forEach(function(key){ st += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — ' + CATS[key].good + '</li>'; });
+    } else {
+      st = '<li>아직 60점을 넘긴 영역이 없어요. 아래 처방 중 하나만 4주 해 보면 첫 강점이 생깁니다.</li>';
+    }
     res.weak.forEach(function(key){ rk += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — ' + CATS[key].gap + '</li>'; });
     $('resStrengths').innerHTML = st;
     $('resRisks').innerHTML = rk;
