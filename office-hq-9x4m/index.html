@@ -319,6 +319,7 @@
   <script>
     const PIN_KEY = 'office_hq_pin_ok';
     const API_KEY = 'office_hq_api_url';
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwLdrItMwisRNxERxMlPZZVugKD8mDc3DUMgnM2-uMW_Yf6sQaC634HlXiwfZ-tVlyo/exec';
     const DEFAULT_PIN = '2026';
 
     let tasks = [];
@@ -335,7 +336,7 @@
     }
 
     function getApiUrl() {
-      return (localStorage.getItem(API_KEY) || '').trim();
+      return (localStorage.getItem(API_KEY) || DEFAULT_API_URL).trim();
     }
 
     function updateGuideBox() {
