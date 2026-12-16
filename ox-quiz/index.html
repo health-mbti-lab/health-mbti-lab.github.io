@@ -674,7 +674,7 @@
 
   function buildCard(){
     var res = current.res, tier = current.tier;
-    var W = 720, H = 1040;
+    var W = 720, H = 1060;
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
     ctx.fillStyle = '#F6F4EE'; ctx.fillRect(0, 0, W, H);
@@ -718,37 +718,39 @@
     wrap(ctx, tier.adviceTitle, 560, 2).forEach(function(line, i){ ctx.fillText(line, 76, 484 + i * 32); });
 
     ctx.fillStyle = '#FFFFFF';
-    rr(ctx, 24, 628, W - 48, 340, 28); ctx.fill();
-    ctx.strokeStyle = '#E2D9C6'; ctx.lineWidth = 2; rr(ctx, 24, 628, W - 48, 340, 28); ctx.stroke();
+    rr(ctx, 24, 620, W - 48, 400, 28); ctx.fill();
+    ctx.strokeStyle = '#E2D9C6'; ctx.lineWidth = 2; rr(ctx, 24, 620, W - 48, 400, 28); ctx.stroke();
 
     ctx.fillStyle = '#8A5F0C';
     ctx.font = 'bold 17px ' + CARD_FONT;
-    ctx.fillText('문제별 결과', 52, 674);
+    ctx.fillText('문제별 결과', 52, 666);
 
-    var y = 716;
+    var y = 710;
     QUESTIONS.forEach(function(q, i){
       var p = picks[i] || { ok:false, pick:'-' };
       ctx.fillStyle = p.ok ? '#118D80' : '#C0503A';
-      ctx.font = 'bold 20px ' + CARD_FONT;
-      ctx.fillText((i + 1) + '. ' + (p.ok ? 'O' : 'X'), 52, y);
+      ctx.font = 'bold 16px ' + CARD_FONT;
+      ctx.fillText(p.ok ? '정답' : '오답', 52, y);
       ctx.fillStyle = '#12212B';
       ctx.font = '19px ' + CARD_FONT;
-      ctx.fillText(fit(ctx, q.short, 500), 100, y);
-      y += 52;
+      ctx.fillText(fit(ctx, (i + 1) + '. ' + q.short, 520), 118, y);
+      y += 46;
     });
 
     ctx.fillStyle = '#E3A52C';
-    rr(ctx, 52, 890, 330, 50, 14); ctx.fill();
+    rr(ctx, 52, 920, 330, 50, 14); ctx.fill();
     ctx.fillStyle = '#231802';
     ctx.font = 'bold 18px ' + CARD_FONT;
     ctx.textAlign = 'center';
-    ctx.fillText('내 상식 티어 확인하기', 217, 922);
+    ctx.fillText('내 상식 티어 확인하기', 217, 952);
     ctx.textAlign = 'left';
 
     ctx.fillStyle = '#8A9AA0';
-    ctx.font = '16px ' + CARD_FONT;
-    ctx.fillText('health-mbti-lab.github.io/ox-quiz', 52, 1002);
-    ctx.fillText('건강 및 자산관리 연구소', 460, 1002);
+    ctx.font = '15px ' + CARD_FONT;
+    ctx.fillText('health-mbti-lab.github.io/ox-quiz', 52, 1000);
+    ctx.textAlign = 'right';
+    ctx.fillText('건강 및 자산관리 연구소', 668, 1000);
+    ctx.textAlign = 'left';
 
     return cv.toDataURL('image/png');
   }

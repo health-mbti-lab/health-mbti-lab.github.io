@@ -424,8 +424,8 @@
     var total = ca + cb;
     var pa = pct(ca, total), pb = 100 - pa;
     $('ratioRows').innerHTML =
-      '<div class="ratio-row' + (k === 'A' ? ' mine' : '') + '"><div class="lbl"><span>A · ' + esc(r.a.t) + '</span><b>' + pa + '%</b></div><div class="ratio-track"><i style="width:' + pa + '%"></i></div></div>' +
-      '<div class="ratio-row other' + (k === 'B' ? ' mine' : '') + '"><div class="lbl"><span>B · ' + esc(r.b.t) + '</span><b>' + pb + '%</b></div><div class="ratio-track"><i style="width:' + pb + '%"></i></div></div>';
+      '<div class="ratio-row ' + (k === 'A' ? 'mine' : 'other') + '"><div class="lbl"><span>A · ' + esc(r.a.t) + '</span><b>' + pa + '%</b></div><div class="ratio-track"><i style="width:' + pa + '%"></i></div></div>' +
+      '<div class="ratio-row ' + (k === 'B' ? 'mine' : 'other') + '"><div class="lbl"><span>B · ' + esc(r.b.t) + '</span><b>' + pb + '%</b></div><div class="ratio-track"><i style="width:' + pb + '%"></i></div></div>';
     $('ratioTitle').textContent = '내 선택과 다른 참여자 경향';
     $('ratioBox').classList.remove('hidden');
 
@@ -469,7 +469,7 @@
       var pm = pct(k === 'A' ? ca : cb, total);
       var other = k === 'A' ? r.b : r.a;
       var po = 100 - pm;
-      rows += '<div class="ratio-row' + (o.orient === 'future' ? ' mine' : '') + '">' +
+      rows += '<div class="ratio-row ' + (o.orient === 'future' ? 'mine' : 'other') + '">' +
         '<div class="lbl"><span>' + (i + 1) + '. ' + esc(o.t) + '</span><b>' + pm + '%</b></div>' +
         '<div class="ratio-track"><i style="width:' + pm + '%"></i></div>' +
         '<div class="lbl" style="margin-top:6px"><span style="color:var(--muted)">반대 · ' + esc(other.t) + '</span><b style="color:var(--muted);font-weight:700">' + po + '%</b></div>' +
@@ -728,38 +728,40 @@
     wrap(ctx, type.pres[0][1], 560, 2).forEach(function(line, i){ ctx.fillText(line, 76, 462 + i * 32); });
 
     ctx.fillStyle = '#FFFFFF';
-    rr(ctx, 24, 596, W - 48, 356, 28); ctx.fill();
-    ctx.strokeStyle = '#DED6E6'; ctx.lineWidth = 2; rr(ctx, 24, 596, W - 48, 356, 28); ctx.stroke();
+    rr(ctx, 24, 596, W - 48, 384, 28); ctx.fill();
+    ctx.strokeStyle = '#DED6E6'; ctx.lineWidth = 2; rr(ctx, 24, 596, W - 48, 384, 28); ctx.stroke();
 
     ctx.fillStyle = '#52407B';
     ctx.font = 'bold 17px ' + CARD_FONT;
-    ctx.fillText('내 선택', 52, 642);
+    ctx.fillText('내 선택', 52, 640);
 
-    var y = 686;
+    var y = 682;
     ROUNDS.forEach(function(r, i){
       var k = res.picks[i] || 'A';
       var o = k === 'A' ? r.a : r.b;
       ctx.fillStyle = o.orient === 'future' ? '#6B4E9B' : '#B08442';
-      ctx.font = 'bold 18px ' + CARD_FONT;
+      ctx.font = 'bold 17px ' + CARD_FONT;
       ctx.fillText(o.orient === 'future' ? '미래' : '지금', 52, y);
       ctx.fillStyle = '#12212B';
       ctx.font = '19px ' + CARD_FONT;
-      ctx.fillText(fit(ctx, o.t, 470), 118, y);
-      y += 44;
+      ctx.fillText(fit(ctx, (i + 1) + '. ' + o.t, 500), 118, y);
+      y += 40;
     });
 
     ctx.fillStyle = '#E3A52C';
-    rr(ctx, 52, 886, 330, 50, 14); ctx.fill();
+    rr(ctx, 52, 908, 330, 50, 14); ctx.fill();
     ctx.fillStyle = '#231802';
     ctx.font = 'bold 18px ' + CARD_FONT;
     ctx.textAlign = 'center';
-    ctx.fillText('내 밸런스 타입 확인하기', 217, 918);
+    ctx.fillText('내 밸런스 타입 확인하기', 217, 940);
     ctx.textAlign = 'left';
 
     ctx.fillStyle = '#8A9AA0';
-    ctx.font = '16px ' + CARD_FONT;
-    ctx.fillText('health-mbti-lab.github.io/balance', 52, 1002);
-    ctx.fillText('건강 및 자산관리 연구소', 466, 1002);
+    ctx.font = '15px ' + CARD_FONT;
+    ctx.fillText('health-mbti-lab.github.io/balance', 52, 1014);
+    ctx.textAlign = 'right';
+    ctx.fillText('건강 및 자산관리 연구소', 668, 1014);
+    ctx.textAlign = 'left';
 
     return cv.toDataURL('image/png');
   }
