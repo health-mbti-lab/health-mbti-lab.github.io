@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>내 몸값 &amp; 병원비 방어력 계산기 | 건강 및 자산관리 연구소</title>
+<meta name="description" content="생활습관·건강상태·보장 6문항, 30초. 내 건강 방패 내구도와 1년 병원비 자부담 시뮬레이션, 취약 영역 2가지를 무료로 확인하세요. 결과 먼저, 이메일은 선택.">
+<meta property="og:title" content="내 몸값 &amp; 병원비 방어력 계산기 (6문항·30초)">
+<meta property="og:description" content="정확한 진단이 명쾌한 솔루션을 만듭니다. 6문항이면 내 건강 방패 내구도와 예상 병원비 자부담이 나옵니다.">
+<meta property="og:image" content="https://health-mbti-lab.github.io/defense/assets/og-thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://health-mbti-lab.github.io/defense/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="건강 및 자산관리 연구소">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://health-mbti-lab.github.io/defense/assets/og-thumbnail.jpg">
+<meta name="theme-color" content="#123141">
+<link rel="icon" href="assets/pudri-sm.png">
+<link rel="stylesheet" href="../styles/content.css">
+<style>
+  :root{ --accent:#118D80; --accent-ink:#0B6A61; --accent-soft:#E0F3EF; }
+  @media (prefers-color-scheme: dark){ :root{ --accent:#2FBFAE; --accent-ink:#5FD6C6; --accent-soft:#15342F; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.2c0 4.4-3 7.6-7 9.8-4-2.2-7-5.4-7-9.8V6l7-3z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9 11.6l2.1 2.1L15.3 9.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>건강 및 자산관리 연구소<small>HEALTH &amp; ASSET LAB</small></span>
+    </div>
+    <span class="lab-tag">LAB REPORT 04</span>
+  </header>
+
+  <main>
+    <!-- ============ INTRO ============ -->
+    <section id="viewIntro">
+      <div class="hero">
+        <div class="hero-top">
+          <div class="hero-eyebrow">4TH LAB REPORT · DEFENSE POWER</div>
+          <h1>내 몸값은<br><span>얼마나</span> 지켜지고 있을까?</h1>
+          <p class="slogan">“정확한 진단이 명쾌한 솔루션을 만듭니다”</p>
+        </div>
+        <div class="hero-art"><img src="assets/pudri.png" width="420" height="420" alt="건강 및 자산관리 연구소 공식 마스코트 푸드리" fetchpriority="high"></div>
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p>생활습관·건강상태·보장 <strong>6문항 · 30초</strong>면 내 <strong>건강 방패 내구도</strong>와 1년 병원비 자부담 규모가 나옵니다.</p>
+            <div class="meta-chips"><span>6문항</span><span>30초</span><span>무료</span></div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="startBtn">내 방패 내구도 계산하기</button>
+          <p class="hero-note">민감한 실금액은 묻지 않습니다 · 구간 선택형</p>
+        </div>
+      </div>
+
+      <div class="preview">
+        <h3>이렇게 계산합니다</h3>
+        <div class="axis-grid">
+          <div class="axis-item"><span class="axis-ico">🌙</span><div><b>생활습관</b><small>수면 · 활동량</small></div></div>
+          <div class="axis-item"><span class="axis-ico">🩺</span><div><b>건강 상태</b><small>지병·복약 · 병원 이용</small></div></div>
+          <div class="axis-item"><span class="axis-ico">🧾</span><div><b>보장 점검</b><small>실손 세대 · 진단비</small></div></div>
+          <div class="axis-item"><span class="axis-ico">🪙</span><div><b>비상금</b><small>3개월치 여부</small></div></div>
+        </div>
+      </div>
+
+      <div class="preview">
+        <h3>방패 내구도는 이렇게 나옵니다</h3>
+        <div class="tier-row"><span class="em">🛡️</span><span class="nm">철벽 방패</span><span class="rt">80~100%</span></div>
+        <div class="tier-row"><span class="em">🧱</span><span class="nm">든든 방패</span><span class="rt">65~79%</span></div>
+        <div class="tier-row"><span class="em">🩹</span><span class="nm">금 간 방패</span><span class="rt">50~64%</span></div>
+        <div class="tier-row"><span class="em">🪶</span><span class="nm">얇은 방패</span><span class="rt">0~49%</span></div>
+      </div>
+
+      <div class="trust">
+        <b>🔒 개인정보·안내 문구</b>
+        <p>이름·연령대·이메일 없이 <strong>문항만 고르면 결과가 바로</strong> 나옵니다. 이메일·연락처는 결과 화면에서 <strong>원할 때만</strong> 남기는 선택 입력이고, 남긴 연락처로 영업·권유 전화는 하지 않습니다. 계산 결과는 <strong>시뮬레이션 기준 예시</strong>이며 실제 병원비·보험금은 진료 내용과 약관에 따라 달라집니다.</p>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-head">
+        <span id="qStepText">질문 1 / 6</span>
+        <span id="qPercentText">17%</span>
+      </div>
+      <div class="bar"><i id="progressFill" style="width:17%"></i></div>
+      <div class="q-card">
+        <span class="q-axis" id="qAxisTag">생활습관</span>
+        <h2 class="q-title" id="qTitle"></h2>
+        <div class="opts" id="qOptions"></div>
+        <p class="q-hint">정답은 없습니다. 지금 내 모습에 가장 가까운 쪽을 탭해 주세요.</p>
+      </div>
+      <div class="quiz-foot">
+        <button type="button" class="link-btn hidden" id="prevQBtn">← 이전 질문</button>
+        <button type="button" class="link-btn" id="quitBtn">처음으로</button>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="viewResult" class="hidden">
+      <div class="res-hero">
+        <div class="res-code" id="resCode">REPORT 04 · DEFENSE POWER</div>
+        <div class="res-name" id="resName">든든 방패</div>
+        <p class="res-tag" id="resTag"></p>
+        <div class="gauge-wrap">
+          <div class="gauge" id="gauge"><i><b id="gaugeNum">72%</b><small>내구도</small></i></div>
+          <div class="gauge-info">
+            <div class="k">HEALTH SHIELD</div>
+            <div class="v" id="gaugeTitle">건강 방패 내구도 72%</div>
+            <div class="s" id="gaugeSub">한두 곳만 메우면 1년 병원비 충격을 크게 줄일 수 있는 상태예요.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="receipt" id="receipt">
+        <div class="receipt-head"><h4>🧾 몸값 영수증 <span style="color:var(--muted);font-weight:700">(시뮬레이션 기준 예시)</span></h4><span>1년 기준</span></div>
+        <div id="receiptRows"></div>
+        <p class="receipt-note">입원 5일 1회 · 외래 12회 · 검사·영상 3종을 가정한 <strong>예시 금액</strong>입니다. 실제 병원비와 보험금은 진료 내용·병원·약관에 따라 달라집니다.</p>
+      </div>
+
+      <div class="mini-scores" id="miniScores"></div>
+
+      <div class="share-first" id="shareFirst">
+        <span class="share-first-badge">🎉 계산 완료</span>
+        <h4 class="share-first-title">내 방패 내구도 공유하기</h4>
+        <p class="share-first-desc">연락처를 남기지 않아도 내 결과 카드를 만들어 바로 보낼 수 있어요.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" id="topShareCardBtn">🖼️ 내 결과 카드 만들기 · 공유</button>
+          <button type="button" class="btn btn-ghost" id="topShareLinkBtn">🔗 테스트 링크 복사</button>
+        </div>
+        <div class="share-first-preview hidden" id="topShareCardWrap">
+          <img id="topShareCardPreview" alt="내 방패 내구도 결과 카드">
+          <a id="topShareCardSave" class="btn btn-ghost" download style="margin-top:10px;display:block">⬇️ 이미지로 저장하기</a>
+          <p class="share-first-hint">이미지를 길게 눌러 저장해도 돼요.</p>
+        </div>
+      </div>
+
+      <div id="weakBlock">
+        <div class="sec-title">취약 영역 2가지 <em>WEAK POINT</em></div>
+        <div id="weakCards"></div>
+      </div>
+
+      <div class="sec-title">이 방패의 강점과 주의점 <em>TYPE NOTE</em></div>
+      <div class="sr-grid">
+        <div class="sr good"><h5>💪 지금 잘하고 있는 것</h5><ul id="resStrengths"></ul></div>
+        <div class="sr risk"><h5>⚠️ 놓치기 쉬운 부분</h5><ul id="resRisks"></ul></div>
+      </div>
+
+      <div class="sec-title">오늘의 처방 <em>ONE POINT</em></div>
+      <div class="insight warm" id="adviceBox">
+        <span class="tag">한 가지만 바꾼다면</span>
+        <h5 id="adviceTitle">한 가지만 바꾸면 달라집니다</h5>
+        <p id="adviceText"></p>
+      </div>
+      <div id="resInsights"></div>
+
+      <div class="sec-title">무료 체크리스트 받기 <em>FREE PDF</em></div>
+      <div class="db-block" id="dbBlock">
+        <div class="pdf-panel locked" id="pdfPanel">
+          <span class="pdf-badge" id="pdfPanelBadge">🎁 이메일 1칸으로 즉시 받기</span>
+          <p class="pdf-title" id="pdfPanelTitle">5분 건강·자산 점검표 PDF</p>
+          <p class="pdf-desc" id="pdfPanelDesc">이메일과 연령대만 고르면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아져요. 내 방패 내구도 결과와 함께 보관해 두세요.</p>
+          <div id="dbEmailForm">
+            <div class="field">
+              <label for="dbEmail">이메일 <span>(필수)</span></label>
+              <input class="input" id="dbEmail" type="email" inputmode="email" maxlength="60" placeholder="example@email.com" autocomplete="email">
+            </div>
+            <div class="field" id="dbAgeField">
+              <label>연령대 <span>(필수 선택)</span></label>
+              <div class="pills" id="dbAgePills">
+                <button type="button" class="pill" data-age="20대">20대</button>
+                <button type="button" class="pill" data-age="30대">30대</button>
+                <button type="button" class="pill" data-age="40대">40대</button>
+                <button type="button" class="pill" data-age="50대">50대</button>
+                <button type="button" class="pill" data-age="60대 이상">60대 이상</button>
+              </div>
+            </div>
+            <label class="consent" for="dbConsent">
+              <input type="checkbox" id="dbConsent">
+              <span><b>[필수]</b> 체크리스트 PDF 발송을 위한 이메일·진단 결과 수집·이용에 동의합니다.</span>
+            </label>
+            <p class="form-err hidden" id="dbEmailErr"></p>
+            <button type="button" class="btn btn-primary" id="dbEmailSubmit">체크리스트 PDF 즉시 받기</button>
+            <p class="db-hint">제출하면 PDF가 바로 다운로드되고, 아래에 다시 받기 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
+          </div>
+          <div class="pdf-actions hidden" id="pdfActions">
+            <a class="btn btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📥 체크리스트 PDF 바로 열기 / 다시 받기</a>
+            <a class="btn btn-ghost" id="pdfSaveBtn" href="#" download>⬇️ PDF 저장</a>
+          </div>
+          <details class="db-privacy">
+            <summary>개인정보 수집·이용 안내</summary>
+            <ul>
+              <li>수집·이용 목적: 진단 결과 리포트 제공, 체크리스트 PDF 제공, 1:1 무료 리포트 추첨 안내</li>
+              <li>수집 항목: [필수] 이메일, 진단 결과 / [선택] 연락처</li>
+              <li>보유·이용 기간: 수집일로부터 1년 (철회 요청 시 즉시 파기)</li>
+              <li>제3자 제공 없음 · 동의를 거부할 권리가 있으며, 거부해도 결과는 볼 수 있습니다.</li>
+            </ul>
+          </details>
+          <p class="pdf-note">선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.</p>
+        </div>
+
+        <div class="vip-panel" id="vipPanel">
+          <span class="vip-badge">👑 추첨 · 선택 입력</span>
+          <h4 class="vip-title">VIP 및 기업 컨설팅 전문가 1:1 무료 상담</h4>
+          <p class="vip-desc">연락처를 남기면 매주 추첨으로 <strong>건강 및 자산관리 전문가의 1:1 맞춤 점검</strong>을 받을 수 있어요. 남기지 않아도 결과와 체크리스트는 그대로 이용됩니다.</p>
+          <div id="vipForm">
+            <div class="field">
+              <label for="dbPhone">연락처 <span>(선택)</span></label>
+              <input class="input" id="dbPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+            </div>
+            <label class="consent" for="vipConsent">
+              <input type="checkbox" id="vipConsent">
+              <span><b>[필수]</b> 추첨 응모를 위한 연락처 수집·이용에 동의합니다.</span>
+            </label>
+            <p class="form-err hidden" id="vipErr"></p>
+            <button type="button" class="btn btn-ghost" id="dbVipSubmit">연락처 남기고 무료 추첨 응모</button>
+            <p class="db-hint">당첨 안내 외에는 연락하지 않습니다.</p>
+          </div>
+          <p class="vip-done hidden" id="vipDone">✅ 응모 완료! 추첨 결과는 남긴 연락처로만 안내드립니다.</p>
+        </div>
+      </div>
+
+      <div class="openchat">
+        <div class="k">1:1 OPEN CHAT</div>
+        <h4>VIP 및 기업 컨설팅 전문가<br>1:1 무료 상담</h4>
+        <p>내 방패 내구도와 취약 영역 해석이 궁금하다면 결과 화면을 보면서 바로 물어보세요.</p>
+        <a class="btn" href="https://open.kakao.com/o/sJfAve1i" target="_blank" rel="noopener noreferrer">💬 카카오 오픈채팅으로 상담하기</a>
+        <p class="tiny">카카오톡 앱에서 열려요 · 영업·권유 전화 없음</p>
+      </div>
+
+      <div class="share-panel">
+        <h4>결과 공유하기</h4>
+        <p>내 방패 내구도를 카톡·단톡방에 공유해 보세요. 카톡에는 이미지와 링크를 따로 보내면 깔끔합니다.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" id="shareCardImgBtn">🖼️ 내 결과 카드 저장·공유</button>
+          <button type="button" class="btn btn-gold" id="shareResultLinkBtn">🔗 내 결과 링크 보내기</button>
+          <button type="button" class="btn btn-ghost" id="shareTestLinkBtn">💬 테스트 링크 보내기</button>
+        </div>
+        <div class="copybox hidden" id="shareBoxWrap">
+          <textarea id="shareBoxText" rows="3" readonly></textarea>
+        </div>
+        <div class="hidden" id="shareCardWrap" style="margin-top:12px">
+          <img id="shareCardPreview" alt="내 방패 내구도 결과 카드" style="width:100%;border-radius:14px;border:1px solid var(--line);display:block">
+          <a id="downloadCardLink" class="btn btn-ghost" download style="margin-top:8px;display:block">⬇️ 이미지로 저장하기</a>
+        </div>
+      </div>
+
+      <div class="res-foot">
+        <button type="button" class="btn btn-ghost" id="restartBtn">다시 계산하기</button>
+        <button type="button" class="btn btn-ghost" id="topBtn">맨 위로</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <b>건강 및 자산관리 연구소 · HEALTH &amp; ASSET LAB</b><br>
+    본 계산기는 자가 점검용 정보이며 의학적 진단이나 보험·금융 상품의 권유가 아닙니다.<br>
+    병원비·보험금은 시뮬레이션 기준 예시입니다. © 2026 HEALTH &amp; ASSET LAB
+  </footer>
+</div>
+<iframe name="gformSink" title="응답 전송" style="position:absolute;width:0;height:0;border:0;opacity:0" aria-hidden="true"></iframe>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var PAGE_URL = 'https://health-mbti-lab.github.io/defense/';
+  var CHECKLIST_PDF = '/assets/health-asset-checklist.pdf';
+  var CHECKLIST_PDF_NAME = 'health-asset-checklist.pdf';
+
+  var CH_KEY = 'hal_ch';
+  var CH = (function(){
+    try{
+      var q = (new URLSearchParams(window.location.search).get('ch') || '').trim().toLowerCase();
+      if (q) sessionStorage.setItem(CH_KEY, q.slice(0, 12));
+      return sessionStorage.getItem(CH_KEY) || '';
+    } catch(e){ return ''; }
+  })();
+  function withChannel(value){
+    var base = (value || '').trim();
+    if (!CH) return base;
+    return base ? base + ' [ch:' + CH + ']' : '[ch:' + CH + ']';
+  }
+
+  // 3탄(퇴직 나이) 폼의 자유서술 '등급'·'점수' 칸을 그대로 쓴다. 연령대는 선택형(RADIO)이라 필수 1탭.
+  var DB_AGE_REQUIRED = true;
+  var GFORM = {
+    base: 'https://docs.google.com/forms/d/e/1FAIpQLSfNWlm-qfRJkH60QzHJPR_ZnFCtpT13KgZwOyXG_97TReBz3w',
+    entity: {
+      name: '1731003009',
+      age: '174600378',
+      grade: '1475207273',
+      scores: '143423171',
+      interests: '61656607',
+      email: '844865136',
+      phone: '231449489',
+      referrer: '1778562636'
+    }
+  };
+
+  var CATS = {
+    sleep:     { label:'수면 리듬',      icon:'🌙', short:'수면',      advice:'평일과 주말 기상 시간 차이를 1시간 안으로 줄이고, 잘 때 방 온도를 조금 낮춰 보세요.' },
+    exercise:  { label:'운동·활동량',    icon:'🏃', short:'운동',      advice:'주 3회 20분 빠르게 걷기부터 시작해 보세요. 운동은 병원비를 줄이는 가장 값싼 보장입니다.' },
+    condition: { label:'지병·복약 관리', icon:'💊', short:'지병 관리', advice:'관리 중인 질환이 있다면 정기 검사·복약 일정을 캘린더에 고정해 두면 급성 악화로 인한 입원을 줄이는 데 도움이 됩니다.' },
+    visit:     { label:'병원 이용 패턴', icon:'🏥', short:'병원 이용', advice:'같은 증상으로 과를 옮겨 다니면 비급여 지출이 늘기 쉽습니다. 한 곳에서 경과를 보는 편이 낫습니다.' },
+    silson:    { label:'실손보험 상태',  icon:'🧾', short:'실손',      advice:'보험사 앱에서 내 실손 세대와 자기부담금을 확인해 두면 청구 때 놓치는 돈을 줄일 수 있습니다.' },
+    extra:     { label:'진단비·비상금',  icon:'🪙', short:'진단비·비상금', advice:'비상금 3개월치와 진단비 보장을 함께 두면 갑작스러운 입원에도 통장이 흔들리지 않습니다.' }
+  };
+
+  var QUESTIONS = [
+    { cat:'sleep', axis:'생활습관', q:'평일 밤, 실제로 잠드는 시간은?', opts:[
+      { t:'7시간 이상 규칙적으로 잔다', v:100 },
+      { t:'6시간 안팎', v:70 },
+      { t:'5시간 이하이거나 들쭉날쭉', v:30 } ] },
+    { cat:'exercise', axis:'생활습관', q:'일주일 동안 땀 흘리는 활동은?', opts:[
+      { t:'주 3회 이상 운동한다', v:100 },
+      { t:'주 1~2회, 또는 자주 걷는다', v:70 },
+      { t:'거의 움직이지 않는다', v:30 } ] },
+    { cat:'condition', axis:'건강 상태', q:'지금 관리 중인 질환이나 복약이 있나요?', opts:[
+      { t:'특별한 지병이 없다', v:100 },
+      { t:'혈압·혈당·고지혈증 등을 관리 중이다', v:60 },
+      { t:'최근 2년 안에 입원·수술을 했다', v:35 } ] },
+    { cat:'visit', axis:'건강 상태', q:'최근 2년, 병원은 얼마나 다녔나요?', opts:[
+      { t:'거의 가지 않았다', v:100 },
+      { t:'연 1~2회 외래 정도', v:70 },
+      { t:'연 4회 이상, 또는 도수·한방 등 비급여 이용', v:35 } ] },
+    { cat:'silson', axis:'보장 점검', q:'내 실손보험은 어느 쪽에 가깝나요?', opts:[
+      { t:'1~2세대 실손 (자기부담이 낮은 편)', v:100 },
+      { t:'3~4세대 실손 (자기부담 20~30%)', v:70 },
+      { t:'가입은 했는데 세대·자기부담을 모른다', v:50 },
+      { t:'실손보험이 없다', v:15 } ] },
+    { cat:'extra', axis:'보장 점검', q:'진단비·입원일당과 비상금은?', opts:[
+      { t:'진단비가 있고 비상금도 3개월치 이상', v:100 },
+      { t:'진단비는 있지만 비상금이 부족하다', v:60 },
+      { t:'보장도 얇고 비상금도 거의 없다', v:25 } ] }
+  ];
+
+  var TIERS = [
+    { min:80, key:'STEEL',  em:'🛡️', name:'철벽 방패',
+      tag:'생활습관과 보장이 함께 받쳐 주는, 흔들리지 않는 방어력',
+      adviceTitle:'이 방패는 ‘관리’로 유지됩니다',
+      advice:'지금 수준이면 갑작스러운 입원 한 번은 통장으로 넘길 수 있어요. 다만 실손은 갱신 때 보험료와 보장이 함께 바뀔 수 있으니, 1년에 한 번 보장 점검일을 정해 두세요.' },
+    { min:65, key:'SOLID',  em:'🧱', name:'든든 방패',
+      tag:'한두 곳만 메우면 1년 병원비 충격을 크게 줄일 수 있는 상태',
+      adviceTitle:'비어 있는 한 칸부터 메우세요',
+      advice:'생활습관은 이미 절반 이상 되어 있어요. 아래 취약 영역 1번 하나만 3개월 안에 손봐도 내 부담 시뮬레이션이 눈에 띄게 줄어듭니다.' },
+    { min:50, key:'CRACK',  em:'🩹', name:'금 간 방패',
+      tag:'작은 입원 한 번에도 통장이 흔들릴 수 있는 상태',
+      adviceTitle:'보장과 습관을 동시에 한 칸씩',
+      advice:'지금은 비급여 지출이 그대로 내 부담이 되기 쉬워요. 실손 세대·자기부담금을 확인하는 일이 가장 빠른 개선이고, 수면·활동량은 4주만 바꿔도 체감이 옵니다.' },
+    { min:0,  key:'THIN',   em:'🪶', name:'얇은 방패',
+      tag:'생활습관과 보장 두 곳이 동시에 비어 있는 상태',
+      adviceTitle:'오늘은 딱 두 가지만',
+      advice:'한 번에 다 바꾸려 하면 지속되지 않아요. ① 이번 달 병원·검진 예약 1건 ② 실손보험 가입 여부와 세대 확인 — 이 두 가지만 먼저 끝내 보세요.' }
+  ];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function won(n){ return Math.round(n / 10000) + '만원'; }
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+  var toastTimer = null;
+  function showToast(msg){
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  var qIndex = 0, answers = [], current = null, dbAge = '';
+
+  function showView(id){
+    ['viewIntro','viewQuiz','viewResult'].forEach(function(v){ $(v).classList.toggle('hidden', v !== id); });
+    window.scrollTo({ top:0, behavior:'auto' });
+  }
+
+  /* ---------- quiz ---------- */
+  function renderQuestion(){
+    var q = QUESTIONS[qIndex];
+    $('qStepText').textContent = '질문 ' + (qIndex + 1) + ' / ' + QUESTIONS.length;
+    var pct = Math.round((qIndex + 1) / QUESTIONS.length * 100);
+    $('qPercentText').textContent = pct + '%';
+    $('progressFill').style.width = pct + '%';
+    $('qAxisTag').textContent = q.axis;
+    $('qTitle').textContent = q.q;
+    $('prevQBtn').classList.toggle('hidden', qIndex === 0);
+    var wrap = $('qOptions');
+    wrap.innerHTML = '';
+    q.opts.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.innerHTML = '<span class="key">' + (i + 1) + '</span><span>' + esc(o.t) + '</span>';
+      b.addEventListener('click', function(){
+        answers[qIndex] = o.v;
+        if (qIndex + 1 < QUESTIONS.length){ qIndex += 1; renderQuestion(); window.scrollTo({ top:0, behavior:'smooth' }); }
+        else finishQuiz();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function finishQuiz(){
+    var cats = {};
+    QUESTIONS.forEach(function(q, i){ cats[q.cat] = answers[i]; });
+    var health = Math.round((cats.sleep + cats.exercise + cats.condition + cats.visit) / 4);
+    var cover = Math.round((cats.silson + cats.extra) / 2);
+    var durability = Math.round(health * 0.45 + cover * 0.55);
+    durability = Math.max(3, Math.min(100, durability));
+
+    var total, nonCover;
+    if (health >= 70){ total = 3200000; nonCover = 350000; }
+    else if (health >= 50){ total = 3800000; nonCover = 500000; }
+    else { total = 4600000; nonCover = 700000; }
+
+    var rate = cover >= 90 ? 0.80 : cover >= 70 ? 0.70 : cover >= 55 ? 0.60 : cover >= 40 ? 0.50 : 0.15;
+    var covered = Math.round(total * rate / 10000) * 10000;
+    var burden = total - covered + nonCover;
+
+    var order = Object.keys(cats).sort(function(a, b){ return cats[a] - cats[b]; });
+    var weak = order.slice(0, 2);
+    var strong = order.slice().reverse().slice(0, 2);
+
+    var res = { durability:durability, health:health, cover:cover, cats:cats, total:total, covered:covered, nonCover:nonCover, burden:burden, weak:weak, strong:strong };
+    var lead = { name:'', age:'', concerns:['보장·비상금 점검'], phone:'', email:'', referrer:'', emailSent:false, phoneSent:false };
+    current = { lead: lead, res: res, tier: tierOf(durability), shared:false };
+    renderResult();
+    showView('viewResult');
+  }
+
+  function tierOf(d){
+    for (var i = 0; i < TIERS.length; i += 1){ if (d >= TIERS[i].min) return TIERS[i]; }
+    return TIERS[TIERS.length - 1];
+  }
+
+  function renderResult(){
+    var res = current.res, tier = current.tier;
+    $('resName').textContent = tier.name;
+    $('resTag').innerHTML = '<b>' + esc(tier.tag) + '</b>';
+    var g = $('gauge');
+    g.style.background = 'conic-gradient(#F6D38A 0 ' + res.durability + '%, rgba(255,255,255,.16) ' + res.durability + '% 100%)';
+    $('gaugeNum').textContent = res.durability + '%';
+    $('gaugeTitle').textContent = '건강 방패 내구도 ' + res.durability + '%';
+    $('gaugeSub').textContent = tier.adviceTitle + ' — 아래 처방을 확인해 보세요.';
+
+    // 영수증
+    var rows = [
+      ['입원 5일 (1회)', res.total === 3200000 ? 1500000 : res.total === 3800000 ? 1800000 : 2200000],
+      ['외래 12회', res.total === 3200000 ? 1000000 : res.total === 3800000 ? 1200000 : 1400000],
+      ['검사·영상 3종', res.total === 3200000 ? 700000 : res.total === 3800000 ? 800000 : 1000000]
+    ];
+    var html = '';
+    rows.forEach(function(r){ html += '<div class="receipt-row"><span class="lb">' + r[0] + '</span><span class="dots"></span><span class="vl">' + won(r[1]) + '</span></div>'; });
+    html += '<div class="receipt-row"><span class="lb"><b>총 진료비(예시)</b></span><span class="dots"></span><span class="vl">' + won(res.total) + '</span></div>';
+    html += '<div class="receipt-row"><span class="lb">실손 보상(예상)</span><span class="dots"></span><span class="vl" style="color:var(--teal-ink)">−' + won(res.covered) + '</span></div>';
+    html += '<div class="receipt-row"><span class="lb">비급여·비보장</span><span class="dots"></span><span class="vl" style="color:var(--coral)">+' + won(res.nonCover) + '</span></div>';
+    html += '<div class="receipt-row total"><span class="lb"><b>내 부담(예상)</b></span><span class="dots"></span><span class="vl">' + won(res.burden) + '</span></div>';
+    $('receiptRows').innerHTML = html;
+
+    // 미니 스코어
+    var ms = '';
+    [['생활습관', res.cats.sleep, res.cats.exercise], ['건강 상태', res.cats.condition, res.cats.visit], ['보장 점검', res.cats.silson, res.cats.extra]].forEach(function(a){
+      var v = Math.round((a[1] + a[2]) / 2);
+      ms += '<div class="mini-score' + (v < 50 ? ' low' : '') + '"><div class="lab">' + a[0] + '</div><div class="num">' + v + '<small>점</small></div><div class="rbar"><i style="width:' + Math.max(6, v) + '%"></i></div></div>';
+    });
+    $('miniScores').innerHTML = ms;
+
+    // 취약 영역
+    var wc = '';
+    res.weak.forEach(function(key, i){
+      var c = CATS[key], v = res.cats[key];
+      wc += '<div class="insight"><span class="tag">취약 영역 ' + (i + 1) + ' · ' + v + '점</span>' +
+            '<h5>' + c.icon + ' ' + c.label + ' — ' + (v < 40 ? '지금 가장 약한 고리' : '한 칸만 보강하면 좋은 곳') + '</h5>' +
+            '<p>' + c.advice + '</p></div>';
+    });
+    $('weakCards').innerHTML = wc;
+
+    // 강점/주의
+    var st = '', rk = '';
+    res.strong.forEach(function(key){ st += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — ' + CATS[key].advice + '</li>'; });
+    res.weak.forEach(function(key){ rk += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — 이 영역이 비면 병원비가 그대로 내 몫이 됩니다.</li>'; });
+    $('resStrengths').innerHTML = st;
+    $('resRisks').innerHTML = rk;
+
+    $('adviceTitle').textContent = tier.adviceTitle;
+    $('adviceText').textContent = tier.advice;
+
+    var ins = '';
+    ins += '<div class="insight"><span class="tag">숫자로 보기</span><h5>방패가 막아 준 금액 ' + won(res.covered) + '</h5><p>같은 진료를 받아도 보장 상태에 따라 내 통장에서 나가는 돈은 ' + won(res.covered) + '만큼 달라질 수 있어요. 이 금액이 곧 보장의 값어치입니다.</p></div>';
+    ins += '<div class="insight warm"><span class="tag">다음 단계</span><h5>1년에 한 번, 보장 점검일을 정하세요</h5><p>생일이나 연말처럼 기억하기 쉬운 날을 정해 실손 세대·자기부담금·진단비 한도를 확인해 두면, 갱신 때 오르는 보험료도 미리 대비할 수 있습니다.</p></div>';
+    $('resInsights').innerHTML = ins;
+
+    if (!current.shared){
+      $('pdfPanelBadge').textContent = '🎁 이메일 1칸으로 즉시 받기';
+      $('pdfPanelTitle').textContent = '무료 맞춤 체크리스트 PDF';
+      $('pdfPanelDesc').innerHTML = '이메일과 연령대만 고르면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아져요. 내 방패 내구도 ' + res.durability + '% 결과와 함께 보관해 두세요.';
+    } else {
+      $('pdfPanelBadge').textContent = '🎁 이메일 1칸으로 즉시 받기';
+      $('pdfPanelTitle').textContent = '무료 맞춤 체크리스트 PDF';
+    }
+    $('restartBtn').textContent = '다시 계산하기';
+  }
+
+  /* ---------- google form ---------- */
+  function postToForm(lead, res){
+    try{
+      var e = GFORM.entity;
+      var f = document.createElement('form');
+      f.method = 'POST';
+      f.action = GFORM.base + '/formResponse';
+      f.target = 'gformSink';
+      f.style.display = 'none';
+      function add(name, value){
+        if (value === undefined || value === null || value === '') return;
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'entry.' + name;
+        input.value = value;
+        f.appendChild(input);
+      }
+      var tier = tierOf(res.durability);
+      var weakLabels = (res.weak || []).map(function(k){ return CATS[k].short; }).join('·');
+      add(e.name, lead.name || '익명');
+      add(e.age, lead.age || '미입력');
+      add(e.grade, '① 방어력 계산기 · ' + tier.name + ' ' + res.durability + '%');
+      add(e.scores, '방패 ' + res.durability + ' / 생활 ' + res.cats.sleep + '·' + res.cats.exercise + ' / 보장 ' + res.cats.silson + '·' + res.cats.extra + ' / 예상 자부담 ' + won(res.burden) + ' / 취약 ' + weakLabels);
+      (lead.concerns || []).forEach(function(c){ add(e.interests, c); });
+      add(e.phone, lead.phone);
+      add(e.email, lead.email);
+      add(e.referrer, withChannel(lead.referrer));
+      document.body.appendChild(f);
+      f.submit();
+      setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 1500);
+    } catch(err){}
+  }
+
+  function triggerChecklistDownload(){
+    try{
+      var a = document.createElement('a');
+      a.href = CHECKLIST_PDF;
+      a.download = CHECKLIST_PDF_NAME;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return true;
+    } catch(e){ return false; }
+  }
+
+  function updatePdfPanel(lead){
+    $('dbEmailForm').classList.add('hidden');
+    $('pdfActions').classList.remove('hidden');
+    $('pdfPanelBadge').textContent = '✅ PDF 준비 완료';
+    $('pdfOpenBtn').href = CHECKLIST_PDF;
+    $('pdfSaveBtn').href = CHECKLIST_PDF;
+    $('pdfSaveBtn').setAttribute('download', CHECKLIST_PDF_NAME);
+    $('pdfPanel').classList.remove('locked');
+  }
+
+  function showDbError(errId, msg, fieldId){
+    var err = $(errId);
+    if (err){ err.textContent = msg; err.classList.remove('hidden'); }
+    var el = fieldId ? $(fieldId) : null;
+    if (!el) return;
+    if (el.type === 'checkbox'){ el.focus(); return; }
+    el.classList.add('invalid');
+    try { el.scrollIntoView({ behavior:'smooth', block:'center' }); el.focus({ preventScroll:true }); } catch(e){}
+  }
+  function clearDbError(errId, fieldId){
+    var err = $(errId); if (err) err.classList.add('hidden');
+    var el = fieldId ? $(fieldId) : null; if (el && el.type !== 'checkbox') el.classList.remove('invalid');
+  }
+
+  /* ---------- events ---------- */
+  $('startBtn').addEventListener('click', function(){
+    qIndex = 0; answers = []; renderQuestion(); showView('viewQuiz');
+  });
+  $('prevQBtn').addEventListener('click', function(){ if (qIndex > 0){ qIndex -= 1; renderQuestion(); } });
+  $('quitBtn').addEventListener('click', function(){ showView('viewIntro'); });
+
+  $('dbEmailSubmit').addEventListener('click', function(){
+    var email = $('dbEmail').value.trim();
+    if (!isValidEmail(email)){ showDbError('dbEmailErr', '이메일 형식을 확인해 주세요. (예: example@email.com)', 'dbEmail'); return; }
+    if (DB_AGE_REQUIRED && !dbAge){ showDbError('dbEmailErr', '연령대를 선택해 주세요. (폼 필수 항목)', 'dbAgeField'); return; }
+    if (!$('dbConsent').checked){ showDbError('dbEmailErr', '개인정보 수집·이용에 동의해 주세요.', 'dbConsent'); return; }
+    if (!current || !current.lead) return;
+    clearDbError('dbEmailErr', 'dbEmail');
+
+    var lead = current.lead;
+    lead.email = email;
+    lead.age = dbAge || '미입력';
+    if (!lead.emailSent){ postToForm(lead, current.res); lead.emailSent = true; }
+    updatePdfPanel(lead);
+    triggerChecklistDownload();
+    showToast('체크리스트 PDF를 내려받았어요! 아래 버튼으로 다시 열 수 있어요');
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(btn){
+    btn.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      dbAge = btn.dataset.age;
+      clearDbError('dbEmailErr');
+    });
+  });
+
+  $('dbVipSubmit').addEventListener('click', function(){
+    var phone = $('dbPhone').value.trim();
+    var digits = phone.replace(/[^0-9]/g, '');
+    if (!phone || digits.length < 9 || digits.length > 11){ showDbError('vipErr', '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'dbPhone'); return; }
+    if (DB_AGE_REQUIRED && !dbAge){ showDbError('vipErr', '위 체크리스트 카드에서 연령대를 먼저 선택해 주세요.', 'dbAgeField'); return; }
+    if (!$('vipConsent').checked){ showDbError('vipErr', '연락처 수집·이용에 동의해 주세요.', 'vipConsent'); return; }
+    if (!current || !current.lead) return;
+    clearDbError('vipErr', 'dbPhone');
+    var lead = current.lead;
+    lead.phone = phone;
+    lead.age = dbAge || '미입력';
+    if (!lead.phoneSent){ postToForm(lead, current.res); lead.phoneSent = true; }
+    $('vipForm').classList.add('hidden');
+    $('vipDone').classList.remove('hidden');
+    showToast('1:1 무료 상담 추첨에 응모했어요');
+  });
+
+  $('dbEmail').addEventListener('input', function(){ clearDbError('dbEmailErr', 'dbEmail'); });
+  $('dbPhone').addEventListener('input', function(){ clearDbError('vipErr', 'dbPhone'); });
+  $('dbConsent').addEventListener('change', function(){ clearDbError('dbEmailErr'); });
+  $('vipConsent').addEventListener('change', function(){ clearDbError('vipErr'); });
+
+  /* ---------- share ---------- */
+  function resultLink(){
+    if (!current) return PAGE_URL;
+    return PAGE_URL + '?d=' + current.res.durability + '&b=' + current.res.burden + '&n=' + encodeURIComponent((current.lead && current.lead.name) || '지인');
+  }
+
+  async function copyText(text, okMsg){
+    if (navigator.maxTouchPoints > 0 && navigator.share){
+      try { await navigator.share({ title:'내 몸값 & 병원비 방어력 계산기', text:text }); return; }
+      catch(e){ if (e && e.name === 'AbortError') return; }
+    }
+    $('shareBoxText').value = text;
+    $('shareBoxWrap').classList.remove('hidden');
+    try { await navigator.clipboard.writeText(text); showToast(okMsg); }
+    catch(e){ $('shareBoxText').focus(); $('shareBoxText').select(); showToast('아래 문구를 길게 눌러 복사해 주세요'); }
+  }
+
+  $('shareTestLinkBtn').addEventListener('click', function(){
+    var text = '생활습관·건강상태·보장 6문항, 30초면 내 건강 방패 내구도가 나옵니다.\n' + PAGE_URL;
+    copyText(text, '테스트 링크를 복사했어요');
+  });
+  $('topShareLinkBtn').addEventListener('click', function(){ $('shareTestLinkBtn').click(); });
+  $('shareResultLinkBtn').addEventListener('click', function(){
+    if (!current) return;
+    var text = '내 건강 방패 내구도는 ' + current.res.durability + '% · ' + current.tier.name + '\n예상 병원비 자부담(시뮬레이션) ' + won(current.res.burden) + '\n' + resultLink();
+    copyText(text, '결과 링크를 복사했어요');
+  });
+
+  /* ---------- result card (canvas) ---------- */
+  var CARD_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  function rr(ctx, x, y, w, h, r){
+    var v = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + v, y);
+    ctx.arcTo(x + w, y, x + w, y + h, v);
+    ctx.arcTo(x + w, y + h, x, y + h, v);
+    ctx.arcTo(x, y + h, x, y, v);
+    ctx.arcTo(x, y, x + w, y, v);
+    ctx.closePath();
+  }
+  function fit(ctx, text, maxWidth){
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    var t = String(text);
+    while (t.length > 2 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
+    return t + '…';
+  }
+  function wrap(ctx, text, maxWidth, maxLines){
+    var words = String(text).split(' '), lines = [], line = '';
+    words.forEach(function(w){
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    if (lines.length > maxLines){ lines = lines.slice(0, maxLines); lines[maxLines - 1] = fit(ctx, lines[maxLines - 1] + '…', maxWidth); }
+    return lines;
+  }
+
+  function buildCard(){
+    var res = current.res, tier = current.tier;
+    var W = 720, H = 1040;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#F4F7F8'; ctx.fillRect(0, 0, W, H);
+
+    var g = ctx.createLinearGradient(0, 0, W, 560);
+    g.addColorStop(0, '#123141'); g.addColorStop(0.62, '#1B4B5A'); g.addColorStop(1, '#1E6470');
+    ctx.fillStyle = g;
+    rr(ctx, 0, 0, W, 560, 0); ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#F2C97F';
+    ctx.font = 'bold 17px ' + CARD_FONT;
+    ctx.fillText('HEALTH & ASSET LAB · REPORT 04', 52, 62);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 30px ' + CARD_FONT;
+    ctx.fillText('내 몸값 & 병원비 방어력 계산기', 52, 108);
+
+    ctx.fillStyle = '#F6D38A';
+    ctx.font = 'bold 108px ' + CARD_FONT;
+    ctx.fillText(res.durability + '%', 48, 250);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 40px ' + CARD_FONT;
+    ctx.fillText(tier.em + ' ' + tier.name, 52, 316);
+
+    ctx.fillStyle = '#CFE6E4';
+    ctx.font = '19px ' + CARD_FONT;
+    wrap(ctx, tier.tag, 600, 2).forEach(function(line, i){ ctx.fillText(line, 52, 360 + i * 28); });
+
+    ctx.fillStyle = 'rgba(255,255,255,.1)';
+    rr(ctx, 52, 430, W - 104, 100, 22); ctx.fill();
+    ctx.fillStyle = '#CFE6E4';
+    ctx.font = 'bold 16px ' + CARD_FONT;
+    ctx.fillText('예상 병원비 자부담 (시뮬레이션)', 76, 468);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 34px ' + CARD_FONT;
+    ctx.fillText(won(res.burden), 76, 508);
+
+    /* white panel */
+    ctx.fillStyle = '#FFFFFF';
+    rr(ctx, 24, 588, W - 48, 400, 28); ctx.fill();
+    ctx.strokeStyle = '#DCE6E8'; ctx.lineWidth = 2; rr(ctx, 24, 588, W - 48, 400, 28); ctx.stroke();
+
+    ctx.fillStyle = '#0B6A61';
+    ctx.font = 'bold 17px ' + CARD_FONT;
+    ctx.fillText('취약 영역', 52, 634);
+    var y = 676;
+    res.weak.forEach(function(k){
+      ctx.fillStyle = '#12212B';
+      ctx.font = 'bold 24px ' + CARD_FONT;
+      ctx.fillText(CATS[k].icon + ' ' + CATS[k].label + '  ' + res.cats[k] + '점', 52, y);
+      y += 62;
+    });
+
+    ctx.fillStyle = '#5C7078';
+    ctx.font = '17px ' + CARD_FONT;
+    ctx.fillText('생활습관 · 건강상태 · 보장 6문항 / 30초', 52, 862);
+
+    ctx.fillStyle = '#E3A52C';
+    rr(ctx, 52, 886, 330, 52, 14); ctx.fill();
+    ctx.fillStyle = '#231802';
+    ctx.font = 'bold 18px ' + CARD_FONT;
+    ctx.textAlign = 'center';
+    ctx.fillText('내 방패 내구도 확인하기', 217, 919);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#8A9AA0';
+    ctx.font = '16px ' + CARD_FONT;
+    ctx.fillText('health-mbti-lab.github.io/defense', 52, 1000);
+    ctx.fillText('건강 및 자산관리 연구소', 452, 1000);
+
+    return cv.toDataURL('image/png');
+  }
+
+  function dataUrlToFile(dataUrl, filename){
+    try{
+      var parts = dataUrl.split(',');
+      var mime = (parts[0].match(/:(.*?);/) || [null,'image/png'])[1];
+      var bin = atob(parts[1]);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+      return new File([bytes], filename, { type: mime });
+    } catch(e){ return null; }
+  }
+
+  async function shareResultCard(fromTop){
+    if (!current) return;
+    var dataUrl = buildCard();
+    var fname = 'defense-shield-' + current.res.durability + '.png';
+    $('shareCardPreview').src = dataUrl; $('downloadCardLink').href = dataUrl; $('downloadCardLink').download = fname;
+    $('shareCardWrap').classList.remove('hidden');
+    $('topShareCardPreview').src = dataUrl; $('topShareCardSave').href = dataUrl; $('topShareCardSave').download = fname;
+    $('topShareCardWrap').classList.remove('hidden');
+    if (!fromTop) $('shareCardWrap').scrollIntoView({ behavior:'smooth', block:'center' });
+
+    var file = dataUrlToFile(dataUrl, fname);
+    if (navigator.maxTouchPoints > 0 && file && navigator.share && navigator.canShare && navigator.canShare({ files:[file] })){
+      navigator.share({ files:[file] }).catch(function(e){ if (e && e.name !== 'AbortError') showToast('이미지를 저장한 뒤 공유해 주세요'); });
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = dataUrl; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    showToast('결과 카드를 이미지로 저장했어요');
+  }
+  $('topShareCardBtn').addEventListener('click', function(){ shareResultCard(true); });
+  $('shareCardImgBtn').addEventListener('click', function(){ shareResultCard(false); });
+
+  $('restartBtn').addEventListener('click', function(){
+    $('dbEmail').value = ''; $('dbPhone').value = '';
+    $('dbConsent').checked = false; $('vipConsent').checked = false;
+    dbAge = '';
+    Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(b){ b.classList.remove('active'); });
+    $('vipForm').classList.remove('hidden'); $('vipDone').classList.add('hidden');
+    $('dbEmailForm').classList.remove('hidden'); $('pdfActions').classList.add('hidden');
+    $('topShareCardWrap').classList.add('hidden'); $('shareCardWrap').classList.add('hidden');
+    clearDbError('dbEmailErr', 'dbEmail'); clearDbError('vipErr', 'dbPhone');
+    answers = []; qIndex = 0; current = null;
+    showView('viewIntro');
+  });
+  $('topBtn').addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+
+  /* ---------- shared result via URL ---------- */
+  function loadFromQuery(){
+    try{
+      var qs = new URLSearchParams(window.location.search);
+      var d = parseInt(qs.get('d') || '', 10);
+      if (isNaN(d)) return;
+      d = Math.max(0, Math.min(100, d));
+      var b = parseInt(qs.get('b') || '', 10);
+      if (isNaN(b)) b = 0;
+      var tier = tierOf(d);
+      var res = { durability:d, burden:b, shared:true, cats:{ sleep:60, exercise:60, condition:60, visit:60, silson:60, extra:60 }, weak:[], strong:[], covered:0, total:0, nonCover:0 };
+      current = { lead:{ name: qs.get('n') || '지인', age:'', concerns:[], phone:'', email:'', referrer:'', emailSent:false, phoneSent:false }, res:res, tier:tier, shared:true };
+      renderResult();
+      $('weakBlock').classList.add('hidden');
+      $('receipt').classList.add('hidden');
+      $('miniScores').classList.add('hidden');
+      $('resStrengths').innerHTML = '<li>공유된 결과라 상세 점수는 표시하지 않아요. 6문항이면 내 점수도 바로 나옵니다.</li>';
+      $('resRisks').innerHTML = '<li>내 방패 내구도를 직접 계산하면 취약 영역 2가지와 처방까지 함께 볼 수 있어요.</li>';
+      $('restartBtn').textContent = '나도 계산하기';
+      $('restartBtn').addEventListener('click', function(){ $('startBtn').click(); });
+      showView('viewResult');
+    } catch(e){}
+  }
+  loadFromQuery();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>숨은 보험금·연말정산 OX 보물찾기 | 건강 및 자산관리 연구소</title>
+<meta name="description" content="실손 중복 보상, 연금저축·IRP 세액공제, 건강검진 기한, 갱신형 특약까지. 5문제 OX 퀴즈로 금융·보험 상식 티어를 1분 만에 확인하세요. 결과 먼저, 이메일은 선택.">
+<meta property="og:title" content="숨은 보험금·연말정산 OX 보물찾기 (5문제·1분)">
+<meta property="og:description" content="정확한 진단이 명쾌한 솔루션을 만듭니다. 5문제 OX로 내 금융·보험 상식 티어가 나옵니다.">
+<meta property="og:image" content="https://health-mbti-lab.github.io/ox-quiz/assets/og-thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://health-mbti-lab.github.io/ox-quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="건강 및 자산관리 연구소">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://health-mbti-lab.github.io/ox-quiz/assets/og-thumbnail.jpg">
+<meta name="theme-color" content="#123141">
+<link rel="icon" href="assets/pudri-sm.png">
+<link rel="stylesheet" href="../styles/content.css">
+<style>
+  :root{ --accent:#B9821C; --accent-ink:#8A5F0C; --accent-soft:#FBF1DA; }
+  @media (prefers-color-scheme: dark){ :root{ --accent:#F0BE5B; --accent-ink:#F2C97F; --accent-soft:#3A2F17; } }
+  .q-card .q-title{font-size:19px}
+  .stamp{position:relative;z-index:1;display:inline-block;font-size:10px;font-weight:800;letter-spacing:.14em;color:#4A3806;background:linear-gradient(135deg,#F8E4B4,var(--gold));border-radius:999px;padding:5px 10px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 9.5h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M4 9.5 7.2 4h9.6L20 9.5M12 4v5.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 13v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span>건강 및 자산관리 연구소<small>HEALTH &amp; ASSET LAB</small></span>
+    </div>
+    <span class="lab-tag">LAB REPORT 05</span>
+  </header>
+
+  <main>
+    <!-- ============ INTRO ============ -->
+    <section id="viewIntro">
+      <div class="hero">
+        <div class="hero-top">
+          <div class="hero-eyebrow">5TH LAB REPORT · OX TREASURE HUNT</div>
+          <h1>숨은 돈은<br><span>상식</span>에서 나옵니다</h1>
+          <p class="slogan">“정확한 진단이 명쾌한 솔루션을 만듭니다”</p>
+        </div>
+        <div class="hero-art"><img src="assets/pudri.png" width="420" height="420" alt="건강 및 자산관리 연구소 공식 마스코트 푸드리" fetchpriority="high"></div>
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p>실손·세액공제·건강검진·갱신형 특약까지, 헷갈리기 쉬운 <strong>5문제 OX</strong>로 내 <strong>금융·보험 상식 티어</strong>가 나옵니다.</p>
+            <div class="meta-chips"><span>5문제</span><span>약 1분</span><span>무료</span></div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="startBtn">보물찾기 시작하기</button>
+          <p class="hero-note">정답을 몰라도 괜찮아요 · 푸드리가 바로 알려 줍니다</p>
+        </div>
+      </div>
+
+      <div class="preview">
+        <h3>이런 문제가 나옵니다</h3>
+        <div class="tier-row"><span class="em">💰</span><span class="nm">숨은 보험금, 그냥 두면 찾아올까?</span><span class="rt">OX</span></div>
+        <div class="tier-row"><span class="em">🧾</span><span class="nm">실손보험 두 개, 두 배로 받을까?</span><span class="rt">OX</span></div>
+        <div class="tier-row"><span class="em">🌱</span><span class="nm">연금저축·IRP 세액공제 한도는?</span><span class="rt">OX</span></div>
+        <div class="tier-row"><span class="em">📅</span><span class="nm">2026 국가건강검진, 언제까지?</span><span class="rt">OX</span></div>
+        <div class="tier-row"><span class="em">🔄</span><span class="nm">갱신형 특약, 보험료는 그대로?</span><span class="rt">OX</span></div>
+      </div>
+
+      <div class="preview">
+        <h3>상식 티어는 이렇게 나옵니다</h3>
+        <div class="tier-row"><span class="em">💎</span><span class="nm">다이아 · 보험금 사냥꾼</span><span class="rt">5문제 정답</span></div>
+        <div class="tier-row"><span class="em">🥇</span><span class="nm">골드 · 꼼꼼한 절세러</span><span class="rt">4문제</span></div>
+        <div class="tier-row"><span class="em">🥈</span><span class="nm">실버 · 성실한 확인러</span><span class="rt">3문제</span></div>
+        <div class="tier-row"><span class="em">🥉</span><span class="nm">브론즈 · 이제 시작</span><span class="rt">0~2문제</span></div>
+      </div>
+
+      <div class="trust">
+        <b>🔒 개인정보·안내 문구</b>
+        <p>이름·연령대·이메일 없이 <strong>문제만 풀면 결과가 바로</strong> 나옵니다. 이메일·연락처는 결과 화면에서 <strong>원할 때만</strong> 남기는 선택 입력이고, 남긴 연락처로 영업·권유 전화는 하지 않습니다. 문제 해설은 <strong>일반적인 세법·약관 기준 안내</strong>이며 특정 상품의 권유가 아닙니다.</p>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-head">
+        <span id="qStepText">문제 1 / 5</span>
+        <span class="time-chip">⏱ <span id="timeText">00:00</span></span>
+      </div>
+      <div class="bar"><i id="progressFill" style="width:20%"></i></div>
+      <div class="q-card">
+        <span class="q-axis" id="qAxisTag">보험금</span>
+        <h2 class="q-title" id="qTitle"></h2>
+        <div class="ox-btns" id="oxBtns">
+          <button type="button" class="ox-btn" id="btnO"><span class="m">O</span><span class="t">맞다</span></button>
+          <button type="button" class="ox-btn" id="btnX"><span class="m">X</span><span class="t">아니다</span></button>
+        </div>
+        <div class="bubble-row hidden" id="bubbleRow">
+          <div class="bubble-ava"><img src="assets/pudri-sm.png" width="46" height="46" alt="푸드리" loading="lazy"></div>
+          <div class="bubble" id="bubble">
+            <b>푸드리</b>
+            <span class="ans" id="bubbleAns"></span>
+            <div id="bubbleText"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary hidden" id="nextBtn" style="margin-top:14px">다음 문제 →</button>
+        <p class="q-hint">정답을 고르면 푸드리가 바로 해설을 알려 줘요.</p>
+      </div>
+      <div class="quiz-foot">
+        <button type="button" class="link-btn" id="quitBtn">처음으로</button>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="viewResult" class="hidden">
+      <div class="res-hero">
+        <div class="res-code" id="resCode">REPORT 05 · OX TREASURE HUNT</div>
+        <div class="res-name" id="resName">금융·보험 상식 다이아</div>
+        <p class="res-tag" id="resTag"></p>
+        <div class="tier-badge">
+          <span class="em" id="tierEm">💎</span>
+          <div>
+            <div class="nm" id="tierName">다이아</div>
+            <div class="s" id="tierSub">보험금 사냥꾼</div>
+          </div>
+          <div class="pt"><b id="tierPt">5</b><small>/ 5 문제</small></div>
+        </div>
+        <div style="position:relative;z-index:1;margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+          <span class="time-chip">⏱ 완주 <span id="resTime">00:47</span></span>
+          <span class="stamp" id="stampBadge">TREASURE OPEN</span>
+        </div>
+      </div>
+
+      <div class="share-first" id="shareFirst">
+        <span class="share-first-badge">🎉 보물찾기 완료</span>
+        <h4 class="share-first-title">내 상식 티어 공유하기</h4>
+        <p class="share-first-desc">연락처를 남기지 않아도 내 티어 카드를 만들어 바로 보낼 수 있어요.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" id="topShareCardBtn">🖼️ 내 티어 카드 만들기 · 공유</button>
+          <button type="button" class="btn btn-ghost" id="topShareLinkBtn">🔗 테스트 링크 복사</button>
+        </div>
+        <div class="share-first-preview hidden" id="topShareCardWrap">
+          <img id="topShareCardPreview" alt="내 상식 티어 결과 카드">
+          <a id="topShareCardSave" class="btn btn-ghost" download style="margin-top:10px;display:block">⬇️ 이미지로 저장하기</a>
+          <p class="share-first-hint">이미지를 길게 눌러 저장해도 돼요.</p>
+        </div>
+      </div>
+
+      <div class="sec-title">문제별 해설 <em>REVIEW</em></div>
+      <div id="reviewList"></div>
+
+      <div class="sec-title">이 티어의 강점과 주의점 <em>TYPE NOTE</em></div>
+      <div class="sr-grid">
+        <div class="sr good"><h5>💪 지금 잘하고 있는 것</h5><ul id="resStrengths"></ul></div>
+        <div class="sr risk"><h5>⚠️ 놓치기 쉬운 부분</h5><ul id="resRisks"></ul></div>
+      </div>
+
+      <div class="sec-title">오늘의 처방 <em>ONE POINT</em></div>
+      <div class="insight warm" id="adviceBox">
+        <span class="tag">한 가지만 바꾼다면</span>
+        <h5 id="adviceTitle">한 가지만 바꾸면 달라집니다</h5>
+        <p id="adviceText"></p>
+      </div>
+      <div id="resInsights"></div>
+
+      <div class="sec-title">무료 체크리스트 받기 <em>FREE PDF</em></div>
+      <div class="db-block" id="dbBlock">
+        <div class="pdf-panel locked" id="pdfPanel">
+          <span class="pdf-badge" id="pdfPanelBadge">🎁 이메일 1칸으로 즉시 받기</span>
+          <p class="pdf-title" id="pdfPanelTitle">5분 건강·자산 점검표 PDF</p>
+          <p class="pdf-desc" id="pdfPanelDesc">이메일과 연령대만 고르면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아져요. 오늘 틀린 문제의 해설과 함께 보관해 두세요.</p>
+          <div id="dbEmailForm">
+            <div class="field">
+              <label for="dbEmail">이메일 <span>(필수)</span></label>
+              <input class="input" id="dbEmail" type="email" inputmode="email" maxlength="60" placeholder="example@email.com" autocomplete="email">
+            </div>
+            <div class="field" id="dbAgeField">
+              <label>연령대 <span>(필수 선택)</span></label>
+              <div class="pills" id="dbAgePills">
+                <button type="button" class="pill" data-age="20대">20대</button>
+                <button type="button" class="pill" data-age="30대">30대</button>
+                <button type="button" class="pill" data-age="40대">40대</button>
+                <button type="button" class="pill" data-age="50대">50대</button>
+                <button type="button" class="pill" data-age="60대 이상">60대 이상</button>
+              </div>
+            </div>
+            <label class="consent" for="dbConsent">
+              <input type="checkbox" id="dbConsent">
+              <span><b>[필수]</b> 체크리스트 PDF 발송을 위한 이메일·진단 결과 수집·이용에 동의합니다.</span>
+            </label>
+            <p class="form-err hidden" id="dbEmailErr"></p>
+            <button type="button" class="btn btn-primary" id="dbEmailSubmit">체크리스트 PDF 즉시 받기</button>
+            <p class="db-hint">제출하면 PDF가 바로 다운로드되고, 아래에 다시 받기 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
+          </div>
+          <div class="pdf-actions hidden" id="pdfActions">
+            <a class="btn btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📥 체크리스트 PDF 바로 열기 / 다시 받기</a>
+            <a class="btn btn-ghost" id="pdfSaveBtn" href="#" download>⬇️ PDF 저장</a>
+          </div>
+          <details class="db-privacy">
+            <summary>개인정보 수집·이용 안내</summary>
+            <ul>
+              <li>수집·이용 목적: 진단 결과 리포트 제공, 체크리스트 PDF 제공, 1:1 무료 리포트 추첨 안내</li>
+              <li>수집 항목: [필수] 이메일, 진단 결과 / [선택] 연락처</li>
+              <li>보유·이용 기간: 수집일로부터 1년 (철회 요청 시 즉시 파기)</li>
+              <li>제3자 제공 없음 · 동의를 거부할 권리가 있으며, 거부해도 결과는 볼 수 있습니다.</li>
+            </ul>
+          </details>
+          <p class="pdf-note">선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.</p>
+        </div>
+
+        <div class="vip-panel" id="vipPanel">
+          <span class="vip-badge">👑 추첨 · 선택 입력</span>
+          <h4 class="vip-title">VIP 및 기업 컨설팅 전문가 1:1 무료 상담</h4>
+          <p class="vip-desc">연락처를 남기면 매주 추첨으로 <strong>건강 및 자산관리 전문가의 1:1 맞춤 점검</strong>을 받을 수 있어요. 남기지 않아도 결과와 체크리스트는 그대로 이용됩니다.</p>
+          <div id="vipForm">
+            <div class="field">
+              <label for="dbPhone">연락처 <span>(선택)</span></label>
+              <input class="input" id="dbPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+            </div>
+            <label class="consent" for="vipConsent">
+              <input type="checkbox" id="vipConsent">
+              <span><b>[필수]</b> 추첨 응모를 위한 연락처 수집·이용에 동의합니다.</span>
+            </label>
+            <p class="form-err hidden" id="vipErr"></p>
+            <button type="button" class="btn btn-ghost" id="dbVipSubmit">연락처 남기고 무료 추첨 응모</button>
+            <p class="db-hint">당첨 안내 외에는 연락하지 않습니다.</p>
+          </div>
+          <p class="vip-done hidden" id="vipDone">✅ 응모 완료! 추첨 결과는 남긴 연락처로만 안내드립니다.</p>
+        </div>
+      </div>
+
+      <div class="openchat">
+        <div class="k">1:1 OPEN CHAT</div>
+        <h4>VIP 및 기업 컨설팅 전문가<br>1:1 무료 상담</h4>
+        <p>내 보험·연금 상태가 궁금하다면 결과 화면을 보면서 바로 물어보세요.</p>
+        <a class="btn" href="https://open.kakao.com/o/sJfAve1i" target="_blank" rel="noopener noreferrer">💬 카카오 오픈채팅으로 상담하기</a>
+        <p class="tiny">카카오톡 앱에서 열려요 · 영업·권유 전화 없음</p>
+      </div>
+
+      <div class="share-panel">
+        <h4>결과 공유하기</h4>
+        <p>내 상식 티어를 카톡·단톡방에 공유해 보세요. 카톡에는 이미지와 링크를 따로 보내면 깔끔합니다.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" id="shareCardImgBtn">🖼️ 내 티어 카드 저장·공유</button>
+          <button type="button" class="btn btn-gold" id="shareResultLinkBtn">🔗 내 결과 링크 보내기</button>
+          <button type="button" class="btn btn-ghost" id="shareTestLinkBtn">💬 테스트 링크 보내기</button>
+        </div>
+        <div class="copybox hidden" id="shareBoxWrap">
+          <textarea id="shareBoxText" rows="3" readonly></textarea>
+        </div>
+        <div class="hidden" id="shareCardWrap" style="margin-top:12px">
+          <img id="shareCardPreview" alt="내 상식 티어 결과 카드" style="width:100%;border-radius:14px;border:1px solid var(--line);display:block">
+          <a id="downloadCardLink" class="btn btn-ghost" download style="margin-top:8px;display:block">⬇️ 이미지로 저장하기</a>
+        </div>
+      </div>
+
+      <div class="res-foot">
+        <button type="button" class="btn btn-ghost" id="restartBtn">다시 풀기</button>
+        <button type="button" class="btn btn-ghost" id="topBtn">맨 위로</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <b>건강 및 자산관리 연구소 · HEALTH &amp; ASSET LAB</b><br>
+    본 퀴즈는 자가 점검용 정보이며 의학적 진단이나 보험·금융 상품의 권유가 아닙니다.<br>
+    세금·보험 내용은 일반적인 세법·약관 기준 안내입니다. © 2026 HEALTH &amp; ASSET LAB
+  </footer>
+</div>
+<iframe name="gformSink" title="응답 전송" style="position:absolute;width:0;height:0;border:0;opacity:0" aria-hidden="true"></iframe>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var PAGE_URL = 'https://health-mbti-lab.github.io/ox-quiz/';
+  var CHECKLIST_PDF = '/assets/health-asset-checklist.pdf';
+  var CHECKLIST_PDF_NAME = 'health-asset-checklist.pdf';
+
+  var CH_KEY = 'hal_ch';
+  var CH = (function(){
+    try{
+      var q = (new URLSearchParams(window.location.search).get('ch') || '').trim().toLowerCase();
+      if (q) sessionStorage.setItem(CH_KEY, q.slice(0, 12));
+      return sessionStorage.getItem(CH_KEY) || '';
+    } catch(e){ return ''; }
+  })();
+  function withChannel(value){
+    var base = (value || '').trim();
+    if (!CH) return base;
+    return base ? base + ' [ch:' + CH + ']' : '[ch:' + CH + ']';
+  }
+
+  var DB_AGE_REQUIRED = true;
+  var GFORM = {
+    base: 'https://docs.google.com/forms/d/e/1FAIpQLSfNWlm-qfRJkH60QzHJPR_ZnFCtpT13KgZwOyXG_97TReBz3w',
+    entity: {
+      name: '1731003009',
+      age: '174600378',
+      grade: '1475207273',
+      scores: '143423171',
+      interests: '61656607',
+      email: '844865136',
+      phone: '231449489',
+      referrer: '1778562636'
+    }
+  };
+
+  var QUESTIONS = [
+    { axis:'보험금', q:'숨은 보험금은 가만히 두면 보험사가 알아서 찾아 준다.', a:'X',
+      short:'숨은 보험금은 청구해야 받습니다',
+      expl:'숨은 보험금은 가입자·수익자가 청구해야 받을 수 있어요. 생명·손해보험협회 계약 조회나 ‘내보험찾아줌’에서 한 번에 확인할 수 있습니다.' },
+    { axis:'실손보험', q:'실손보험을 여러 개 가입하면 실제로 낸 치료비보다 많이 돌려받을 수 있다.', a:'X',
+      short:'실손은 실제 부담액까지만',
+      expl:'실손은 실제로 부담한 금액을 보상하는 구조예요. 여러 개 가입해도 실제 치료비를 넘겨 받을 수는 없습니다(비례보상 등).' },
+    { axis:'세액공제', q:'연금저축과 IRP를 합치면 연 900만원까지 세액공제 대상 금액에 넣을 수 있다.', a:'O',
+      short:'연금저축 600만원 + IRP 합산 900만원',
+      expl:'연금저축은 연 600만원, IRP 등 퇴직연금과 합치면 연 900만원까지 세액공제 대상이에요(소득세법 제59조의3). 공제율은 총급여 5,500만원 이하 16.5%, 초과 13.2% (지방소득세 포함)입니다.' },
+    { axis:'건강검진', q:'2026년 국가건강검진 기간은 12월 31일까지이고, 지나면 자동으로 연장되지는 않는다.', a:'O',
+      short:'12월 31일 마감 · 자동 연장 없음',
+      expl:'기간 연장은 없지만, 올해 못 받았다면 내년에 ‘전년도 미수검자 추가 신청’으로 받을 수 있어요. 연말엔 예약이 몰리니 미리 잡는 편이 좋습니다.' },
+    { axis:'갱신형 특약', q:'갱신형 특약은 나이가 들어도 보험료가 처음 그대로 유지된다.', a:'X',
+      short:'갱신 때 보험료가 다시 계산됩니다',
+      expl:'갱신형은 갱신 주기마다 위험률이 다시 계산되어 보험료가 오를 수 있어요. 비갱신형과 총 납입액을 함께 비교해 보세요.' }
+  ];
+
+  var TIERS = {
+    DIAMOND: { em:'💎', name:'다이아', sub:'보험금 사냥꾼',
+      tag:'<b>5문제를 모두 맞혔어요.</b> 숨은 보험금과 세액공제의 기본기는 이미 손에 쥐고 있는 상태예요.',
+      strengths:['보험·세금의 기본 구조를 정확히 이해하고 있습니다.','확인해야 할 것을 아는 사람은 청구에서도 새지 않습니다.'],
+      risks:['아는 것과 실제 청구는 다릅니다. 내 계약 내역은 아직 확인하지 않았을 수 있어요.','갱신·해지 환급금처럼 해마다 바뀌는 숫자는 따로 점검이 필요합니다.'],
+      adviceTitle:'오늘 1개만 조회해 보세요',
+      advice:'생명·손해보험협회 계약 조회에서 내 보험 계약 목록을 한 번 열어 보세요. 찾는 데 5분, 생각보다 많은 계약이 남아 있을 수 있어요.',
+      ins:[['숫자로 보기','세액공제 최대 148만원 구간','연금저축 900만원을 채우면 공제율 16.5% 기준 약 148만 5천원까지 돌려받을 수 있어요(총급여 5,500만원 이하·지방소득세 포함). 개인 상황에 따라 달라집니다.'],
+           ['다음 단계','12월 31일 두 개를 같이 보세요','건강검진 예약과 연금계좌 납입, 두 가지 모두 12월 31일에 끝나는 일입니다.']] },
+    GOLD: { em:'🥇', name:'골드', sub:'꼼꼼한 절세러',
+      tag:'<b>4문제를 맞혔어요.</b> 한 문제만 더 정리하면 내 돈을 지키는 기본기가 완성됩니다.',
+      strengths:['보험과 세금의 흐름을 대부분 정확히 알고 있습니다.','헷갈리는 지점이 한 곳으로 좁혀졌습니다.'],
+      risks:['틀린 한 문제가 실제 청구·납입 단계에서 돈으로 이어질 수 있습니다.','연말정산·갱신 시즌에 숫자가 바뀌는 항목은 다시 확인이 필요합니다.'],
+      adviceTitle:'틀린 문제 하나만 메우세요',
+      advice:'아래 해설에서 틀린 문제를 다시 읽고, 그 항목 하나만 내 계약·계좌에서 확인해 보세요. 한 칸이 채워지면 실질적인 차이가 납니다.',
+      ins:[['숫자로 보기','한도는 ‘합산’이 포인트','연금저축 600만원과 IRP를 합쳐 900만원. 두 계좌를 따로 보면 한도가 남아 있어도 모르고 지나치기 쉬워요.'],
+           ['다음 단계','12월 31일 전에 납입 여부 확인','연금계좌 납입은 과세기간 안에 들어가야 세액공제 대상이 됩니다.']] },
+    SILVER: { em:'🥈', name:'실버', sub:'성실한 확인러',
+      tag:'<b>3문제를 맞혔어요.</b> 절반은 알고, 절반은 확인이 필요한 상태입니다.',
+      strengths:['기본 상식은 갖추고 있고 확인하려는 태도가 있습니다.','해설을 읽으면 바로 내 상황에 적용할 수 있는 단계입니다.'],
+      risks:['실손 중복·세액공제 한도처럼 금액이 걸린 항목에서 놓치는 부분이 있을 수 있습니다.','보험금은 청구하지 않으면 돌아오지 않습니다.'],
+      adviceTitle:'조회 두 개로 시작하세요',
+      advice:'① 내 보험 계약 목록 조회 ② 연금저축·IRP 납입액 확인 — 이 두 가지만 오늘 끝내면 내 돈의 위치가 보입니다.',
+      ins:[['숫자로 보기','청구해야 받는 돈','숨은 보험금은 자동으로 지급되지 않아요. 조회 한 번이 수십만원이 될 수도 있습니다.'],
+           ['다음 단계','공백은 ‘보장’에서 먼저 찾기','실손 세대와 자기부담금을 확인하면 예상치 못한 지출을 줄일 수 있습니다.']] },
+    BRONZE: { em:'🥉', name:'브론즈', sub:'이제 시작',
+      tag:'<b>0~2문제를 맞혔어요.</b> 지금이 내 보험·세금을 처음 정리하기 가장 좋은 때입니다.',
+      strengths:['아직 모르는 부분이 분명해서, 배우면 바로 달라질 수 있습니다.','해설 5개만 읽어도 기본기는 갖춰집니다.'],
+      risks:['청구하지 못한 보험금이 그대로 남아 있을 수 있습니다.','세액공제 기한을 놓치면 그해 혜택은 사라집니다.'],
+      adviceTitle:'이것 하나만 기억하세요',
+      advice:'보험금은 청구해야 받고, 세액공제는 12월 31일 안에 납입해야 됩니다. 이 두 문장만 기억해도 새는 돈이 줄어요.',
+      ins:[['숫자로 보기','5분이면 확인 끝','생명·손해보험협회 계약 조회로 내 계약을 한 번에 볼 수 있어요.'],
+           ['다음 단계','보장 점검 테스트','내 방패 내구도 계산기로 보장 공백까지 함께 확인해 보세요.']] }
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function mmss(sec){ var m = Math.floor(sec / 60), s = sec % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+  function tierKeyOf(score){ return score === 5 ? 'DIAMOND' : score === 4 ? 'GOLD' : score === 3 ? 'SILVER' : 'BRONZE'; }
+
+  var toastTimer = null;
+  function showToast(msg){
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  var qIndex = 0, picks = [], current = null, dbAge = '', startedAt = 0, timerId = null, answered = false, elapsed = 0;
+
+  function showView(id){
+    ['viewIntro','viewQuiz','viewResult'].forEach(function(v){ $(v).classList.toggle('hidden', v !== id); });
+    window.scrollTo({ top:0, behavior:'auto' });
+  }
+
+  function tick(){
+    elapsed = Math.floor((Date.now() - startedAt) / 1000);
+    $('timeText').textContent = mmss(elapsed);
+  }
+
+  function renderQuestion(){
+    answered = false;
+    var q = QUESTIONS[qIndex];
+    $('qStepText').textContent = '문제 ' + (qIndex + 1) + ' / ' + QUESTIONS.length;
+    $('progressFill').style.width = Math.round((qIndex + 1) / QUESTIONS.length * 100) + '%';
+    $('qAxisTag').textContent = q.axis;
+    $('qTitle').textContent = q.q;
+    $('bubbleRow').classList.add('hidden');
+    $('nextBtn').classList.add('hidden');
+    ['btnO','btnX'].forEach(function(id){
+      var b = $(id);
+      b.disabled = false;
+      b.classList.remove('picked-ok','picked-no','dim');
+    });
+  }
+
+  function answer(pick){
+    if (answered) return;
+    answered = true;
+    var q = QUESTIONS[qIndex];
+    var ok = pick === q.a;
+    picks[qIndex] = { pick: pick, ok: ok };
+
+    var o = $('btnO'), x = $('btnX');
+    o.disabled = true; x.disabled = true;
+    var pickedEl = pick === 'O' ? o : x;
+    pickedEl.classList.add(ok ? 'picked-ok' : 'picked-no');
+    (pick === 'O' ? x : o).classList.add('dim');
+
+    var bubble = $('bubble');
+    bubble.classList.remove('ok','no');
+    bubble.classList.add(ok ? 'ok' : 'no');
+    $('bubbleAns').textContent = ok ? '정답이에요! 정답은 ' + q.a : '아쉬워요! 정답은 ' + q.a;
+    $('bubbleText').textContent = q.expl;
+    $('bubbleRow').classList.remove('hidden');
+
+    $('nextBtn').textContent = (qIndex + 1 < QUESTIONS.length) ? '다음 문제 →' : '결과 보기 →';
+    $('nextBtn').classList.remove('hidden');
+    $('nextBtn').scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+
+  $('btnO').addEventListener('click', function(){ answer('O'); });
+  $('btnX').addEventListener('click', function(){ answer('X'); });
+
+  $('nextBtn').addEventListener('click', function(){
+    if (qIndex + 1 < QUESTIONS.length){ qIndex += 1; renderQuestion(); window.scrollTo({ top:0, behavior:'smooth' }); }
+    else finishQuiz();
+  });
+
+  function finishQuiz(){
+    clearInterval(timerId);
+    if (startedAt) elapsed = Math.max(1, Math.floor((Date.now() - startedAt) / 1000));
+    var score = picks.filter(function(p){ return p && p.ok; }).length;
+    var res = { score: score, time: elapsed, picks: picks.slice() };
+    var lead = { name:'', age:'', concerns:['보장·비상금 점검'], phone:'', email:'', referrer:'', emailSent:false, phoneSent:false };
+    current = { lead: lead, res: res, tier: TIERS[tierKeyOf(score)], key: tierKeyOf(score), shared:false };
+    renderResult();
+    showView('viewResult');
+  }
+
+  function renderResult(){
+    var res = current.res, tier = current.tier;
+    $('resName').textContent = '금융·보험 상식 ' + tier.name;
+    $('resTag').innerHTML = tier.tag;
+    $('tierEm').textContent = tier.em;
+    $('tierName').textContent = tier.name;
+    $('tierSub').textContent = tier.sub + ' · ' + (res.score >= 4 ? '상식이 돈이 되는 단계' : '한 번 더 확인하면 달라져요');
+    $('tierPt').textContent = res.score;
+    $('resTime').textContent = mmss(res.time);
+    $('stampBadge').textContent = res.score >= 4 ? 'TREASURE OPEN' : 'TREASURE FOUND';
+
+    var html = '';
+    QUESTIONS.forEach(function(q, i){
+      var p = picks[i] || { pick:'-', ok:false };
+      html += '<div class="insight">' +
+        '<span class="tag">' + (p.ok ? '✅ 정답' : '❌ 오답') + ' · 내 답 ' + p.pick + ' / 정답 ' + q.a + '</span>' +
+        '<h5>' + (i + 1) + '. ' + esc(q.short) + '</h5>' +
+        '<p>' + esc(q.expl) + '</p></div>';
+    });
+    $('reviewList').innerHTML = html;
+
+    var st = '', rk = '';
+    tier.strengths.forEach(function(s){ st += '<li>' + esc(s) + '</li>'; });
+    tier.risks.forEach(function(s){ rk += '<li>' + esc(s) + '</li>'; });
+    $('resStrengths').innerHTML = st;
+    $('resRisks').innerHTML = rk;
+
+    $('adviceTitle').textContent = tier.adviceTitle;
+    $('adviceText').textContent = tier.advice;
+
+    var ins = '';
+    tier.ins.forEach(function(it, i){
+      ins += '<div class="insight' + (i ? ' warm' : '') + '"><span class="tag">' + esc(it[0]) + '</span><h5>' + esc(it[1]) + '</h5><p>' + esc(it[2]) + '</p></div>';
+    });
+    $('resInsights').innerHTML = ins;
+
+    if (!current.shared){
+      $('pdfPanelDesc').innerHTML = '이메일과 연령대만 고르면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아져요. 오늘 ' + (5 - res.score) + '문제를 틀린 해설과 함께 보관해 두세요.';
+    }
+    $('restartBtn').textContent = '다시 풀기';
+  }
+
+  /* ---------- google form ---------- */
+  function postToForm(lead, res){
+    try{
+      var e = GFORM.entity;
+      var f = document.createElement('form');
+      f.method = 'POST';
+      f.action = GFORM.base + '/formResponse';
+      f.target = 'gformSink';
+      f.style.display = 'none';
+      function add(name, value){
+        if (value === undefined || value === null || value === '') return;
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'entry.' + name;
+        input.value = value;
+        f.appendChild(input);
+      }
+      var key = tierKeyOf(res.score);
+      var wrong = [];
+      (res.picks || []).forEach(function(p, i){ if (!p || !p.ok) wrong.push(String(i + 1)); });
+      add(e.name, lead.name || '익명');
+      add(e.age, lead.age || '미입력');
+      add(e.grade, '② OX 보물찾기 · ' + TIERS[key].name + ' ' + res.score + '/5');
+      add(e.scores, '정답 ' + res.score + '/5 / 완주 ' + mmss(res.time) + ' / 오답 ' + (wrong.length ? wrong.join(',') + '번' : '없음'));
+      (lead.concerns || []).forEach(function(c){ add(e.interests, c); });
+      add(e.phone, lead.phone);
+      add(e.email, lead.email);
+      add(e.referrer, withChannel(lead.referrer));
+      document.body.appendChild(f);
+      f.submit();
+      setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 1500);
+    } catch(err){}
+  }
+
+  function triggerChecklistDownload(){
+    try{
+      var a = document.createElement('a');
+      a.href = CHECKLIST_PDF;
+      a.download = CHECKLIST_PDF_NAME;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return true;
+    } catch(e){ return false; }
+  }
+
+  function updatePdfPanel(){
+    $('dbEmailForm').classList.add('hidden');
+    $('pdfActions').classList.remove('hidden');
+    $('pdfPanelBadge').textContent = '✅ PDF 준비 완료';
+    $('pdfOpenBtn').href = CHECKLIST_PDF;
+    $('pdfSaveBtn').href = CHECKLIST_PDF;
+    $('pdfSaveBtn').setAttribute('download', CHECKLIST_PDF_NAME);
+    $('pdfPanel').classList.remove('locked');
+  }
+
+  function showDbError(errId, msg, fieldId){
+    var err = $(errId);
+    if (err){ err.textContent = msg; err.classList.remove('hidden'); }
+    var el = fieldId ? $(fieldId) : null;
+    if (!el) return;
+    if (el.type === 'checkbox'){ el.focus(); return; }
+    el.classList.add('invalid');
+    try { el.scrollIntoView({ behavior:'smooth', block:'center' }); el.focus({ preventScroll:true }); } catch(e){}
+  }
+  function clearDbError(errId, fieldId){
+    var err = $(errId); if (err) err.classList.add('hidden');
+    var el = fieldId ? $(fieldId) : null; if (el && el.type !== 'checkbox') el.classList.remove('invalid');
+  }
+
+  /* ---------- events ---------- */
+  $('startBtn').addEventListener('click', function(){
+    qIndex = 0; picks = []; startedAt = Date.now();
+    clearInterval(timerId); timerId = setInterval(tick, 500); tick();
+    renderQuestion(); showView('viewQuiz');
+  });
+  $('quitBtn').addEventListener('click', function(){ clearInterval(timerId); showView('viewIntro'); });
+
+  $('dbEmailSubmit').addEventListener('click', function(){
+    var email = $('dbEmail').value.trim();
+    if (!isValidEmail(email)){ showDbError('dbEmailErr', '이메일 형식을 확인해 주세요. (예: example@email.com)', 'dbEmail'); return; }
+    if (DB_AGE_REQUIRED && !dbAge){ showDbError('dbEmailErr', '연령대를 선택해 주세요. (폼 필수 항목)', 'dbAgeField'); return; }
+    if (!$('dbConsent').checked){ showDbError('dbEmailErr', '개인정보 수집·이용에 동의해 주세요.', 'dbConsent'); return; }
+    if (!current || !current.lead) return;
+    clearDbError('dbEmailErr', 'dbEmail');
+
+    var lead = current.lead;
+    lead.email = email;
+    lead.age = dbAge || '미입력';
+    if (!lead.emailSent){ postToForm(lead, current.res); lead.emailSent = true; }
+    updatePdfPanel();
+    triggerChecklistDownload();
+    showToast('체크리스트 PDF를 내려받았어요! 아래 버튼으로 다시 열 수 있어요');
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(btn){
+    btn.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      dbAge = btn.dataset.age;
+      clearDbError('dbEmailErr');
+    });
+  });
+
+  $('dbVipSubmit').addEventListener('click', function(){
+    var phone = $('dbPhone').value.trim();
+    var digits = phone.replace(/[^0-9]/g, '');
+    if (!phone || digits.length < 9 || digits.length > 11){ showDbError('vipErr', '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'dbPhone'); return; }
+    if (DB_AGE_REQUIRED && !dbAge){ showDbError('vipErr', '위 체크리스트 카드에서 연령대를 먼저 선택해 주세요.', 'dbAgeField'); return; }
+    if (!$('vipConsent').checked){ showDbError('vipErr', '연락처 수집·이용에 동의해 주세요.', 'vipConsent'); return; }
+    if (!current || !current.lead) return;
+    clearDbError('vipErr', 'dbPhone');
+    var lead = current.lead;
+    lead.phone = phone;
+    lead.age = dbAge || '미입력';
+    if (!lead.phoneSent){ postToForm(lead, current.res); lead.phoneSent = true; }
+    $('vipForm').classList.add('hidden');
+    $('vipDone').classList.remove('hidden');
+    showToast('1:1 무료 상담 추첨에 응모했어요');
+  });
+
+  $('dbEmail').addEventListener('input', function(){ clearDbError('dbEmailErr', 'dbEmail'); });
+  $('dbPhone').addEventListener('input', function(){ clearDbError('vipErr', 'dbPhone'); });
+  $('dbConsent').addEventListener('change', function(){ clearDbError('dbEmailErr'); });
+  $('vipConsent').addEventListener('change', function(){ clearDbError('vipErr'); });
+
+  /* ---------- share ---------- */
+  function resultLink(){
+    if (!current) return PAGE_URL;
+    return PAGE_URL + '?t=' + current.key + '&c=' + current.res.score + '&n=' + encodeURIComponent((current.lead && current.lead.name) || '지인');
+  }
+
+  async function copyText(text, okMsg){
+    if (navigator.maxTouchPoints > 0 && navigator.share){
+      try { await navigator.share({ title:'숨은 보험금·연말정산 OX 보물찾기', text:text }); return; }
+      catch(e){ if (e && e.name === 'AbortError') return; }
+    }
+    $('shareBoxText').value = text;
+    $('shareBoxWrap').classList.remove('hidden');
+    try { await navigator.clipboard.writeText(text); showToast(okMsg); }
+    catch(e){ $('shareBoxText').focus(); $('shareBoxText').select(); showToast('아래 문구를 길게 눌러 복사해 주세요'); }
+  }
+
+  $('shareTestLinkBtn').addEventListener('click', function(){
+    var text = '숨은 보험금·연말정산 OX 5문제, 1분이면 내 금융·보험 상식 티어가 나옵니다.\n' + PAGE_URL;
+    copyText(text, '테스트 링크를 복사했어요');
+  });
+  $('topShareLinkBtn').addEventListener('click', function(){ $('shareTestLinkBtn').click(); });
+  $('shareResultLinkBtn').addEventListener('click', function(){
+    if (!current) return;
+    var text = '내 금융·보험 상식 티어는 ' + current.tier.em + ' ' + current.tier.name + ' · ' + current.tier.sub + ' (' + current.res.score + '/5)\n' + resultLink();
+    copyText(text, '결과 링크를 복사했어요');
+  });
+
+  /* ---------- result card ---------- */
+  var CARD_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  function rr(ctx, x, y, w, h, r){
+    var v = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + v, y);
+    ctx.arcTo(x + w, y, x + w, y + h, v);
+    ctx.arcTo(x + w, y + h, x, y + h, v);
+    ctx.arcTo(x, y + h, x, y, v);
+    ctx.arcTo(x, y, x + w, y, v);
+    ctx.closePath();
+  }
+  function fit(ctx, text, maxWidth){
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    var t = String(text);
+    while (t.length > 2 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
+    return t + '…';
+  }
+  function wrap(ctx, text, maxWidth, maxLines){
+    var words = String(text).split(' '), lines = [], line = '';
+    words.forEach(function(w){
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    if (lines.length > maxLines){ lines = lines.slice(0, maxLines); lines[maxLines - 1] = fit(ctx, lines[maxLines - 1] + '…', maxWidth); }
+    return lines;
+  }
+
+  function buildCard(){
+    var res = current.res, tier = current.tier;
+    var W = 720, H = 1040;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#F6F4EE'; ctx.fillRect(0, 0, W, H);
+
+    var g = ctx.createLinearGradient(0, 0, W, 600);
+    g.addColorStop(0, '#2A1F0B'); g.addColorStop(0.55, '#4A3410'); g.addColorStop(1, '#7A5A18');
+    ctx.fillStyle = g;
+    rr(ctx, 0, 0, W, 600, 0); ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#F2C97F';
+    ctx.font = 'bold 17px ' + CARD_FONT;
+    ctx.fillText('HEALTH & ASSET LAB · REPORT 05', 52, 62);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 28px ' + CARD_FONT;
+    ctx.fillText('숨은 보험금·연말정산 OX 보물찾기', 52, 108);
+
+    ctx.font = 'bold 96px ' + CARD_FONT;
+    ctx.fillText(tier.em, 48, 250);
+
+    ctx.fillStyle = '#F6D38A';
+    ctx.font = 'bold 56px ' + CARD_FONT;
+    ctx.fillText(tier.name, 168, 246);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 30px ' + CARD_FONT;
+    ctx.fillText(tier.name + ' · ' + tier.sub, 52, 322);
+
+    ctx.fillStyle = '#E9D4A8';
+    ctx.font = '20px ' + CARD_FONT;
+    ctx.fillText('5문제 중 ' + res.score + '문제 정답 · 완주 ' + mmss(res.time), 52, 366);
+
+    ctx.fillStyle = 'rgba(255,255,255,.12)';
+    rr(ctx, 52, 408, W - 104, 132, 22); ctx.fill();
+    ctx.fillStyle = '#E9D4A8';
+    ctx.font = 'bold 16px ' + CARD_FONT;
+    ctx.fillText('오늘의 처방', 76, 446);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 26px ' + CARD_FONT;
+    wrap(ctx, tier.adviceTitle, 560, 2).forEach(function(line, i){ ctx.fillText(line, 76, 484 + i * 32); });
+
+    ctx.fillStyle = '#FFFFFF';
+    rr(ctx, 24, 628, W - 48, 340, 28); ctx.fill();
+    ctx.strokeStyle = '#E2D9C6'; ctx.lineWidth = 2; rr(ctx, 24, 628, W - 48, 340, 28); ctx.stroke();
+
+    ctx.fillStyle = '#8A5F0C';
+    ctx.font = 'bold 17px ' + CARD_FONT;
+    ctx.fillText('문제별 결과', 52, 674);
+
+    var y = 716;
+    QUESTIONS.forEach(function(q, i){
+      var p = picks[i] || { ok:false, pick:'-' };
+      ctx.fillStyle = p.ok ? '#118D80' : '#C0503A';
+      ctx.font = 'bold 20px ' + CARD_FONT;
+      ctx.fillText((i + 1) + '. ' + (p.ok ? 'O' : 'X'), 52, y);
+      ctx.fillStyle = '#12212B';
+      ctx.font = '19px ' + CARD_FONT;
+      ctx.fillText(fit(ctx, q.short, 500), 100, y);
+      y += 52;
+    });
+
+    ctx.fillStyle = '#E3A52C';
+    rr(ctx, 52, 890, 330, 50, 14); ctx.fill();
+    ctx.fillStyle = '#231802';
+    ctx.font = 'bold 18px ' + CARD_FONT;
+    ctx.textAlign = 'center';
+    ctx.fillText('내 상식 티어 확인하기', 217, 922);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#8A9AA0';
+    ctx.font = '16px ' + CARD_FONT;
+    ctx.fillText('health-mbti-lab.github.io/ox-quiz', 52, 1002);
+    ctx.fillText('건강 및 자산관리 연구소', 460, 1002);
+
+    return cv.toDataURL('image/png');
+  }
+
+  function dataUrlToFile(dataUrl, filename){
+    try{
+      var parts = dataUrl.split(',');
+      var mime = (parts[0].match(/:(.*?);/) || [null,'image/png'])[1];
+      var bin = atob(parts[1]);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+      return new File([bytes], filename, { type: mime });
+    } catch(e){ return null; }
+  }
+
+  async function shareResultCard(fromTop){
+    if (!current) return;
+    var dataUrl = buildCard();
+    var fname = 'ox-treasure-' + current.key.toLowerCase() + '.png';
+    $('shareCardPreview').src = dataUrl; $('downloadCardLink').href = dataUrl; $('downloadCardLink').download = fname;
+    $('shareCardWrap').classList.remove('hidden');
+    $('topShareCardPreview').src = dataUrl; $('topShareCardSave').href = dataUrl; $('topShareCardSave').download = fname;
+    $('topShareCardWrap').classList.remove('hidden');
+    if (!fromTop) $('shareCardWrap').scrollIntoView({ behavior:'smooth', block:'center' });
+
+    var file = dataUrlToFile(dataUrl, fname);
+    if (navigator.maxTouchPoints > 0 && file && navigator.share && navigator.canShare && navigator.canShare({ files:[file] })){
+      navigator.share({ files:[file] }).catch(function(e){ if (e && e.name !== 'AbortError') showToast('이미지를 저장한 뒤 공유해 주세요'); });
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = dataUrl; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    showToast('결과 카드를 이미지로 저장했어요');
+  }
+  $('topShareCardBtn').addEventListener('click', function(){ shareResultCard(true); });
+  $('shareCardImgBtn').addEventListener('click', function(){ shareResultCard(false); });
+
+  $('restartBtn').addEventListener('click', function(){
+    $('dbEmail').value = ''; $('dbPhone').value = '';
+    $('dbConsent').checked = false; $('vipConsent').checked = false;
+    dbAge = '';
+    Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(b){ b.classList.remove('active'); });
+    $('vipForm').classList.remove('hidden'); $('vipDone').classList.add('hidden');
+    $('dbEmailForm').classList.remove('hidden'); $('pdfActions').classList.add('hidden');
+    $('topShareCardWrap').classList.add('hidden'); $('shareCardWrap').classList.add('hidden');
+    clearDbError('dbEmailErr', 'dbEmail'); clearDbError('vipErr', 'dbPhone');
+    picks = []; qIndex = 0; current = null; clearInterval(timerId);
+    showView('viewIntro');
+  });
+  $('topBtn').addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+
+  /* ---------- shared result via URL ---------- */
+  function loadFromQuery(){
+    try{
+      var qs = new URLSearchParams(window.location.search);
+      var key = (qs.get('t') || '').toUpperCase();
+      if (!TIERS[key]) return;
+      var score = parseInt(qs.get('c') || '', 10);
+      if (isNaN(score)) score = key === 'DIAMOND' ? 5 : key === 'GOLD' ? 4 : key === 'SILVER' ? 3 : 2;
+      score = Math.max(0, Math.min(5, score));
+      picks = [];
+      for (var i = 0; i < 5; i += 1) picks.push({ pick:'-', ok: i < score });
+      current = { lead:{ name: qs.get('n') || '지인', age:'', concerns:[], phone:'', email:'', referrer:'', emailSent:false, phoneSent:false },
+                  res:{ score:score, time:0, picks:picks.slice() }, tier: TIERS[key], key:key, shared:true };
+      renderResult();
+      $('resTime').textContent = '공유 결과';
+      $('reviewList').innerHTML = '<div class="insight"><span class="tag">공유된 결과</span><h5>친구가 공유한 티어예요</h5><p>5문제 OX를 직접 풀면 내 점수와 문제별 해설을 볼 수 있어요.</p></div>';
+      $('restartBtn').textContent = '나도 풀어보기';
+      $('restartBtn').addEventListener('click', function(){ $('startBtn').click(); });
+      showView('viewResult');
+    } catch(e){}
+  }
+  loadFromQuery();
+})();
+</script>
+</body>
+</html>
