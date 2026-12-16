@@ -302,12 +302,30 @@
   };
 
   var CATS = {
-    sleep:     { label:'수면 리듬',      icon:'🌙', short:'수면',      advice:'평일과 주말 기상 시간 차이를 1시간 안으로 줄이고, 잘 때 방 온도를 조금 낮춰 보세요.' },
-    exercise:  { label:'운동·활동량',    icon:'🏃', short:'운동',      advice:'주 3회 20분 빠르게 걷기부터 시작해 보세요. 운동은 병원비를 줄이는 가장 값싼 보장입니다.' },
-    condition: { label:'지병·복약 관리', icon:'💊', short:'지병 관리', advice:'관리 중인 질환이 있다면 정기 검사·복약 일정을 캘린더에 고정해 두면 급성 악화로 인한 입원을 줄이는 데 도움이 됩니다.' },
-    visit:     { label:'병원 이용 패턴', icon:'🏥', short:'병원 이용', advice:'같은 증상으로 과를 옮겨 다니면 비급여 지출이 늘기 쉽습니다. 한 곳에서 경과를 보는 편이 낫습니다.' },
-    silson:    { label:'실손보험 상태',  icon:'🧾', short:'실손',      advice:'보험사 앱에서 내 실손 세대와 자기부담금을 확인해 두면 청구 때 놓치는 돈을 줄일 수 있습니다.' },
-    extra:     { label:'진단비·비상금',  icon:'🪙', short:'진단비·비상금', advice:'비상금 3개월치와 진단비 보장을 함께 두면 갑작스러운 입원에도 통장이 흔들리지 않습니다.' }
+    sleep:     { label:'수면 리듬',      icon:'🌙', short:'수면',
+      good:'잠드는 시간이 일정해 회복 속도가 빠른 편입니다.',
+      gap:'잠이 부족하면 면역·회복이 함께 떨어져 병원비로 이어지기 쉬워요.',
+      advice:'평일과 주말 기상 시간 차이를 1시간 안으로 줄이고, 잘 때 방 온도를 조금 낮춰 보세요.' },
+    exercise:  { label:'운동·활동량',    icon:'🏃', short:'운동',
+      good:'몸을 움직이는 습관이 있어 입원·수술 위험을 낮추는 데 유리합니다.',
+      gap:'활동량이 적으면 회복이 느려져 같은 병도 더 길게 앓기 쉽습니다.',
+      advice:'주 3회 20분 빠르게 걷기부터 시작해 보세요. 운동은 병원비를 줄이는 가장 값싼 보장입니다.' },
+    condition: { label:'지병·복약 관리', icon:'💊', short:'지병 관리',
+      good:'관리 중인 질환을 파악하고 있어 미리 대비할 수 있는 상태입니다.',
+      gap:'지병·복약이 있으면 급성 악화로 입원할 가능성이 상대적으로 높습니다.',
+      advice:'관리 중인 질환이 있다면 정기 검사·복약 일정을 캘린더에 고정해 두면 급성 악화로 인한 입원을 줄이는 데 도움이 됩니다.' },
+    visit:     { label:'병원 이용 패턴', icon:'🏥', short:'병원 이용',
+      good:'병원을 자주 찾지 않아 비급여 지출이 적은 편입니다.',
+      gap:'병원을 자주 찾는다면 비급여 지출이 그대로 내 부담이 되기 쉽습니다.',
+      advice:'같은 증상으로 과를 옮겨 다니면 비급여 지출이 늘기 쉽습니다. 한 곳에서 경과를 보는 편이 낫습니다.' },
+    silson:    { label:'실손보험 상태',  icon:'🧾', short:'실손',
+      good:'실손 구조를 파악하고 있어 청구에서 새는 돈을 줄일 수 있습니다.',
+      gap:'실손 세대·자기부담금을 모르면 청구 가능한데도 놓치기 쉽습니다.',
+      advice:'보험사 앱에서 내 실손 세대와 자기부담금을 확인해 두면 청구 때 놓치는 돈을 줄일 수 있습니다.' },
+    extra:     { label:'진단비·비상금',  icon:'🪙', short:'진단비·비상금',
+      good:'진단비와 비상금이 함께 있어 갑작스러운 지출을 버틸 수 있습니다.',
+      gap:'진단비·비상금이 비면 입원 첫 달에 통장이 먼저 흔들립니다.',
+      advice:'비상금 3개월치와 진단비 보장을 함께 두면 갑작스러운 입원에도 통장이 흔들리지 않습니다.' }
   };
 
   var QUESTIONS = [
@@ -480,8 +498,8 @@
 
     // 강점/주의
     var st = '', rk = '';
-    res.strong.forEach(function(key){ st += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — ' + CATS[key].advice + '</li>'; });
-    res.weak.forEach(function(key){ rk += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — 이 영역이 비면 병원비가 그대로 내 몫이 됩니다.</li>'; });
+    res.strong.forEach(function(key){ st += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — ' + CATS[key].good + '</li>'; });
+    res.weak.forEach(function(key){ rk += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — ' + CATS[key].gap + '</li>'; });
     $('resStrengths').innerHTML = st;
     $('resRisks').innerHTML = rk;
 
@@ -689,7 +707,7 @@
 
   function buildCard(){
     var res = current.res, tier = current.tier;
-    var W = 720, H = 1040;
+    var W = 720, H = 980;
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
     ctx.fillStyle = '#F4F7F8'; ctx.fillRect(0, 0, W, H);
@@ -731,36 +749,38 @@
 
     /* white panel */
     ctx.fillStyle = '#FFFFFF';
-    rr(ctx, 24, 588, W - 48, 400, 28); ctx.fill();
-    ctx.strokeStyle = '#DCE6E8'; ctx.lineWidth = 2; rr(ctx, 24, 588, W - 48, 400, 28); ctx.stroke();
+    rr(ctx, 24, 588, W - 48, 348, 28); ctx.fill();
+    ctx.strokeStyle = '#DCE6E8'; ctx.lineWidth = 2; rr(ctx, 24, 588, W - 48, 348, 28); ctx.stroke();
 
     ctx.fillStyle = '#0B6A61';
     ctx.font = 'bold 17px ' + CARD_FONT;
-    ctx.fillText('취약 영역', 52, 634);
+    ctx.fillText('취약 영역', 52, 632);
     var y = 676;
     res.weak.forEach(function(k){
       ctx.fillStyle = '#12212B';
       ctx.font = 'bold 24px ' + CARD_FONT;
       ctx.fillText(CATS[k].icon + ' ' + CATS[k].label + '  ' + res.cats[k] + '점', 52, y);
-      y += 62;
+      y += 56;
     });
 
     ctx.fillStyle = '#5C7078';
     ctx.font = '17px ' + CARD_FONT;
-    ctx.fillText('생활습관 · 건강상태 · 보장 6문항 / 30초', 52, 862);
+    ctx.fillText('생활습관 · 건강상태 · 보장 6문항 / 30초', 52, 792);
 
     ctx.fillStyle = '#E3A52C';
-    rr(ctx, 52, 886, 330, 52, 14); ctx.fill();
+    rr(ctx, 52, 814, 330, 50, 14); ctx.fill();
     ctx.fillStyle = '#231802';
     ctx.font = 'bold 18px ' + CARD_FONT;
     ctx.textAlign = 'center';
-    ctx.fillText('내 방패 내구도 확인하기', 217, 919);
+    ctx.fillText('내 방패 내구도 확인하기', 217, 846);
     ctx.textAlign = 'left';
 
     ctx.fillStyle = '#8A9AA0';
-    ctx.font = '16px ' + CARD_FONT;
-    ctx.fillText('health-mbti-lab.github.io/defense', 52, 1000);
-    ctx.fillText('건강 및 자산관리 연구소', 452, 1000);
+    ctx.font = '15px ' + CARD_FONT;
+    ctx.fillText('health-mbti-lab.github.io/defense', 52, 902);
+    ctx.textAlign = 'right';
+    ctx.fillText('건강 및 자산관리 연구소', 668, 902);
+    ctx.textAlign = 'left';
 
     return cv.toDataURL('image/png');
   }

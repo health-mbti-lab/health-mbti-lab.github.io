@@ -20,6 +20,8 @@
   --accent:#118D80;
   --accent-ink:#0B6A61;
   --accent-soft:#E0F3EF;
+  --accent-deep:#0C6E64;
+  --accent-light:#28B7A5;
   --shadow:0 10px 30px rgba(18,33,43,.08);
   --radius:22px;
 }
@@ -32,6 +34,7 @@
     --gold:#F0BE5B; --gold-soft:#3A2F17;
     --coral:#F07F63; --coral-soft:#3A211B;
     --accent:#2FBFAE; --accent-ink:#5FD6C6; --accent-soft:#15342F;
+    --accent-deep:#1E8F7F; --accent-light:#4FD3C0;
     --shadow:0 12px 32px rgba(0,0,0,.4);
   }
 }
@@ -71,7 +74,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;
 .meta-chips span{font-size:10.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:4px 9px}
 .hero-actions{padding:0 20px 20px}
 .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px 18px;font-size:15.5px;font-weight:800;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none;letter-spacing:-.01em;color:var(--ink);background:var(--surface)}
-.btn-primary{background:linear-gradient(135deg,var(--accent),#0C6E64);color:#fff;box-shadow:0 10px 22px rgba(17,141,128,.28)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;box-shadow:0 10px 22px rgba(17,141,128,.28)}
 .btn-primary:active{transform:translateY(1px)}
 .btn-ghost{background:transparent;color:var(--accent-ink);border:1.4px solid var(--line);box-shadow:none;font-weight:700}
 .btn-gold{background:var(--gold);color:#231802}
@@ -99,7 +102,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;
 /* quiz */
 .quiz-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:700;margin:2px 2px 10px}
 .bar{height:8px;border-radius:999px;background:var(--surface-soft);overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#28B7A5);border-radius:999px;transition:width .25s ease}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:999px;transition:width .25s ease}
 .q-card{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px 18px}
 .q-axis{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);padding:5px 10px;border-radius:999px}
 .q-title{margin:14px 0 16px;font-size:19.5px;line-height:1.42;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
@@ -152,9 +155,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;
 .mini-score .num{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:3px 0 0}
 .mini-score .num small{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
 .mini-score .rbar{height:6px;border-radius:999px;background:var(--surface-soft);margin-top:7px;overflow:hidden}
-.mini-score .rbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#37C4B2)}
+.mini-score .rbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-light))}
 .mini-score.low .num{color:var(--coral)}
 .mini-score.low .rbar i{background:linear-gradient(90deg,var(--coral),#F08A6F)}
+.mini-scores .mini-score:last-child:nth-child(odd){grid-column:1 / -1}
 
 /* section titles */
 .sec-title{display:flex;align-items:center;gap:8px;margin:22px 2px 10px;font-size:14.5px;font-weight:800}
@@ -293,7 +297,7 @@ footer b{color:var(--ink);font-weight:700}
 .ratio-row .lbl span{color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ratio-row .lbl b{flex:0 0 auto;font-variant-numeric:tabular-nums}
 .ratio-track{height:10px;border-radius:999px;background:var(--surface-soft);overflow:hidden}
-.ratio-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#37C4B2);transition:width .5s ease}
+.ratio-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .5s ease}
 .ratio-row.other .ratio-track i{background:linear-gradient(90deg,#C8D6DA,#9FB2B8)}
 @media (prefers-color-scheme: dark){.ratio-row.other .ratio-track i{background:linear-gradient(90deg,#2A3B43,#3C5058)}}
 .ratio-row.mine .lbl b{color:var(--accent-ink)}
