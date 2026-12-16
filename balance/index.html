@@ -832,6 +832,9 @@
                   res:{ future:f, picks:picks.slice(), key:key }, type: TYPES[key], key:key, shared:true };
       renderResult();
       $('myPicksBox').classList.add('hidden');
+      Array.prototype.forEach.call(document.querySelectorAll('.sec-title'), function(el){
+        if (el.textContent.indexOf('MY PICKS') > -1) el.classList.add('hidden');
+      });
       $('restartBtn').textContent = '나도 해보기';
       $('restartBtn').addEventListener('click', function(){ $('startBtn').click(); });
       showView('viewResult');

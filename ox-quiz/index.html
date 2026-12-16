@@ -817,8 +817,11 @@
       current = { lead:{ name: qs.get('n') || '지인', age:'', concerns:[], phone:'', email:'', referrer:'', emailSent:false, phoneSent:false },
                   res:{ score:score, time:0, picks:picks.slice() }, tier: TIERS[key], key:key, shared:true };
       renderResult();
-      $('resTime').textContent = '공유 결과';
+      var chip = document.querySelector('.res-hero .time-chip');
+      if (chip) chip.textContent = '🔗 공유 결과';
       $('reviewList').innerHTML = '<div class="insight"><span class="tag">공유된 결과</span><h5>친구가 공유한 티어예요</h5><p>5문제 OX를 직접 풀면 내 점수와 문제별 해설을 볼 수 있어요.</p></div>';
+      $('adviceTitle').textContent = '친구가 공유한 티어예요';
+      $('adviceText').textContent = '5문제 OX를 직접 풀면 내 점수와 문제별 해설, 처방까지 함께 볼 수 있습니다.';
       $('restartBtn').textContent = '나도 풀어보기';
       $('restartBtn').addEventListener('click', function(){ $('startBtn').click(); });
       showView('viewResult');
