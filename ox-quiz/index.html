@@ -706,7 +706,7 @@
 
     ctx.fillStyle = '#E9D4A8';
     ctx.font = '20px ' + CARD_FONT;
-    ctx.fillText('5문제 중 ' + res.score + '문제 정답 · 완주 ' + mmss(res.time), 52, 366);
+    ctx.fillText('5문제 중 ' + res.score + '문제 정답 · ' + (res.time ? '완주 ' + mmss(res.time) : '약 1분'), 52, 366);
 
     ctx.fillStyle = 'rgba(255,255,255,.12)';
     rr(ctx, 52, 408, W - 104, 132, 22); ctx.fill();

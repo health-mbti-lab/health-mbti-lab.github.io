@@ -824,7 +824,10 @@
       if (isNaN(f)) f = key === 'FUTURE' ? 5 : key === 'BALANCE' ? 4 : key === 'NOW' ? 3 : 1;
       f = Math.max(0, Math.min(6, f));
       picks = [];
-      for (var i = 0; i < 6; i += 1) picks.push(i < f ? 'B' : 'A');
+      for (var i = 0; i < 6; i += 1){
+        var wantFuture = i < f;
+        picks.push(ROUNDS[i].a.orient === (wantFuture ? 'future' : 'now') ? 'A' : 'B');
+      }
       current = { lead:{ name: qs.get('n') || '지인', age:'', concerns:[], phone:'', email:'', referrer:'', emailSent:false, phoneSent:false },
                   res:{ future:f, picks:picks.slice(), key:key }, type: TYPES[key], key:key, shared:true };
       renderResult();
