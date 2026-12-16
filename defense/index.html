@@ -516,7 +516,11 @@
     $('adviceText').textContent = tier.advice;
 
     var ins = '';
-    ins += '<div class="insight"><span class="tag">숫자로 보기</span><h5>방패가 막아 준 금액 ' + won(res.covered) + '</h5><p>같은 진료를 받아도 보장 상태에 따라 내 통장에서 나가는 돈은 ' + won(res.covered) + '만큼 달라질 수 있어요. 이 금액이 곧 보장의 값어치입니다.</p></div>';
+    if (res.covered){
+      ins += '<div class="insight"><span class="tag">숫자로 보기</span><h5>방패가 막아 준 금액 ' + won(res.covered) + '</h5><p>같은 진료를 받아도 보장 상태에 따라 내 통장에서 나가는 돈은 ' + won(res.covered) + '만큼 달라질 수 있어요. 이 금액이 곧 보장의 값어치입니다.</p></div>';
+    } else {
+      ins += '<div class="insight"><span class="tag">숫자로 보기</span><h5>예상 자부담 ' + won(res.burden) + ' (시뮬레이션)</h5><p>입원 5일·외래 12회를 가정한 예시 금액입니다. 6문항만 고르면 내 생활습관·보장 기준으로 다시 계산됩니다.</p></div>';
+    }
     ins += '<div class="insight warm"><span class="tag">다음 단계</span><h5>1년에 한 번, 보장 점검일을 정하세요</h5><p>생일이나 연말처럼 기억하기 쉬운 날을 정해 실손 세대·자기부담금·진단비 한도를 확인해 두면, 갱신 때 오르는 보험료도 미리 대비할 수 있습니다.</p></div>';
     $('resInsights').innerHTML = ins;
 
