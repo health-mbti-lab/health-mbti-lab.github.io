@@ -648,7 +648,7 @@
     toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
   }
 
-  var qIndex = 0, answers = [], current = null;
+  var qIndex = 0, answers = [], answerIdx = [], current = null;
 
   function showView(id){
     ['viewIntro','viewQuiz','viewResult'].forEach(function(v){ $(v).classList.toggle('hidden', v !== id); });
@@ -674,6 +674,7 @@
       b.innerHTML = '<span class="key">' + (i + 1) + '</span><span>' + esc(o.t) + '</span>';
       b.addEventListener('click', function(){
         answers[qIndex] = o.v;
+        answerIdx[qIndex] = i;
         if (qIndex + 1 < QUESTIONS.length){ qIndex += 1; renderQuestion(); window.scrollTo({ top:0, behavior:'smooth' }); }
         else finishQuiz();
       });
@@ -686,7 +687,7 @@
     QUESTIONS.forEach(function(q, i){ sums[q.axis] += answers[i]; });
     var axes = sums.map(function(s){ return Math.round(s / 12 * 100); });
     var basis = [0, 1, 2, 3].map(function(ax){
-      return QUESTIONS.map(function(q, i){ return q.axis === ax ? q.opts[answers[i]].s : null; }).filter(Boolean).join(' · ');
+      return QUESTIONS.map(function(q, i){ return q.axis === ax ? q.opts[answerIdx[i]].s : null; }).filter(Boolean).join(' · ');
     });
     var health = Math.round((axes[0] + axes[2]) / 2);
     var wallet = Math.round((axes[1] + axes[3]) / 2);
@@ -832,7 +833,7 @@
 
   /* ---------- events ---------- */
   $('startBtn').addEventListener('click', function(){
-    qIndex = 0; answers = []; renderQuestion(); showView('viewQuiz');
+    qIndex = 0; answers = []; answerIdx = []; renderQuestion(); showView('viewQuiz');
   });
   $('quitBtn').addEventListener('click', function(){ showView('viewIntro'); });
   $('prevQBtn').addEventListener('click', function(){
@@ -1055,7 +1056,7 @@
     $('dbEmailForm').classList.remove('hidden'); $('pdfActions').classList.add('hidden');
     $('topShareCardWrap').classList.add('hidden'); $('shareCardWrap').classList.add('hidden');
     clearDbError('dbEmailErr', 'dbEmail'); clearDbError('vipErr', 'dbPhone');
-    answers = []; qIndex = 0; current = null;
+    answers = []; answerIdx = []; qIndex = 0; current = null;
     showView('viewIntro');
   });
   $('topBtn').addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
