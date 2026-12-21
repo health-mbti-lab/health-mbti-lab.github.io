@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>풍요로운 노후 준비 MBTI | 건강 및 자산관리 연구소</title>
+<meta name="description" content="체력·건강 습관, 현금흐름·연금, 병원비·보험 방어막, 소비·지출 통제력 4축 16문항 약 2분. 내 노후 준비 점수와 16가지 유형을 무료로 확인하고 5분 점검표 PDF를 받아 보세요.">
+<meta property="og:title" content="풍요로운 노후 준비 MBTI (4축 16문항)">
+<meta property="og:description" content="정확한 진단이 명쾌한 솔루션을 만듭니다. 16문항·약 2분이면 내 노후 준비 4축 점수와 16가지 유형이 나옵니다.">
+<meta property="og:image" content="https://health-mbti-lab.github.io/retire-mbti/assets/og-thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://health-mbti-lab.github.io/retire-mbti/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="건강 및 자산관리 연구소">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://health-mbti-lab.github.io/retire-mbti/assets/og-thumbnail.jpg">
+<meta name="theme-color" content="#123141">
+<link rel="icon" href="assets/deundeun-sm.jpg">
+<link rel="stylesheet" href="../styles/content.css">
+<style>
+  :root{ --accent:#D9772F; --accent-ink:#9A5115; --accent-soft:#FCEBDD; --accent-deep:#B45C1C; --accent-light:#F0A25C; }
+  @media (prefers-color-scheme: dark){ :root{ --accent:#F0A25C; --accent-ink:#F6C48F; --accent-soft:#3A2817; --accent-deep:#C97B3A; --accent-light:#F6C48F; } }
+
+  .hero-art{padding:12px 0 0;background:#FBF3E6;justify-content:center}
+  .hero-art img{width:100%;height:auto;max-width:none;display:block;object-fit:contain}
+
+  /* 유형 미리보기 */
+  .type-preview-row .nm{font-weight:700}
+
+  /* 결과: 미니 점수 라벨 */
+  .mini-score .lvl{margin-top:6px;font-size:10.5px;font-weight:800;color:var(--accent-ink)}
+
+  /* 4축 점수 카드 */
+  .axis-scores{display:grid;gap:10px}
+  .axis-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow)}
+  .axis-card .axis-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .axis-card .axis-nm{font-size:13px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+  .axis-card .axis-top b{flex:0 0 auto;font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .axis-card .axis-top b small{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .axis-card .axis-bar{height:8px;border-radius:999px;background:var(--surface-soft);overflow:hidden;margin-top:8px}
+  .axis-card .axis-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-light))}
+  .axis-basis{margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .axis-basis b{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:2px 7px;margin-right:5px;vertical-align:1px}
+  .axis-note{margin:9px 2px 0;font-size:10.5px;color:var(--muted);line-height:1.55}
+
+  /* 처방전 */
+  .tip-grid{display:grid;gap:10px}
+  .tip-grid .insight{margin-bottom:0;display:flex;flex-direction:column}
+  .tip-grid .insight h5{margin:0 0 5px;font-size:12.5px}
+  .next-link{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--accent-ink);text-decoration:none}
+  .next-link::after{content:' →'}
+
+  .eval-line{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .eval-line b{color:var(--ink)}
+
+  @media (min-width:520px){
+    .axis-scores{grid-template-columns:1fr 1fr}
+    .tip-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:400px){
+    .tier-badge{gap:10px;padding:12px 13px}
+    .tier-badge .em{flex-basis:46px;width:46px;height:46px;font-size:23px}
+    .tier-badge .nm{font-size:17.5px}
+    .tier-badge .s{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 21c0-6 3-11 8-13-1 6-3.5 10-8 13z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 21c0-4-2.5-7.5-6-9 .7 4 2.5 7 6 9z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <span>건강 및 자산관리 연구소<small>HEALTH &amp; ASSET LAB</small></span>
+    </div>
+    <span class="lab-tag">LAB REPORT 07</span>
+  </header>
+
+  <main>
+    <!-- ============ INTRO ============ -->
+    <section id="viewIntro">
+      <div class="hero">
+        <div class="hero-top">
+          <div class="hero-eyebrow">7TH LAB REPORT · RETIREMENT MBTI</div>
+          <h1>풍요로운 노후 준비<br><span>나는 몇 점</span>일까?</h1>
+          <p class="slogan">“정확한 진단이 명쾌한 솔루션을 만듭니다”</p>
+        </div>
+        <div class="hero-art"><img src="assets/hero.jpg" width="1400" height="750" alt="든든이와 젤리 4총사가 함께 서 있는 건강 및 자산관리 연구소 마스코트" fetchpriority="high"></div>
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p>체력·연금·보험·소비 <strong>4개 축 16문항</strong>, 약 2분이면 <strong>노후 준비 점수</strong>와 <strong>16가지 유형</strong>이 나옵니다.</p>
+            <div class="meta-chips"><span>16문항</span><span>약 2분</span><span>무료</span></div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="startBtn">노후 준비 MBTI 시작하기</button>
+          <p class="hero-note">정답은 없어요 · 지금 내 모습에 가장 가까운 쪽으로</p>
+        </div>
+      </div>
+
+      <div class="preview">
+        <h3>4개 축으로 진단합니다</h3>
+        <div class="axis-grid">
+          <div class="axis-item"><span class="axis-ico">🏃</span><div><b>체력·건강 습관</b><small>운동 · 검진 · 수면 · 가족력</small></div></div>
+          <div class="axis-item"><span class="axis-ico">💰</span><div><b>현금흐름·연금</b><small>생활비 · 연금 · 선저축 · 현금흐름</small></div></div>
+          <div class="axis-item"><span class="axis-ico">🛡️</span><div><b>병원비·보험 방어막</b><small>실손·진단비 · 갱신 · 정리 · 비상금</small></div></div>
+          <div class="axis-item"><span class="axis-ico">🧾</span><div><b>소비·지출 통제력</b><small>고정지출 · 충동소비 · 할부 · 은퇴계획</small></div></div>
+        </div>
+      </div>
+
+      <div class="preview">
+        <h3>유형은 이렇게 나옵니다 (건강 점수 × 지갑 점수 · 16가지)</h3>
+        <div class="tier-row type-preview-row"><span class="em">🛡️</span><span class="nm">든든이형 · 건강도 지갑도 든든한 완료형</span><span class="rt">만렙 × 만렙</span></div>
+        <div class="tier-row type-preview-row"><span class="em">📋</span><span class="nm">꼼꼼이형 · 체크리스트로 챙기는 플래너형</span><span class="rt">만렙 × 든든</span></div>
+        <div class="tier-row type-preview-row"><span class="em">⭐</span><span class="nm">금별이형 · 돈은 모았지만 건강이 깜빡</span><span class="rt">새싹 × 만렙</span></div>
+        <div class="tier-row type-preview-row"><span class="em">💓</span><span class="nm">두근이형 · 건강은 좋은데 지갑이 불안</span><span class="rt">만렙 × 새싹</span></div>
+        <div class="tier-row type-preview-row"><span class="em">💭</span><span class="nm">몽글이형 · 둘 다 몽글몽글, 지금부터 시작</span><span class="rt">보통 × 보통</span></div>
+        <div class="tier-row type-preview-row"><span class="em">🌟</span><span class="nm">지금시작형 · 늦지 않았다, 오늘부터 1일</span><span class="rt">새싹 × 새싹</span></div>
+      </div>
+
+      <div class="trust">
+        <b>🔒 개인정보·안내 문구</b>
+        <p>이름·연령대·이메일 없이 <strong>문항만 고르면 결과가 바로</strong> 나옵니다. 이메일·연락처는 결과 화면에서 <strong>원할 때만</strong> 남기는 선택 입력이고, 남긴 연락처로 영업·권유 전화는 하지 않습니다. 이 진단은 자가 점검용 정보이며 금융·보험 상품의 권유나 확정 수익 보장이 아닙니다.</p>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-head">
+        <span id="qStepText">질문 1 / 16</span>
+        <span id="qPercentText">6%</span>
+      </div>
+      <div class="bar"><i id="progressFill" style="width:6%"></i></div>
+      <div class="q-card">
+        <span class="q-axis" id="qAxisTag">체력·건강 습관</span>
+        <h2 class="q-title" id="qTitle"></h2>
+        <div class="opts" id="qOptions"></div>
+        <p class="q-hint">정답은 없습니다. 지금 내 모습에 가장 가까운 쪽을 탭해 주세요.</p>
+      </div>
+      <div class="quiz-foot">
+        <button type="button" class="link-btn hidden" id="prevQBtn">← 이전 질문</button>
+        <button type="button" class="link-btn" id="quitBtn">처음으로</button>
+      </div>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="viewResult" class="hidden">
+      <div class="res-hero">
+        <div class="res-code">REPORT 07 · RETIREMENT MBTI</div>
+        <div class="res-name" id="resName">든든이형</div>
+        <p class="res-tag" id="resTag"></p>
+        <div class="tier-badge">
+          <span class="em" id="typeEm">🛡️</span>
+          <div>
+            <div class="nm" id="typeName">든든이형</div>
+            <div class="s" id="typeSub">건강도 지갑도 든든한 노후 준비 완료형</div>
+          </div>
+          <div class="pt"><b id="totalPt">72</b><small>/ 100 종합</small></div>
+        </div>
+      </div>
+
+      <div class="mini-scores">
+        <div class="mini-score" id="healthCard">
+          <div class="lab">💪 건강 점수</div>
+          <div class="num"><span id="healthNum">72</span><small> / 100</small></div>
+          <div class="rbar"><i id="healthBar" style="width:72%"></i></div>
+          <div class="lvl" id="healthLvl">건강 든든 단계</div>
+        </div>
+        <div class="mini-score" id="walletCard">
+          <div class="lab">💰 지갑 점수</div>
+          <div class="num"><span id="walletNum">65</span><small> / 100</small></div>
+          <div class="rbar"><i id="walletBar" style="width:65%"></i></div>
+          <div class="lvl" id="walletLvl">지갑 보통 단계</div>
+        </div>
+      </div>
+
+      <div class="share-first" id="shareFirst">
+        <span class="share-first-badge">🎉 16문항 완료</span>
+        <h4 class="share-first-title">내 노후 준비 유형 공유하기</h4>
+        <p class="share-first-desc">연락처를 남기지 않아도 내 유형 카드를 만들어 바로 보낼 수 있어요.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" id="topShareCardBtn">🖼️ 내 유형 카드 만들기 · 공유</button>
+          <button type="button" class="btn btn-ghost" id="topShareLinkBtn">🔗 테스트 링크 복사</button>
+        </div>
+        <div class="share-first-preview hidden" id="topShareCardWrap">
+          <img id="topShareCardPreview" alt="내 노후 준비 유형 결과 카드">
+          <a id="topShareCardSave" class="btn btn-ghost" download style="margin-top:10px;display:block">⬇️ 이미지로 저장하기</a>
+          <p class="share-first-hint">이미지를 길게 눌러 저장해도 돼요.</p>
+        </div>
+      </div>
+
+      <div class="sec-title">4축 노후 준비 점수 <em>AXIS SCORE</em></div>
+      <div class="axis-scores" id="axisScores"></div>
+      <p class="axis-note">각 축은 4문항(0~3점) 합계를 100점으로 환산했어요. ‘근거’는 내가 고른 답을 요약한 것입니다.</p>
+
+      <div class="sec-title">내 유형 자세히 보기 <em>TYPE NOTE</em></div>
+      <div class="bubble-row">
+        <div class="bubble-ava"><img id="typeAvatar" src="assets/deundeun-sm.jpg" alt=""></div>
+        <div class="bubble ok"><b id="typeCharName">든든이</b><span id="typeMeme"></span></div>
+      </div>
+      <p class="eval-line" id="evalLine"></p>
+      <div class="sr-grid" style="margin-top:10px">
+        <div class="sr good"><h5>💪 지금 잘하고 있는 것</h5><ul id="resStrengths"></ul></div>
+        <div class="sr risk"><h5>⚠️ 놓치기 쉬운 부분</h5><ul id="resRisks"></ul></div>
+      </div>
+
+      <div class="sec-title">노후 처방전 <em>PRESCRIPTION</em></div>
+      <div class="tip-grid">
+        <div class="insight warm">
+          <span class="tag">💪 건강 팁</span>
+          <p id="healthTip"></p>
+        </div>
+        <div class="insight">
+          <span class="tag">💰 지갑 팁</span>
+          <p id="walletTip"></p>
+        </div>
+      </div>
+
+      <div class="sec-title">다음 단계 <em>NEXT</em></div>
+      <div id="resInsights"></div>
+
+      <div class="sec-title">무료 체크리스트 받기 <em>FREE PDF</em></div>
+      <div class="db-block" id="dbBlock">
+        <div class="pdf-panel locked" id="pdfPanel">
+          <span class="pdf-badge" id="pdfPanelBadge">🎁 이메일 1칸으로 즉시 받기</span>
+          <p class="pdf-title" id="pdfPanelTitle">5분 건강·자산 점검표 PDF</p>
+          <p class="pdf-desc" id="pdfPanelDesc">이메일만 입력하면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아져요. 내 노후 준비 유형 처방전과 함께 보관해 두세요.</p>
+          <div id="dbEmailForm">
+            <div class="field">
+              <label for="dbEmail">이메일 <span>(필수)</span></label>
+              <input class="input" id="dbEmail" type="email" inputmode="email" maxlength="60" placeholder="example@email.com" autocomplete="email">
+            </div>
+            <label class="consent" for="dbConsent">
+              <input type="checkbox" id="dbConsent">
+              <span><b>[필수]</b> 체크리스트 PDF 발송을 위한 이메일·진단 결과 수집·이용에 동의합니다.</span>
+            </label>
+            <p class="form-err hidden" id="dbEmailErr"></p>
+            <button type="button" class="btn btn-primary" id="dbEmailSubmit">체크리스트 PDF 즉시 받기</button>
+            <p class="db-hint">제출하면 PDF가 바로 다운로드되고, 아래에 다시 받기 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
+          </div>
+          <div class="pdf-actions hidden" id="pdfActions">
+            <a class="btn btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📥 체크리스트 PDF 바로 열기 / 다시 받기</a>
+            <a class="btn btn-ghost" id="pdfSaveBtn" href="#" download>⬇️ PDF 저장</a>
+          </div>
+          <details class="db-privacy">
+            <summary>개인정보 수집·이용 안내</summary>
+            <ul>
+              <li>수집·이용 목적: 진단 결과 리포트 제공, 체크리스트 PDF 제공, 1:1 무료 상담 안내</li>
+              <li>수집 항목: [필수] 이메일, 진단 결과 / [선택] 연락처</li>
+              <li>보유·이용 기간: 수집일로부터 1년 (철회 요청 시 즉시 파기)</li>
+              <li>제3자 제공 없음 · 동의를 거부할 권리가 있으며, 거부해도 결과는 볼 수 있습니다.</li>
+            </ul>
+          </details>
+          <p class="pdf-note">선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.</p>
+        </div>
+
+        <div class="vip-panel" id="vipPanel">
+          <span class="vip-badge">👑 선택 입력</span>
+          <h4 class="vip-title">VIP 및 기업 컨설팅 전문가의 1:1 무료 상담</h4>
+          <p class="vip-desc">연락처를 남기면 <strong>건강 및 자산관리 전문가의 1:1 맞춤 점검</strong>을 받을 수 있어요. 남기지 않아도 결과와 체크리스트는 그대로 이용됩니다.</p>
+          <div id="vipForm">
+            <div class="field">
+              <label for="dbPhone">연락처 <span>(선택)</span></label>
+              <input class="input" id="dbPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+            </div>
+            <label class="consent" for="vipConsent">
+              <input type="checkbox" id="vipConsent">
+              <span><b>[필수]</b> 1:1 무료 상담 안내를 위한 연락처 수집·이용에 동의합니다.</span>
+            </label>
+            <p class="form-err hidden" id="vipErr"></p>
+            <button type="button" class="btn btn-ghost" id="dbVipSubmit">연락처 남기고 무료 상담 신청</button>
+            <p class="db-hint">안내 외에는 연락하지 않습니다.</p>
+          </div>
+          <p class="vip-done hidden" id="vipDone">✅ 신청 완료! 남긴 연락처로만 안내드립니다.</p>
+        </div>
+      </div>
+
+      <div class="openchat">
+        <div class="k">1:1 OPEN CHAT</div>
+        <h4>VIP 및 기업 컨설팅 전문가의<br>1:1 무료 상담</h4>
+        <p>내 노후 준비 점수와 유형 해석이 궁금하다면 결과 화면을 보면서 바로 물어보세요.</p>
+        <a class="btn" href="https://open.kakao.com/o/sJfAve1i" target="_blank" rel="noopener noreferrer">💬 카카오 오픈채팅으로 상담하기</a>
+        <p class="tiny">카카오톡 앱에서 열려요 · 영업·권유 전화 없음</p>
+      </div>
+
+      <div class="share-panel">
+        <h4>결과 공유하기</h4>
+        <p>내 노후 준비 유형을 카톡·단톡방에 공유해 보세요. 카톡에는 이미지와 링크를 따로 보내면 깔끔합니다.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn-primary" id="shareCardImgBtn">🖼️ 내 유형 카드 저장·공유</button>
+          <button type="button" class="btn btn-gold" id="shareResultLinkBtn">🔗 내 결과 링크 보내기</button>
+          <button type="button" class="btn btn-ghost" id="shareTestLinkBtn">💬 테스트 링크 보내기</button>
+        </div>
+        <div class="copybox hidden" id="shareBoxWrap">
+          <textarea id="shareBoxText" rows="3" readonly></textarea>
+        </div>
+        <div class="hidden" id="shareCardWrap" style="margin-top:12px">
+          <img id="shareCardPreview" alt="내 노후 준비 유형 결과 카드" style="width:100%;border-radius:14px;border:1px solid var(--line);display:block">
+          <a id="downloadCardLink" class="btn btn-ghost" download style="margin-top:8px;display:block">⬇️ 이미지로 저장하기</a>
+        </div>
+      </div>
+
+      <div class="res-foot">
+        <button type="button" class="btn btn-ghost" id="restartBtn">다시 하기</button>
+        <button type="button" class="btn btn-ghost" id="topBtn">맨 위로</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <b>건강 및 자산관리 연구소 · HEALTH &amp; ASSET LAB</b><br>
+    본 콘텐츠는 자가 점검용 정보이며 의학적 진단이나 보험·금융 상품의 권유가 아닙니다.<br>
+    금융소비자보호법에 따른 상품 설명이 아니며, 가입·계약 조건은 상품설명서와 약관을 확인하세요.<br>
+    © 2026 HEALTH &amp; ASSET LAB
+  </footer>
+</div>
+<iframe name="gformSink" title="응답 전송" style="position:absolute;width:0;height:0;border:0;opacity:0" aria-hidden="true"></iframe>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var PAGE_URL = 'https://health-mbti-lab.github.io/retire-mbti/';
+  var CHECKLIST_PDF = '/assets/health-asset-checklist.pdf';
+  var CHECKLIST_PDF_NAME = 'health-asset-checklist.pdf';
+
+  var CH_KEY = 'hal_ch';
+  var CH = (function(){
+    try{
+      var q = (new URLSearchParams(window.location.search).get('ch') || '').trim().toLowerCase();
+      if (q) sessionStorage.setItem(CH_KEY, q.slice(0, 12));
+      return sessionStorage.getItem(CH_KEY) || '';
+    } catch(e){ return ''; }
+  })();
+  function withChannel(value){
+    var base = (value || '').trim();
+    if (!CH) return base;
+    return base ? base + ' [ch:' + CH + ']' : '[ch:' + CH + ']';
+  }
+  function pageWithCh(base){
+    if (!CH) return base;
+    return base + (base.indexOf('?') > -1 ? '&' : '?') + 'ch=' + encodeURIComponent(CH);
+  }
+
+  /* 3탄+ 구글 폼(연령대 선택 항목 — 이 테스트는 연령대를 받지 않는다) */
+  var GFORM = {
+    base: 'https://docs.google.com/forms/d/e/1FAIpQLSfNWlm-qfRJkH60QzHJPR_ZnFCtpT13KgZwOyXG_97TReBz3w',
+    entity: {
+      name: '1731003009',
+      age: '174600378',
+      grade: '1475207273',
+      scores: '143423171',
+      interests: '61656607',
+      email: '844865136',
+      phone: '231449489',
+      referrer: '1778562636'
+    }
+  };
+
+  var AXES = [
+    { icon:'🏃', name:'체력·건강 습관' },
+    { icon:'💰', name:'현금흐름·연금' },
+    { icon:'🛡️', name:'병원비·보험 방어막' },
+    { icon:'🧾', name:'소비·지출 통제력' }
+  ];
+
+  /* 4지선다: v = 3~0점, s = 점수 근거용 짧은 요약 */
+  var QUESTIONS = [
+    { axis:0, q:'일주일에 운동(빠르게 걷기·근력·등산 등)은 몇 번 하나요?', opts:[
+      { t:'주 4회 이상 규칙적으로 한다', v:3, s:'운동 주 4회 이상' },
+      { t:'주 2~3회 정도 한다', v:2, s:'운동 주 2~3회' },
+      { t:'주 1회 정도, 생각날 때 한다', v:1, s:'운동 주 1회' },
+      { t:'거의 안 한다, 마음만 먹는다', v:0, s:'운동 거의 없음' } ] },
+    { axis:0, q:'정기 건강검진과 혈압·혈당 같은 수치는 챙겨 보나요?', opts:[
+      { t:'매년 검진받고 주요 수치를 기록한다', v:3, s:'매년 검진·수치 기록' },
+      { t:'검진은 받지만 수치는 대충 본다', v:2, s:'검진은 받음' },
+      { t:'미루는 중이다', v:1, s:'검진 미루는 중' },
+      { t:'검진 생각만 해도 무섭다', v:0, s:'검진 안 함' } ] },
+    { axis:0, q:'수면 시간과 야식 습관은 어떤가요?', opts:[
+      { t:'7시간 이상 자고 야식은 거의 안 먹는다', v:3, s:'수면 7시간+·야식 없음' },
+      { t:'6시간 안팎, 야식은 주 1회 정도', v:2, s:'수면 6시간·야식 주 1회' },
+      { t:'5시간 이하이거나 야식이 주 3회 이상', v:1, s:'수면 5시간·야식 잦음' },
+      { t:'밤샘이 잦고 야식은 사실상 매일', v:0, s:'밤샘·매일 야식' } ] },
+    { axis:0, q:'가족력·만성질환에는 어떻게 대비하고 있나요?', opts:[
+      { t:'가족력·지병을 알고 관리 계획이 있다', v:3, s:'가족력 파악·관리 중' },
+      { t:'걱정되는 질환 정도는 알고 있다', v:2, s:'걱정 질환은 인지' },
+      { t:'걱정되지만 따로 챙기지는 않는다', v:1, s:'걱정만 하고 방치' },
+      { t:'전혀 모르고, 생각해 본 적 없다', v:0, s:'가족력 모름' } ] },
+
+    { axis:1, q:'노후에 한 달에 얼마가 필요할지 계산해 본 적 있나요?', opts:[
+      { t:'은퇴 후 월 생활비를 숫자로 계산해 봤다', v:3, s:'노후 생활비 계산함' },
+      { t:'대략 이 정도라고 짐작은 한다', v:2, s:'생활비 대략 짐작' },
+      { t:'막연하게 ‘많이 필요하겠지’ 싶다', v:1, s:'생활비 막연함' },
+      { t:'한 번도 생각해 본 적 없다', v:0, s:'생활비 계산 안 함' } ] },
+    { axis:1, q:'국민연금·퇴직연금·개인연금(IRP)은 어떻게 준비 중인가요?', opts:[
+      { t:'여러 제도에 가입해 꾸준히 납입 중이다', v:3, s:'연금 여러 개 납입 중' },
+      { t:'하나 정도 가입해 꾸준히 납입한다', v:2, s:'연금 1개 납입 중' },
+      { t:'가입만 해 두고 납입은 멈췄다', v:1, s:'연금 가입만 함' },
+      { t:'전혀 준비하지 않았다', v:0, s:'연금 없음' } ] },
+    { axis:1, q:'월급(소득)이 들어오면 먼저 저축하나요?', opts:[
+      { t:'월급날 자동이체로 먼저 저축한다', v:3, s:'월급날 선저축' },
+      { t:'남는 돈이 생기면 그때 저축한다', v:2, s:'남는 돈 저축' },
+      { t:'월급이 들어오면 대부분 써 버린다', v:1, s:'월급 들어오면 사용' },
+      { t:'통장이 마이너스일 때가 많다', v:0, s:'통장 마이너스' } ] },
+    { axis:1, q:'은퇴 후 현금흐름(연금 수령·생활비·부수입)을 그려 봤나요?', opts:[
+      { t:'수령 시점·금액·생활비를 표로 정리했다', v:3, s:'현금흐름 표 정리' },
+      { t:'대략 언제쯤 받는지는 알고 있다', v:2, s:'수령 시점 대략 앎' },
+      { t:'막연하다', v:1, s:'현금흐름 막연' },
+      { t:'엄두도 못 냈다', v:0, s:'현금흐름 계획 없음' } ] },
+
+    { axis:2, q:'실손보험·3대 진단비(암·뇌·심장)를 최근 몇 년 안에 점검해 봤나요?', opts:[
+      { t:'2년 안에 보장 내용과 보험료를 점검했다', v:3, s:'보장 2년 내 점검' },
+      { t:'몇 해 전에 한 번 봤다', v:2, s:'보장 예전에 점검' },
+      { t:'가입만 해 두고 내용은 잘 모른다', v:1, s:'가입만 하고 모름' },
+      { t:'있는지조차 헷갈린다', v:0, s:'보장 확인 안 함' } ] },
+    { axis:2, q:'은퇴 후 보험료 납입 기간과 갱신 부담을 파악하고 있나요?', opts:[
+      { t:'납입 완료 시점과 갱신 주기·인상 폭을 안다', v:3, s:'납입·갱신 구조 파악' },
+      { t:'대략 몇 년 남았는지는 안다', v:2, s:'납입 기간 대략 앎' },
+      { t:'갱신 때 오른다는 말만 들었다', v:1, s:'갱신 인상 어렴풋이' },
+      { t:'전혀 모른다', v:0, s:'납입·갱신 모름' } ] },
+    { axis:2, q:'중복되거나 불필요한 특약을 정리해 본 적 있나요?', opts:[
+      { t:'정기적으로 중복·불필요 특약을 정리한다', v:3, s:'특약 정리 습관' },
+      { t:'한 번 정리한 적이 있다', v:2, s:'특약 정리 경험 있음' },
+      { t:'정리해야 하는 줄은 알지만 그대로다', v:1, s:'특약 정리 미룸' },
+      { t:'무엇이 들어 있는지도 모른다', v:0, s:'특약 내용 모름' } ] },
+    { axis:2, q:'갑작스러운 지출에 쓸 비상금(3~6개월치 생활비)이 있나요?', opts:[
+      { t:'6개월치 이상 따로 모아 두었다', v:3, s:'비상금 6개월+' },
+      { t:'3개월치 정도는 있다', v:2, s:'비상금 3개월' },
+      { t:'조금은 있지만 부족하다', v:1, s:'비상금 약간' },
+      { t:'비상금이 없다', v:0, s:'비상금 없음' } ] },
+
+    { axis:3, q:'고정지출과 구독 서비스를 얼마나 관리하고 있나요?', opts:[
+      { t:'고정지출 목록을 만들고 구독도 정리했다', v:3, s:'고정지출·구독 정리' },
+      { t:'대체로 알지만 정리는 안 했다', v:2, s:'고정지출 대략 파악' },
+      { t:'이번 달에 뭐가 나가는지 잘 모른다', v:1, s:'지출 파악 못 함' },
+      { t:'보기 무서워서 안 본다', v:0, s:'지출 안 봄' } ] },
+    { axis:3, q:'충동구매·스트레스 소비는 내 소비에서 얼마나 차지하나요?', opts:[
+      { t:'거의 없다, 계획한 것만 산다', v:3, s:'계획 소비' },
+      { t:'가끔 있지만 조절한다', v:2, s:'충동소비 가끔·조절' },
+      { t:'스트레스 받으면 자주 산다', v:1, s:'스트레스 소비 잦음' },
+      { t:'장바구니가 곧 마음의 위로다', v:0, s:'충동소비 많음' } ] },
+    { axis:3, q:'카드 할부와 대출은 어떻게 관리하고 있나요?', opts:[
+      { t:'체크카드 위주이고 할부·대출은 없다', v:3, s:'체크카드·할부 없음' },
+      { t:'신용카드 하나로 혜택을 챙기며 관리한다', v:2, s:'신용카드 관리' },
+      { t:'할부가 몇 개 있다', v:1, s:'할부 있음' },
+      { t:'리볼빙·대출 상환이 부담이다', v:0, s:'리볼빙·대출 부담' } ] },
+    { axis:3, q:'은퇴 목표 시점과 노후 계획은 얼마나 구체적인가요?', opts:[
+      { t:'목표 나이와 준비 계획이 문서로 있다', v:3, s:'목표 나이·계획 문서화' },
+      { t:'대략 몇 살까지 일할지는 생각해 봤다', v:2, s:'은퇴 시점 대략 구상' },
+      { t:'막연히 ‘되면 되겠지’ 싶다', v:1, s:'은퇴 계획 막연' },
+      { t:'아직 생각해 본 적 없다', v:0, s:'은퇴 계획 없음' } ] }
+  ];
+
+  /* 16유형 = 건강 점수(체력·보험) 4단계 × 지갑 점수(현금흐름·소비) 4단계 */
+  var CHARS = {
+    deundeun:{ name:'든든이' }, kkomkkomi:{ name:'꼼꼼이' }, pudri:{ name:'푸드리' },
+    pikle:{ name:'삐클이' }, geumbyeol:{ name:'금별이' }, dugeun:{ name:'두근이' }, monggeul:{ name:'몽글이' }
+  };
+
+  function nextItem(kind){
+    var M = {
+      retire:  { tag:'추천 진단', title:'나의 예상 퇴직 나이는?', text:'건강 체력·저축·연금·보장 4축 16문항으로 내 예상 퇴직 나이와 등급별 은퇴 체크리스트를 확인해 보세요.', href:'../retire/' },
+      defense: { tag:'추천 진단', title:'내 몸값 & 병원비 방어력 계산기', text:'6문항 30초로 내 건강 방패 내구도와 1년 병원비 자부담 시뮬레이션을 확인해요.', href:'../defense/' },
+      ox:      { tag:'추천 진단', title:'숨은 보험금·연말정산 OX 보물찾기', text:'5문제로 놓치기 쉬운 보험·세금 상식을 점검해요.', href:'../ox-quiz/' },
+      asset:   { tag:'추천 진단', title:'건강·자산관리 MBTI', text:'24문항으로 건강 점수와 자산 점수를 함께 확인해요.', href:'../asset/' },
+      balance: { tag:'추천 진단', title:'건강 vs 돈 인생 밸런스 게임', text:'6라운드 양자택일로 내 선택 성향과 처방전을 확인해 보세요.', href:'../balance/' }
+    };
+    return M[kind];
+  }
+
+  var TYPES = {
+    H4W4: { name:'든든이형', em:'🛡️', char:'deundeun',
+      sub:'건강도 지갑도 든든한 노후 준비 완료형',
+      meme:'“노후 준비? 이미 세팅 끝났어. 이제 편하게 살면 돼.”',
+      cardLine:'건강도 지갑도 든든, 노후 준비 완료형',
+      tag:'<b>건강 점수와 지갑 점수 모두 상위권!</b> 체력·연금·보장·소비 습관이 골고루 받쳐 주는, 남부러울 것 없는 노후 준비형이에요.',
+      strengths:['검진·운동·저축처럼 ‘나중에 효과 큰 일’을 습관으로 만들었어요.','보험·연금·비상금 3종 방어막이 고르게 갖춰져 있어요.'],
+      risks:['잘 준비돼 있어도 물가·의료비는 계속 오릅니다. 해마다 한 번은 점검하세요.','가족·배우자의 준비는 비어 있을 수 있어요. 함께 점검해 보세요.'],
+      healthTip:'지금의 운동·검진 주기를 유지하고, 40대 후반부터는 근력운동과 골밀도·혈압 기록을 추가해 보세요.',
+      walletTip:'연금 수령 시점과 물가 상승률을 가정해 3년마다 노후 생활비 표를 다시 계산해 보세요.',
+      next:['retire','balance'] },
+    H4W3: { name:'꼼꼼이형', em:'📋', char:'kkomkkomi',
+      sub:'체크리스트로 빈틈없이 챙기는 플래너형',
+      meme:'“체크리스트에 하나씩 지워 나가는 게 제일 재밌어.”',
+      cardLine:'체크리스트로 빈틈없이 챙기는 플래너형',
+      tag:'<b>건강 관리는 만점에 가깝고, 지갑도 상위권.</b> 작은 것도 기록하고 챙기는 플래너의 손끝이 노후의 빈틈을 막고 있어요.',
+      strengths:['검진·수치·보험을 표로 정리하는 습관이 있어 놓치는 게 적어요.','소비·고정지출을 파악하고 있어 새는 돈이 적어요.'],
+      risks:['체크리스트에 없는 ‘큰 그림’(노후 현금흐름 표)은 미뤄 두기 쉬워요.','너무 쪼개서 보다 보면 정작 연금 수령액 같은 핵심 숫자를 놓칠 수 있어요.'],
+      healthTip:'기록은 이미 잘하고 있어요. 해마다 종합검진 항목을 나이에 맞춰 다시 고르고, 근력운동을 주 2회 추가해 보세요.',
+      walletTip:'통장·연금·보험을 한 장짜리 ‘노후 현금흐름 표’로 합쳐 보세요. 수령 시점과 월 생활비가 한눈에 보입니다.',
+      next:['retire','defense'] },
+    H4W2: { name:'운동만렙형', em:'🏃', char:'pudri',
+      sub:'체력은 만렙, 저축은 레벨업 필요형',
+      meme:'“몸은 20대, 통장은… 아직 10대.”',
+      cardLine:'체력은 만렙, 저축은 레벨업 필요형',
+      tag:'<b>건강 점수는 최상위권이지만 지갑 점수는 평균권.</b> 병원 갈 일은 적겠지만, 노후 생활비는 체력으로 대신할 수 없어요.',
+      strengths:['운동·수면·검진 습관이 좋아 의료비 지출 위험이 낮은 편이에요.','체력이 좋아 은퇴 후에도 일·취미의 선택지가 넓어요.'],
+      risks:['노후 생활비 계산이나 연금 준비가 ‘나중에’로 밀려 있기 쉬워요.','건강을 믿고 보험·비상금 점검을 건너뛰면 돌발 지출에 약해요.'],
+      healthTip:'지금의 루틴을 유지하되, 50대 이후에는 관절·심혈관 검사를 검진 항목에 꼭 넣어 주세요.',
+      walletTip:'월급날 30만 원 자동이체를 걸고, 국민연금 예상 수령액부터 ‘내연금’에서 확인해 보세요.',
+      next:['asset','defense'] },
+    H4W1: { name:'두근이형', em:'💓', char:'dugeun',
+      sub:'건강은 좋은데 지갑이 두근두근 불안형',
+      meme:'“검진 결과는 최고, 통장 잔고를 보면 심장이 두근두근.”',
+      cardLine:'건강은 좋은데 지갑이 두근두근 불안형',
+      tag:'<b>건강 점수는 높지만 지갑 점수는 가장 낮은 구간.</b> 몸은 잘 챙기고 있는데, 돈의 흐름은 아직 준비가 덜 됐어요.',
+      strengths:['건강 습관·보험 점검이 잘돼 있어 큰 병원비 위험은 낮은 편이에요.','자기 몸의 신호를 읽는 감각이 좋아요.'],
+      risks:['현금흐름·비상금이 비어 있어 갑작스러운 지출에 취약해요.','노후 생활비를 계산하지 않으면 ‘건강만 믿는’ 준비가 될 수 있어요.'],
+      healthTip:'지금처럼만 챙기면 충분해요. 검진 결과를 1년 단위로 저장해 두면 추세를 읽을 수 있어요.',
+      walletTip:'이번 달 고정지출부터 한 장에 적어 보고, 비상금 100만 원 모으기를 첫 목표로 잡아 보세요.',
+      next:['defense','ox'] },
+    H3W4: { name:'절약고수형', em:'💰', char:'geumbyeol',
+      sub:'아끼는 고수, 건강 투자도 필요한형',
+      meme:'“안 쓰는 건 자신 있는데, 운동하는 건 아직….”',
+      cardLine:'아끼는 고수, 건강 투자도 필요한형',
+      tag:'<b>지갑 점수는 최상위권, 건강 점수는 상위권.</b> 아끼는 재주는 고수인데 몸에 대한 투자는 조금 아껴 왔어요.',
+      strengths:['소비 통제력이 좋아 노후 자금이 새는 곳이 적어요.','연금·비상금 준비가 비교적 잘 갖춰져 있어요.'],
+      risks:['건강검진·운동을 ‘비용’으로만 보면 아프고 나서 더 큰 지출이 올 수 있어요.','체력이 떨어지면 일할 수 있는 기간(은퇴 시점)도 당겨질 수 있어요.'],
+      healthTip:'검진 1건·운동 주 2회를 ‘노후 자산 투자’로 예산에 넣어 보세요. 건강이 곧 수익률이에요.',
+      walletTip:'모으는 것은 이미 잘하고 있어요. 노후 생활비 표를 만들어 ‘얼마를 쓸 수 있는지’도 정해 두세요.',
+      next:['defense','retire'] },
+    H3W3: { name:'삐클이형', em:'🌱', char:'pikle',
+      sub:'작지만 꾸준히 쌓는 새싹형',
+      meme:'“한 걸음씩, 조금씩. 새싹도 결국 나무가 되잖아.”',
+      cardLine:'작지만 꾸준히 쌓는 새싹형',
+      tag:'<b>건강·지갑 모두 상위권 직전.</b> 큰 무리 없이 꾸준히 쌓아 온 습관이 노후의 든든한 뿌리가 되고 있어요.',
+      strengths:['검진·저축·보험 점검을 꾸준히 이어 온 편이에요.','무리한 소비나 투자보다 안정적인 쪽을 택해 왔어요.'],
+      risks:['꾸준함을 유지하려면 ‘수치’로 확인하는 습관이 필요해요.','노후 생활비 계산·연금 수령액처럼 핵심 숫자는 아직 멀리 둔 경우가 많아요.'],
+      healthTip:'운동을 주 3회로 한 번만 늘려 보세요. 그것만으로 건강 점수를 상위권으로 밀어 올릴 수 있어요.',
+      walletTip:'국민연금 예상 수령액과 연금저축 납입액을 합쳐 ‘노후 월 소득’을 계산해 보세요.',
+      next:['retire','ox'] },
+    H3W2: { name:'노후막연형', em:'☁️', char:'monggeul',
+      sub:'그림은 있는데 지도가 없는형',
+      meme:'“노후는 멋지게 그려지는데, 숫자는 하나도 안 적혀 있다.”',
+      cardLine:'그림은 있는데 지도가 없는형',
+      tag:'<b>건강 점수는 상위권, 지갑 점수는 평균.</b> 노후에 대한 막연한 기대는 있지만 구체적인 숫자로는 아직 덜 옮겨졌어요.',
+      strengths:['건강 습관이 좋아 은퇴 후에도 활동적인 삶을 기대할 수 있어요.','노후에 대한 관심 자체가 큰 자산이에요.'],
+      risks:['목표 시점·생활비 숫자가 없으면 저축 방향이 흔들려요.','연금 수령 시점을 놓치면 받을 수 있는 돈도 늦어질 수 있어요.'],
+      healthTip:'지금의 루틴을 유지하고, 검진 결과에 ‘이상’이 하나라도 나오면 3개월 안에 재검을 받아 보세요.',
+      walletTip:'노후 생활비를 월 200·300·400만 원 3가지로만 계산해 보고, 국민연금 예상 수령액을 빼보세요.',
+      next:['retire','asset'] },
+    H3W1: { name:'월급순삭형', em:'💸', char:'dugeun',
+      sub:'월급이 통장을 스쳐 가는형',
+      meme:'“월급날은 알지만, 왜 모이는 게 없지?”',
+      cardLine:'월급이 통장을 스쳐 가는형',
+      tag:'<b>건강 점수는 상위권이지만 지갑 점수는 최하위권.</b> 몸 관리는 잘하고 있는데 돈은 들어오자마자 나가 버리고 있어요.',
+      strengths:['건강 습관이 좋아 최소한 ‘병원비 폭탄’은 덜 맞을 수 있어요.','지갑 문제를 직시하고 있다는 것 자체가 시작이에요.'],
+      risks:['비상금·연금이 비어 있으면 한 번의 큰 지출이 오래 아파요.','월급날 순서를 바꾸지 않으면 1년 뒤에도 똑같은 통장이 될 수 있어요.'],
+      healthTip:'지금의 건강 루틴을 유지하고, 건강검진만은 해마다 챙겨 주세요.',
+      walletTip:'월급날 자동이체 10만 원부터 시작해 보세요. ‘남는 돈 저축’을 ‘먼저 저축’으로 바꾸는 것이 핵심이에요.',
+      next:['balance','asset'] },
+    H2W4: { name:'보험과식형', em:'🩹', char:'kkomkkomi',
+      sub:'보장은 많은데 정리가 필요한형',
+      meme:'“보험은 많이 들었는데, 뭐가 들어 있는지는 나도 잘….”',
+      cardLine:'보장은 많은데 정리가 필요한형',
+      tag:'<b>지갑 점수는 최상위권, 건강 점수는 평균.</b> 보장에 대한 관심은 많은데 중복·불필요 특약이 정리되지 않아 ‘과식’ 상태예요.',
+      strengths:['보장에 대한 관심과 준비가 남들보다 앞서 있어요.','연금·저축 같은 재무 습관도 좋은 편이에요.'],
+      risks:['중복 특약은 보험료만 늘리고 실제 보장은 그대로일 수 있어요.','몸을 실제로 챙기는 습관(운동·수면)이 보험에 비해 약해요.'],
+      healthTip:'운동 주 2회, 수면 7시간을 보험료처럼 ‘고정 지출’로 넣어 보세요.',
+      walletTip:'가입한 보험 전체를 한 장에 적고 중복·불필요 특약을 정리해 보세요. 같은 보험료로 방어력이 올라갈 수 있어요.',
+      next:['ox','defense'] },
+    H2W3: { name:'몽글이형', em:'💭', char:'monggeul',
+      sub:'둘 다 몽글몽글, 지금부터 시작하면 되는형',
+      meme:'“아직 아무것도 안 했지만, 이상하게 희망은 넘친다.”',
+      cardLine:'둘 다 몽글몽글, 지금부터 시작하면 되는형',
+      tag:'<b>건강·지갑 모두 평균 이상.</b> 크게 부족하진 않은데 결정적인 준비(검진·연금)가 몽글몽글 흩어져 있어요.',
+      strengths:['기본 습관이 중간 이상이라 개선할 여지가 커요.','지갑 사정이 나쁘지 않아 계획을 세우면 바로 실천할 수 있어요.'],
+      risks:['‘대충 괜찮은’ 상태가 몇 년 이어지면 준비 격차가 벌어져요.','검진·연금처럼 ‘조용한 일’은 계속 미뤄지기 쉬워요.'],
+      healthTip:'이번 달 안에 검진 1건만 예약해 보세요. 그것만으로도 건강 점수가 한 단계 올라갑니다.',
+      walletTip:'국민연금 예상 수령액과 노후 생활비를 한 번만 계산해 보세요. 숫자가 보이면 계획이 몽글몽글 풀려요.',
+      next:['balance','retire'] },
+    H2W2: { name:'스트레스쇼핑형', em:'🛒', char:'dugeun',
+      sub:'마음이 힘들면 장바구니가 차는형',
+      meme:'“마음에 구멍이 나면 장바구니부터 채운다.”',
+      cardLine:'마음이 힘들면 장바구니가 차는형',
+      tag:'<b>건강·지갑 모두 중간 구간.</b> 기본은 되어 있지만 스트레스가 쌓이면 소비와 생활 리듬이 함께 흔들려요.',
+      strengths:['기본적인 건강·재무 습관은 갖추고 있어요.','자기 소비 패턴을 알고 있다는 것이 가장 큰 장점이에요.'],
+      risks:['감정 소비가 반복되면 고정지출이 서서히 늘어나요.','스트레스가 수면·식습관을 무너뜨리면 건강 점수도 같이 내려가요.'],
+      healthTip:'스트레스 해소법을 ‘먹기·쇼핑’이 아닌 산책·스트레칭으로 하나만 추가해 보세요.',
+      walletTip:'충동구매 전 ‘24시간 장바구니 규칙’을 써 보세요. 하루 뒤에도 필요한 것만 결제됩니다.',
+      next:['balance','ox'] },
+    H2W1: { name:'구독부자형', em:'📱', char:'monggeul',
+      sub:'안 쓰는 구독이 월급을 먹는형',
+      meme:'“안 쓰는 구독이 나보다 월급을 잘 챙겨 먹는다.”',
+      cardLine:'안 쓰는 구독이 월급을 먹는형',
+      tag:'<b>건강 점수는 평균, 지갑 점수는 최하위권.</b> 작은 구독료·고정지출이 쌓여 통장을 서서히 먹고 있어요.',
+      strengths:['건강 쪽 기본 습관은 유지되고 있어요.','새는 돈의 정체를 알면 바로잡기 쉬운 유형이에요.'],
+      risks:['작은 구독료가 연간으로 보면 큰 지출이 됩니다.','비상금이 없어 갑작스러운 지출이 곧 부채로 이어질 수 있어요.'],
+      healthTip:'운동은 주 1회에서 주 2회로만 늘려도 체력 변화가 느껴져요.',
+      walletTip:'정기결제 내역을 한 번에 확인하고, 3개월 안 쓴 구독은 이번 주에 해지해 보세요.',
+      next:['ox','balance'] },
+    H1W4: { name:'금별이형', em:'⭐', char:'geumbyeol',
+      sub:'돈은 모았지만 건강 신호등이 깜빡이는형',
+      meme:'“통장은 반짝반짝, 몸은 깜빡깜빡.”',
+      cardLine:'돈은 모았지만 건강 신호등이 깜빡이는형',
+      tag:'<b>지갑 점수는 최상위권이지만 건강 점수는 최하위권.</b> 돈은 잘 모았지만, 그 돈으로 누릴 건강을 아껴 왔어요.',
+      strengths:['저축·소비 통제력이 좋아 노후 자금은 든든해요.','연금·비상금 같은 재무 방어막이 잘 갖춰져 있어요.'],
+      risks:['건강이 나빠지면 모은 돈이 병원비로 빠르게 나가요.','지친 체력은 ‘일할 수 있는 기간’을 줄입니다.'],
+      healthTip:'이번 달 종합검진 1건을 예약하세요. 모은 돈을 지키는 가장 확실한 방법이에요.',
+      walletTip:'지금의 저축·연금 계획은 유지하되, 건강 예산 항목을 따로 만들어 두세요.',
+      next:['defense','retire'] },
+    H1W3: { name:'야식파티형', em:'🍗', char:'pudri',
+      sub:'오늘의 행복이 내일의 청구서형',
+      meme:'“오늘의 치킨은 내일의 검진 결과로 돌아온다.”',
+      cardLine:'오늘의 행복이 내일의 청구서형',
+      tag:'<b>건강 점수는 최하위권, 지갑 점수는 상위권.</b> 지갑은 잘 지키고 있는데, 야식·수면 습관이 미래의 병원비를 적립하고 있어요.',
+      strengths:['돈 관리는 비교적 잘돼 있어 재정적 여유가 있어요.','지금 바꾸면 건강은 빠르게 회복되는 편이에요.'],
+      risks:['야식·수면 부족은 혈당·혈압·체중에 차곡차곡 쌓여요.','건강검진을 미루다 큰 지출을 만날 수 있어요.'],
+      healthTip:'야식은 주 1회로 줄이고, 취침 3시간 전에는 먹지 않는 것부터 시작해 보세요.',
+      walletTip:'건강을 위한 지출(검진·운동화·영양제)을 ‘아깝지 않은 소비’로 예산에 넣어 보세요.',
+      next:['defense','ox'] },
+    H1W2: { name:'보장영양실조형', em:'🏥', char:'pikle',
+      sub:'아플 때가 더 걱정되는형',
+      meme:'“아플 때가 제일 무서운데, 정작 대비는 비어 있다.”',
+      cardLine:'아플 때가 더 걱정되는형',
+      tag:'<b>건강 점수는 최하위권, 지갑 점수도 평균 이하.</b> 실손·진단비·비상금이 함께 비어 있어 아플 때 부담이 고스란히 내 몫이 돼요.',
+      strengths:['부족한 부분을 인식하고 있어 개선 방향이 분명해요.','작은 습관 하나부터 바꾸면 효과가 빠르게 보여요.'],
+      risks:['보장 공백 상태에서 입원·수술이 생기면 큰 지출이 돼요.','비상금이 없으면 병원비가 곧 카드 할부로 이어집니다.'],
+      healthTip:'오늘 실손보험 가입 여부와 세대만 먼저 확인해 보세요. 5분이면 됩니다.',
+      walletTip:'비상금 100만 원을 첫 목표로 잡고, 이번 달 고정지출에서 5만 원만 줄여 보세요.',
+      next:['defense','ox'] },
+    H1W1: { name:'지금시작형', em:'🌟', char:'deundeun',
+      sub:'늦지 않았다, 오늘부터 1일형',
+      meme:'“출발선에 서 있는 것만으로도 절반은 시작한 거다.”',
+      cardLine:'늦지 않았다, 오늘부터 1일형',
+      tag:'<b>건강·지갑 모두 지금부터 차근차근 쌓아야 하는 출발점.</b> 늦지 않았어요. 오늘 한 가지부터 시작하면 3개월 뒤 점수가 달라집니다.',
+      strengths:['지금 이 결과를 확인한 것이 첫 번째 행동이에요.','바꿀 여지가 가장 많아 점수 상승 폭이 가장 큰 유형이에요.'],
+      risks:['한 번에 다 바꾸려다 포기하기 쉬워요.','검진·보험·비상금이 동시에 비어 있어 작은 사고에도 흔들릴 수 있어요.'],
+      healthTip:'이번 주: 7시간 수면 시간을 먼저 정하고, 올해 안에 검진 1건 예약하기.',
+      walletTip:'오늘: 월급날 자동이체 10만 원 세팅하기. 다음 달 통장부터 달라집니다.',
+      next:['defense','retire'] }
+  };
+
+  var LEVEL_NAME = { 4:'만렙', 3:'든든', 2:'보통', 1:'새싹' };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function levelOf(s){ return s >= 85 ? 4 : s >= 65 ? 3 : s >= 45 ? 2 : 1; }
+  function midScore(lv){ return lv === 4 ? 92 : lv === 3 ? 75 : lv === 2 ? 55 : 25; }
+
+  var toastTimer = null;
+  function showToast(msg){
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  var qIndex = 0, answers = [], current = null;
+
+  function showView(id){
+    ['viewIntro','viewQuiz','viewResult'].forEach(function(v){ $(v).classList.toggle('hidden', v !== id); });
+    window.scrollTo({ top:0, behavior:'auto' });
+  }
+
+  /* ---------- quiz ---------- */
+  function renderQuestion(){
+    var q = QUESTIONS[qIndex];
+    $('qStepText').textContent = '질문 ' + (qIndex + 1) + ' / ' + QUESTIONS.length;
+    var pct = Math.round((qIndex + 1) / QUESTIONS.length * 100);
+    $('qPercentText').textContent = pct + '%';
+    $('progressFill').style.width = pct + '%';
+    $('qAxisTag').textContent = AXES[q.axis].icon + ' ' + AXES[q.axis].name;
+    $('qTitle').textContent = q.q;
+    $('prevQBtn').classList.toggle('hidden', qIndex === 0);
+    var wrap = $('qOptions');
+    wrap.innerHTML = '';
+    q.opts.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.innerHTML = '<span class="key">' + (i + 1) + '</span><span>' + esc(o.t) + '</span>';
+      b.addEventListener('click', function(){
+        answers[qIndex] = o.v;
+        if (qIndex + 1 < QUESTIONS.length){ qIndex += 1; renderQuestion(); window.scrollTo({ top:0, behavior:'smooth' }); }
+        else finishQuiz();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function finishQuiz(){
+    var sums = [0, 0, 0, 0];
+    QUESTIONS.forEach(function(q, i){ sums[q.axis] += answers[i]; });
+    var axes = sums.map(function(s){ return Math.round(s / 12 * 100); });
+    var basis = [0, 1, 2, 3].map(function(ax){
+      return QUESTIONS.map(function(q, i){ return q.axis === ax ? q.opts[answers[i]].s : null; }).filter(Boolean).join(' · ');
+    });
+    var health = Math.round((axes[0] + axes[2]) / 2);
+    var wallet = Math.round((axes[1] + axes[3]) / 2);
+    var total = Math.round((axes[0] + axes[1] + axes[2] + axes[3]) / 4);
+    var key = 'H' + levelOf(health) + 'W' + levelOf(wallet);
+    if (!TYPES[key]) key = 'H2W2';
+    var lead = { name:'', age:'', phone:'', email:'', referrer:'', emailSent:false, phoneSent:false };
+    current = { lead:lead, res:{ axes:axes, basis:basis, health:health, wallet:wallet, total:total, key:key, answered:true }, type:TYPES[key], key:key, shared:false };
+    renderResult();
+    showView('viewResult');
+  }
+
+  function axisComment(ax, sc){
+    if (sc >= 85) return '거의 만점이에요. 지금 습관을 유지하면 충분합니다.';
+    if (sc >= 65) return '잘하고 있어요. 한 가지만 더하면 만렙이에요.';
+    if (sc >= 45) return '기본은 갖췄어요. 이번 달에 하나만 손보세요.';
+    return '지금이 시작하기 좋은 때예요. 오늘 한 가지만 바꿔 보세요.';
+  }
+
+  function renderResult(){
+    var r = current.res, t = current.type;
+    $('resName').textContent = t.name;
+    $('resTag').innerHTML = t.tag;
+    $('typeEm').textContent = t.em;
+    $('typeName').textContent = t.name;
+    $('typeSub').textContent = t.sub;
+    $('totalPt').textContent = r.total;
+
+    $('healthNum').textContent = r.health;
+    $('healthBar').style.width = r.health + '%';
+    $('healthLvl').textContent = '건강 ' + LEVEL_NAME[levelOf(r.health)] + ' 단계';
+    $('healthCard').classList.toggle('low', r.health < 45);
+    $('walletNum').textContent = r.wallet;
+    $('walletBar').style.width = r.wallet + '%';
+    $('walletLvl').textContent = '지갑 ' + LEVEL_NAME[levelOf(r.wallet)] + ' 단계';
+    $('walletCard').classList.toggle('low', r.wallet < 45);
+
+    var h = '';
+    AXES.forEach(function(a, i){
+      var sc = r.axes[i];
+      h += '<div class="axis-card">' +
+        '<div class="axis-top"><span class="axis-nm">' + a.icon + ' ' + esc(a.name) + '</span><b>' + sc + '<small> / 100</small></b></div>' +
+        '<div class="axis-bar"><i style="width:' + sc + '%"></i></div>' +
+        (r.basis ? '<p class="axis-basis"><b>근거</b>' + esc(r.basis[i]) + '</p>' : '') +
+        '<p class="axis-basis" style="margin-top:4px">' + esc(axisComment(i, sc)) + '</p>' +
+        '</div>';
+    });
+    $('axisScores').innerHTML = h;
+
+    $('typeAvatar').src = 'assets/' + t.char + '-sm.jpg';
+    $('typeAvatar').alt = CHARS[t.char].name;
+    $('typeCharName').textContent = CHARS[t.char].name + '의 한마디';
+    $('typeMeme').textContent = t.meme;
+    $('evalLine').innerHTML = '종합 <b>' + r.total + '점</b> · 건강 <b>' + r.health + '점(' + LEVEL_NAME[levelOf(r.health)] + ')</b> · 지갑 <b>' + r.wallet + '점(' + LEVEL_NAME[levelOf(r.wallet)] + ')</b>';
+    $('healthTip').textContent = t.healthTip;
+    $('walletTip').textContent = t.walletTip;
+
+    var st = '', rk = '';
+    t.strengths.forEach(function(s){ st += '<li>' + esc(s) + '</li>'; });
+    t.risks.forEach(function(s){ rk += '<li>' + esc(s) + '</li>'; });
+    $('resStrengths').innerHTML = st;
+    $('resRisks').innerHTML = rk;
+
+    var ins = '';
+    t.next.forEach(function(kind, i){
+      var n = nextItem(kind);
+      if (!n) return;
+      ins += '<div class="insight' + (i ? ' warm' : '') + '"><span class="tag">' + esc(n.tag) + '</span><h5>' + esc(n.title) + '</h5><p>' + esc(n.text) + '</p>' +
+             '<a class="next-link" href="' + pageWithCh(n.href) + '">바로 확인하기</a></div>';
+    });
+    $('resInsights').innerHTML = ins;
+
+    $('pdfPanelDesc').innerHTML = '이메일만 입력하면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아져요. ' + esc(t.name) + ' 처방전과 함께 보관해 두세요.';
+  }
+
+  /* ---------- google form ---------- */
+  function postToForm(lead, res){
+    try{
+      var e = GFORM.entity;
+      var f = document.createElement('form');
+      f.method = 'POST';
+      f.action = GFORM.base + '/formResponse';
+      f.target = 'gformSink';
+      f.style.display = 'none';
+      function add(name, value){
+        if (value === undefined || value === null || value === '') return;
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'entry.' + name;
+        input.value = value;
+        f.appendChild(input);
+      }
+      var type = TYPES[res.key];
+      add(e.name, lead.name || '익명');
+      if (lead.age) add(e.age, lead.age);
+      add(e.grade, '④ 노후준비MBTI · ' + type.name + ' (건강 ' + res.health + ' / 지갑 ' + res.wallet + ')');
+      add(e.scores, '체력 ' + res.axes[0] + ' / 연금 ' + res.axes[1] + ' / 보장 ' + res.axes[2] + ' / 소비 ' + res.axes[3] + ' (건강 ' + res.health + ' / 지갑 ' + res.wallet + ' · 종합 ' + res.total + ')');
+      add(e.phone, lead.phone);
+      add(e.email, lead.email);
+      add(e.referrer, withChannel(lead.referrer));
+      document.body.appendChild(f);
+      f.submit();
+      setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 1500);
+    } catch(err){}
+  }
+
+  function triggerChecklistDownload(){
+    try{
+      var a = document.createElement('a');
+      a.href = CHECKLIST_PDF;
+      a.download = CHECKLIST_PDF_NAME;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return true;
+    } catch(e){ return false; }
+  }
+
+  function updatePdfPanel(){
+    $('dbEmailForm').classList.add('hidden');
+    $('pdfActions').classList.remove('hidden');
+    $('pdfPanelBadge').textContent = '✅ PDF 준비 완료';
+    $('pdfOpenBtn').href = CHECKLIST_PDF;
+    $('pdfSaveBtn').href = CHECKLIST_PDF;
+    $('pdfSaveBtn').setAttribute('download', CHECKLIST_PDF_NAME);
+    $('pdfPanel').classList.remove('locked');
+  }
+
+  function showDbError(errId, msg, fieldId){
+    var err = $(errId);
+    if (err){ err.textContent = msg; err.classList.remove('hidden'); }
+    var el = fieldId ? $(fieldId) : null;
+    if (!el) return;
+    if (el.type === 'checkbox'){ el.focus(); return; }
+    el.classList.add('invalid');
+    try { el.scrollIntoView({ behavior:'smooth', block:'center' }); el.focus({ preventScroll:true }); } catch(e){}
+  }
+  function clearDbError(errId, fieldId){
+    var err = $(errId); if (err) err.classList.add('hidden');
+    var el = fieldId ? $(fieldId) : null; if (el && el.type !== 'checkbox') el.classList.remove('invalid');
+  }
+
+  /* ---------- events ---------- */
+  $('startBtn').addEventListener('click', function(){
+    qIndex = 0; answers = []; renderQuestion(); showView('viewQuiz');
+  });
+  $('quitBtn').addEventListener('click', function(){ showView('viewIntro'); });
+  $('prevQBtn').addEventListener('click', function(){
+    if (qIndex > 0){ qIndex -= 1; renderQuestion(); window.scrollTo({ top:0, behavior:'smooth' }); }
+  });
+
+  $('dbEmailSubmit').addEventListener('click', function(){
+    var email = $('dbEmail').value.trim();
+    if (!isValidEmail(email)){ showDbError('dbEmailErr', '이메일 형식을 확인해 주세요. (예: example@email.com)', 'dbEmail'); return; }
+    if (!$('dbConsent').checked){ showDbError('dbEmailErr', '개인정보 수집·이용에 동의해 주세요.', 'dbConsent'); return; }
+    if (!current || !current.lead) return;
+    clearDbError('dbEmailErr', 'dbEmail');
+
+    var lead = current.lead;
+    lead.email = email;
+    if (!lead.emailSent){ postToForm(lead, current.res); lead.emailSent = true; }
+    updatePdfPanel();
+    triggerChecklistDownload();
+    showToast('체크리스트 PDF를 내려받았어요! 아래 버튼으로 다시 열 수 있어요');
+  });
+
+  $('dbVipSubmit').addEventListener('click', function(){
+    var phone = $('dbPhone').value.trim();
+    var digits = phone.replace(/[^0-9]/g, '');
+    if (!phone || digits.length < 9 || digits.length > 11){ showDbError('vipErr', '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'dbPhone'); return; }
+    if (!$('vipConsent').checked){ showDbError('vipErr', '연락처 수집·이용에 동의해 주세요.', 'vipConsent'); return; }
+    if (!current || !current.lead) return;
+    clearDbError('vipErr', 'dbPhone');
+    var lead = current.lead;
+    lead.phone = phone;
+    if (!lead.phoneSent){ postToForm(lead, current.res); lead.phoneSent = true; }
+    $('vipForm').classList.add('hidden');
+    $('vipDone').classList.remove('hidden');
+    showToast('1:1 무료 상담 신청이 접수됐어요');
+  });
+
+  $('dbEmail').addEventListener('input', function(){ clearDbError('dbEmailErr', 'dbEmail'); });
+  $('dbPhone').addEventListener('input', function(){ clearDbError('vipErr', 'dbPhone'); });
+  $('dbConsent').addEventListener('change', function(){ clearDbError('dbEmailErr'); });
+  $('vipConsent').addEventListener('change', function(){ clearDbError('vipErr'); });
+
+  /* ---------- share ---------- */
+  function resultLink(){
+    if (!current) return pageWithCh(PAGE_URL);
+    var r = current.res;
+    return PAGE_URL + '?t=' + r.key + '&h=' + r.health + '&w=' + r.wallet + '&a=' + r.axes.join(',') + (CH ? '&ch=' + encodeURIComponent(CH) : '');
+  }
+
+  async function copyText(text, okMsg){
+    if (navigator.maxTouchPoints > 0 && navigator.share){
+      try { await navigator.share({ title:'풍요로운 노후 준비 MBTI', text:text }); return; }
+      catch(e){ if (e && e.name === 'AbortError') return; }
+    }
+    $('shareBoxText').value = text;
+    $('shareBoxWrap').classList.remove('hidden');
+    try { await navigator.clipboard.writeText(text); showToast(okMsg); }
+    catch(e){ $('shareBoxText').focus(); $('shareBoxText').select(); showToast('아래 문구를 길게 눌러 복사해 주세요'); }
+  }
+
+  $('shareTestLinkBtn').addEventListener('click', function(){
+    var text = '풍요로운 노후 준비 MBTI, 16문항 약 2분. 내 노후 준비 점수와 16가지 유형이 나옵니다.\n' + pageWithCh(PAGE_URL);
+    copyText(text, '테스트 링크를 복사했어요');
+  });
+  $('topShareLinkBtn').addEventListener('click', function(){ $('shareTestLinkBtn').click(); });
+  $('shareResultLinkBtn').addEventListener('click', function(){
+    if (!current) return;
+    var text = '내 노후 준비 유형은 ' + current.type.em + ' ' + current.type.name + ' — ' + current.type.sub + '\n' + resultLink();
+    copyText(text, '결과 링크를 복사했어요');
+  });
+
+  /* ---------- result card ---------- */
+  var CARD_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  function rr(ctx, x, y, w, h, r){
+    var v = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + v, y);
+    ctx.arcTo(x + w, y, x + w, y + h, v);
+    ctx.arcTo(x + w, y + h, x, y + h, v);
+    ctx.arcTo(x, y + h, x, y, v);
+    ctx.arcTo(x, y, x + w, y, v);
+    ctx.closePath();
+  }
+  function fit(ctx, text, maxWidth){
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    var t = String(text);
+    while (t.length > 2 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
+    return t + '…';
+  }
+  function wrap(ctx, text, maxWidth, maxLines){
+    var words = String(text).split(' '), lines = [], line = '';
+    words.forEach(function(w){
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    if (lines.length > maxLines){ lines = lines.slice(0, maxLines); lines[maxLines - 1] = fit(ctx, lines[maxLines - 1] + '…', maxWidth); }
+    return lines;
+  }
+
+  function buildCard(){
+    var r = current.res, t = current.type;
+    var W = 720, H = 1120;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#F7F1EA'; ctx.fillRect(0, 0, W, H);
+
+    var g = ctx.createLinearGradient(0, 0, W, 540);
+    g.addColorStop(0, '#123141'); g.addColorStop(0.6, '#1B4B5A'); g.addColorStop(1, '#1E6470');
+    ctx.fillStyle = g;
+    rr(ctx, 0, 0, W, 540, 0); ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#F2C97F';
+    ctx.font = 'bold 17px ' + CARD_FONT;
+    ctx.fillText('HEALTH & ASSET LAB · REPORT 07', 52, 62);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 26px ' + CARD_FONT;
+    ctx.fillText('풍요로운 노후 준비 MBTI', 52, 106);
+
+    ctx.font = 'bold 76px ' + CARD_FONT;
+    ctx.fillText(t.em, 48, 206);
+    ctx.fillStyle = '#F6D38A';
+    ctx.font = 'bold 52px ' + CARD_FONT;
+    ctx.fillText(t.name, 144, 200);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 24px ' + CARD_FONT;
+    ctx.fillText(fit(ctx, t.sub, 610), 52, 262);
+    ctx.fillStyle = '#CFE6E4';
+    ctx.font = 'bold 20px ' + CARD_FONT;
+    ctx.fillText('종합 ' + r.total + '점 · 건강 ' + r.health + ' · 지갑 ' + r.wallet, 52, 302);
+
+    ctx.fillStyle = 'rgba(255,255,255,.12)';
+    rr(ctx, 52, 332, W - 104, 150, 22); ctx.fill();
+    ctx.fillStyle = '#F2C97F';
+    ctx.font = 'bold 16px ' + CARD_FONT;
+    ctx.fillText('한 줄 요약', 76, 368);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 24px ' + CARD_FONT;
+    wrap(ctx, t.meme, 560, 2).forEach(function(line, i){ ctx.fillText(line, 76, 406 + i * 31); });
+
+    ctx.fillStyle = '#FFFFFF';
+    rr(ctx, 24, 560, W - 48, 390, 28); ctx.fill();
+    ctx.strokeStyle = '#E6DCD0'; ctx.lineWidth = 2; rr(ctx, 24, 560, W - 48, 390, 28); ctx.stroke();
+
+    ctx.fillStyle = '#9A5115';
+    ctx.font = 'bold 17px ' + CARD_FONT;
+    ctx.fillText('4축 노후 준비 점수', 52, 604);
+
+    var y = 648;
+    AXES.forEach(function(a, i){
+      var sc = r.axes[i];
+      ctx.fillStyle = '#12212B'; ctx.font = 'bold 18px ' + CARD_FONT;
+      ctx.fillText(a.icon + ' ' + a.name, 52, y);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#9A5115'; ctx.font = 'bold 19px ' + CARD_FONT;
+      ctx.fillText(sc + '점', 668, y); ctx.textAlign = 'left';
+      ctx.fillStyle = '#EDE5DA'; rr(ctx, 52, y + 12, 616, 10, 5); ctx.fill();
+      var w = Math.max(10, Math.round(616 * sc / 100));
+      var g2 = ctx.createLinearGradient(52, 0, 52 + w, 0); g2.addColorStop(0, '#D9772F'); g2.addColorStop(1, '#F0A25C');
+      ctx.fillStyle = g2; rr(ctx, 52, y + 12, w, 10, 5); ctx.fill();
+      y += 82;
+    });
+
+    ctx.fillStyle = '#E3A52C';
+    rr(ctx, 52, 980, 330, 50, 14); ctx.fill();
+    ctx.fillStyle = '#231802';
+    ctx.font = 'bold 18px ' + CARD_FONT;
+    ctx.textAlign = 'center';
+    ctx.fillText('내 노후 준비 유형 확인하기', 217, 1012);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#8A7E72';
+    ctx.font = '15px ' + CARD_FONT;
+    ctx.fillText('health-mbti-lab.github.io/retire-mbti', 52, 1080);
+    ctx.textAlign = 'right';
+    ctx.fillText('건강 및 자산관리 연구소', 668, 1080);
+    ctx.textAlign = 'left';
+
+    return cv.toDataURL('image/png');
+  }
+
+  function dataUrlToFile(dataUrl, filename){
+    try{
+      var parts = dataUrl.split(',');
+      var mime = (parts[0].match(/:(.*?);/) || [null, 'image/png'])[1];
+      var bin = atob(parts[1]);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+      return new File([bytes], filename, { type: mime });
+    } catch(e){ return null; }
+  }
+
+  async function shareResultCard(fromTop){
+    if (!current) return;
+    var dataUrl = buildCard();
+    var fname = 'retire-mbti-' + current.key.toLowerCase() + '.png';
+    $('shareCardPreview').src = dataUrl; $('downloadCardLink').href = dataUrl; $('downloadCardLink').download = fname;
+    $('shareCardWrap').classList.remove('hidden');
+    $('topShareCardPreview').src = dataUrl; $('topShareCardSave').href = dataUrl; $('topShareCardSave').download = fname;
+    $('topShareCardWrap').classList.remove('hidden');
+    if (!fromTop) $('shareCardWrap').scrollIntoView({ behavior:'smooth', block:'center' });
+
+    var file = dataUrlToFile(dataUrl, fname);
+    if (navigator.maxTouchPoints > 0 && file && navigator.share && navigator.canShare && navigator.canShare({ files:[file] })){
+      navigator.share({ files:[file] }).catch(function(e){ if (e && e.name !== 'AbortError') showToast('이미지를 저장한 뒤 공유해 주세요'); });
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = dataUrl; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    showToast('결과 카드를 이미지로 저장했어요');
+  }
+  $('topShareCardBtn').addEventListener('click', function(){ shareResultCard(true); });
+  $('shareCardImgBtn').addEventListener('click', function(){ shareResultCard(false); });
+
+  $('restartBtn').addEventListener('click', function(){
+    $('dbEmail').value = ''; $('dbPhone').value = '';
+    $('dbConsent').checked = false; $('vipConsent').checked = false;
+    $('vipForm').classList.remove('hidden'); $('vipDone').classList.add('hidden');
+    $('dbEmailForm').classList.remove('hidden'); $('pdfActions').classList.add('hidden');
+    $('topShareCardWrap').classList.add('hidden'); $('shareCardWrap').classList.add('hidden');
+    clearDbError('dbEmailErr', 'dbEmail'); clearDbError('vipErr', 'dbPhone');
+    answers = []; qIndex = 0; current = null;
+    showView('viewIntro');
+  });
+  $('topBtn').addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+
+  /* ---------- shared result via URL ---------- */
+  function loadFromQuery(){
+    try{
+      var qs = new URLSearchParams(window.location.search);
+      var key = (qs.get('t') || '').toUpperCase();
+      if (!TYPES[key]) return;
+      var aa = (qs.get('a') || '').split(',').map(function(x){ return parseInt(x, 10); });
+      var hasAxes = aa.length === 4 && aa.every(function(v){ return typeof v === 'number' && !isNaN(v); });
+      var axes = hasAxes ? aa.map(function(v){ return Math.max(0, Math.min(100, v)); }) : null;
+      var h = parseInt(qs.get('h') || '', 10);
+      var w = parseInt(qs.get('w') || '', 10);
+      if (isNaN(h)) h = axes ? Math.round((axes[0] + axes[2]) / 2) : midScore(parseInt(key.charAt(1), 10));
+      if (isNaN(w)) w = axes ? Math.round((axes[1] + axes[3]) / 2) : midScore(parseInt(key.charAt(3), 10));
+      h = Math.max(0, Math.min(100, h)); w = Math.max(0, Math.min(100, w));
+      if (!axes) axes = [h, w, h, w];
+      var total = Math.round((h + w) / 2);
+      current = { lead:{ name:'', age:'', phone:'', email:'', referrer:'', emailSent:false, phoneSent:false },
+                  res:{ axes:axes, basis:null, health:h, wallet:w, total:total, key:key, answered:false }, type:TYPES[key], key:key, shared:true };
+      renderResult();
+      $('restartBtn').textContent = '나도 해보기';
+      showView('viewResult');
+    } catch(e){}
+  }
+  loadFromQuery();
+})();
+</script>
+</body>
+</html>
