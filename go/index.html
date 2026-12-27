@@ -351,6 +351,15 @@
 
   .cta.hot .ico { background: linear-gradient(140deg, var(--teal), #0C6E64); color: #fff; }
 
+  .cta.score {
+    border-color: rgba(201, 162, 39, 0.48);
+    background: linear-gradient(140deg, #FFFFFF 0%, #FDF7E6 100%);
+    box-shadow: 0 12px 28px rgba(201, 162, 39, 0.18);
+  }
+
+  .cta.score .ico { background: var(--gold-soft); }
+  .cta.score .go { color: var(--gold); }
+
   .cta.kakao {
     background: var(--kakao);
     border-color: #E9D400;
@@ -477,6 +486,15 @@
       <span class="go" aria-hidden="true">›</span>
     </a>
 
+    <a class="cta score" href="https://pickle.com/s/iPipljHbfCKQZurq5FQADA" target="_blank" rel="noopener noreferrer" data-external="1">
+      <span class="ico" aria-hidden="true">🛡️</span>
+      <span class="txt">
+        <span class="t1">내 보험 점수는? · 1분 챌린지</span>
+        <span class="t2">월 보험료 요약 · 12개 보장축 · 설치·로그인 없이 바로 체험</span>
+      </span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+
     <a class="cta kakao" href="https://open.kakao.com/o/sJfAve1i" target="_blank" rel="noopener noreferrer" data-kakao="1">
       <span class="ico" aria-hidden="true">💬</span>
       <span class="txt">
@@ -512,6 +530,8 @@
     document.querySelectorAll('a[data-test]').forEach(function(a) {
       try {
         var u = new URL(a.getAttribute('href'), window.location.href);
+        // 외부(타 도메인) 링크에는 채널 파라미터를 절대 붙이지 않는다.
+        if (u.origin !== window.location.origin) return;
         u.searchParams.set('ch', ch);
         a.setAttribute('href', u.toString());
       } catch (e) {}
