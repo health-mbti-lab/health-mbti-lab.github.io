@@ -734,7 +734,7 @@
     $('typeAvatar').alt = CHARS[t.char].name;
     $('typeCharName').textContent = CHARS[t.char].name + '의 한마디';
     $('typeMeme').textContent = t.meme;
-    $('evalLine').innerHTML = '유형 코드 <b>' + r.key + '</b> · 4축 방향 일치도 <b>' + r.avg + '%</b> — 높을수록 네 축 모두 한 방향으로 뚜렷해요';
+    $('evalLine').innerHTML = '유형 코드 <b>' + r.key + '</b> · 4축 방향 일치도 <b>' + r.avg + '점</b> — 높을수록 네 축 모두 한 방향으로 뚜렷해요';
 
     var st = '', rk = '', cp = '';
     t.strengths.forEach(function(s){ st += '<li>' + esc(s) + '</li>'; });
