@@ -184,25 +184,25 @@
           <div class="lab">🛡️ 보장 구성</div>
           <div class="num"><span id="m0L">P</span><small id="m0T"> 실속 다이어트</small></div>
           <div class="rbar"><i id="m0Bar" style="width:75%"></i></div>
-          <div class="lvl" id="m0Pct">실속 다이어트 75%</div>
+          <div class="lvl" id="m0Pct">실속 다이어트 75점</div>
         </div>
         <div class="mini-score" id="axMini1">
           <div class="lab">🧾 연말정산</div>
           <div class="num"><span id="m1L">S</span><small id="m1T"> 미리 설계</small></div>
           <div class="rbar"><i id="m1Bar" style="width:75%"></i></div>
-          <div class="lvl" id="m1Pct">미리 설계 75%</div>
+          <div class="lvl" id="m1Pct">미리 설계 75점</div>
         </div>
         <div class="mini-score" id="axMini2">
           <div class="lab">⚖️ 선택 기준</div>
           <div class="num"><span id="m2L">C</span><small id="m2T"> 가성비 계산</small></div>
           <div class="rbar"><i id="m2Bar" style="width:75%"></i></div>
-          <div class="lvl" id="m2Pct">가성비 계산 75%</div>
+          <div class="lvl" id="m2Pct">가성비 계산 75점</div>
         </div>
         <div class="mini-score" id="axMini3">
           <div class="lab">🔍 점검 방식</div>
           <div class="num"><span id="m3L">D</span><small id="m3T"> 직접 분석</small></div>
           <div class="rbar"><i id="m3Bar" style="width:75%"></i></div>
-          <div class="lvl" id="m3Pct">직접 분석 75%</div>
+          <div class="lvl" id="m3Pct">직접 분석 75점</div>
         </div>
       </div>
 
@@ -223,7 +223,7 @@
 
       <div class="sec-title">4축 점수와 근거 <em>AXIS SCORE</em></div>
       <div class="axis-scores" id="axisScores"></div>
-      <p class="axis-note">각 축은 4문항 중 한쪽으로 모인 문항 수를 100%로 환산했어요(25% 단위, 2:2 동점이면 첫 문항의 답을 따름). ‘근거’는 내가 고른 답을 요약한 것입니다.</p>
+      <p class="axis-note">각 축은 4문항 중 한쪽으로 모인 문항 수를 100점 만점으로 환산했어요(25점 단위, 2:2 동점이면 첫 문항의 답을 따름). ‘근거’는 내가 고른 답을 요약한 것입니다.</p>
 
       <div class="sec-title">내 유형 자세히 보기 <em>TYPE NOTE</em></div>
       <div class="bubble-row">
@@ -715,14 +715,14 @@
       $('m' + i + 'L').textContent = L;
       $('m' + i + 'T').textContent = ' ' + LETTER_LABEL[L];
       $('m' + i + 'Bar').style.width = r.axes[i] + '%';
-      $('m' + i + 'Pct').textContent = LETTER_LABEL[L] + ' ' + r.axes[i] + '%';
+      $('m' + i + 'Pct').textContent = LETTER_LABEL[L] + ' ' + r.axes[i] + '점';
     });
 
     var h = '';
     AXES.forEach(function(a, i){
       var sc = r.axes[i], L = r.letters[i];
       h += '<div class="axis-card">' +
-        '<div class="axis-top"><span class="axis-nm">' + a.icon + ' ' + esc(a.name) + ' · <em>' + L + ' ' + esc(LETTER_LABEL[L]) + '</em></span><b>' + sc + '<small>%</small></b></div>' +
+        '<div class="axis-top"><span class="axis-nm">' + a.icon + ' ' + esc(a.name) + ' · <em>' + L + ' ' + esc(LETTER_LABEL[L]) + '</em></span><b>' + sc + '<small>점</small></b></div>' +
         '<div class="axis-bar"><i style="width:' + sc + '%"></i></div>' +
         (r.basis ? '<p class="axis-basis"><b>근거</b>' + esc(r.basis[i]) + '</p>' : '') +
         '<p class="axis-basis" style="margin-top:4px">' + esc(axisComment(sc)) + '</p>' +
@@ -780,7 +780,7 @@
       add(e.name, lead.name || '익명');
       if (lead.age) add(e.age, lead.age);
       add(e.grade, '⑤ 연말정산·보험다이어트MBTI · ' + type.name + ' (' + res.key + ')');
-      add(e.scores, '보장 ' + res.axes[0] + ' / 연말정산 ' + res.axes[1] + ' / 기준 ' + res.axes[2] + ' / 점검 ' + res.axes[3] + ' (유형 ' + res.key + ' · 일치도 ' + res.avg + '%)');
+      add(e.scores, '보장 ' + res.axes[0] + ' / 연말정산 ' + res.axes[1] + ' / 기준 ' + res.axes[2] + ' / 점검 ' + res.axes[3] + ' (유형 ' + res.key + ' · 일치도 ' + res.avg + '점)');
       add(e.phone, lead.phone);
       add(e.email, lead.email);
       add(e.referrer, withChannel(lead.referrer));
@@ -960,7 +960,7 @@
     ctx.fillText(fit(ctx, t.sub, 610), 52, 262);
     ctx.fillStyle = '#CFE6E4';
     ctx.font = 'bold 20px ' + CARD_FONT;
-    ctx.fillText('유형 ' + r.key + ' · 4축 방향 일치도 ' + r.avg + '%', 52, 302);
+    ctx.fillText('유형 ' + r.key + ' · 4축 방향 일치도 ' + r.avg + '점', 52, 302);
 
     ctx.fillStyle = 'rgba(255,255,255,.12)';
     rr(ctx, 52, 332, W - 104, 150, 22); ctx.fill();
@@ -985,7 +985,7 @@
       ctx.fillStyle = '#12212B'; ctx.font = 'bold 18px ' + CARD_FONT;
       ctx.fillText(fit(ctx, a.icon + ' ' + a.name + ' · ' + L + ' ' + LETTER_LABEL[L], 540), 52, y);
       ctx.textAlign = 'right'; ctx.fillStyle = '#1A4A7A'; ctx.font = 'bold 19px ' + CARD_FONT;
-      ctx.fillText(sc + '%', 668, y); ctx.textAlign = 'left';
+      ctx.fillText(sc + '점', 668, y); ctx.textAlign = 'left';
       ctx.fillStyle = '#EDE5DA'; rr(ctx, 52, y + 12, 616, 10, 5); ctx.fill();
       var w = Math.max(10, Math.round(616 * sc / 100));
       var g2 = ctx.createLinearGradient(52, 0, 52 + w, 0); g2.addColorStop(0, '#2563A8'); g2.addColorStop(1, '#5B9BD9');
