@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>내 보험 점수는? · 1분 보험 점검 테스트 | 건강 및 자산관리 연구소</title>
-<meta name="description" content="실손·진단비·수술·입원·사망·가족·갱신·보험료·청구 습관 8문항, 약 1분. 내 보험 점수(0~100점)와 유형을 무료로 확인하세요. 로그인 없이 결과 먼저, 이메일은 선택.">
-<meta property="og:title" content="내 보험 점수는? · 1분 보험 점검 테스트 (8문항)">
-<meta property="og:description" content="정확한 진단이 명쾌한 솔루션을 만듭니다. 8문항이면 내 보험 점수(0~100점)와 유형이 나옵니다.">
+<title>내 보험 점수는? · 월 보험료·12개 보장 축 자가 점검 | 건강 및 자산관리 연구소</title>
+<meta name="description" content="월 보험료와 생명·건강·손해 3분류, 핵심 6축 + 확장 6축(12개 보장 축)을 정리하고 부족한 보장을 채웠을 때의 예상 점수를 시뮬레이터로 확인하세요. 로그인 없이 무료.">
+<meta property="og:title" content="내 보험 점수는? · 12개 보장 축 자가 점검">
+<meta property="og:description" content="월 보험료·생명·건강·손해 현황과 핵심 6축 + 확장 6축 점수를 한눈에. 부족한 축을 눌러 예상 점수를 시뮬레이션해 보세요.">
 <meta property="og:image" content="https://health-mbti-lab.github.io/insurance-score/assets/og-thumbnail.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,14 +30,501 @@
     --accent:#138F7B; --accent-ink:#0B6A61; --accent-soft:#E2F4EF;
     --accent-deep:#0B6A61; --accent-light:#3BC2A8;
     --shadow:0 10px 30px rgba(22,64,58,.08);
+    --ok:#138F7B; --ok-bg:#E2F4EF; --ok-border:#A6DDD0; --ok-text:#0B6A61;
+    --part:#C9931E; --part-bg:#FBF1DA; --part-border:#EAD29A; --part-text:#8A6412;
+    --gap:#D9604A; --gap-bg:#FBEAE4; --gap-border:#F0C3B6; --gap-text:#A8442F;
+    --track:#EFE6DB; --line-soft:#EADFD2;
+    --gauge-track:#EFE6DB; --gauge-gap:#E28C78; --gauge-part:#E3B04B; --gauge-ok:#1E9B86;
   }
-  .hero-art{background:#FAF2EB}
-  .hero-art img{max-width:min(100%,280px)}
-  .q-card .q-title{font-size:19px}
-  .trust p,.trust b,.hero-copy p,.hero-note,.pdf-desc,.pdf-note,.db-hint,.db-privacy,.consent span,.vip-desc,.vip-title,.openchat p,.openchat h4,.share-panel p,.share-first-title,.share-first-desc,.mini-score .lab,.tier-row .nm,.axis-item b{word-break:keep-all}
-  .score-scale{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:11px;color:var(--muted);font-weight:700}
-  .score-scale .track{flex:1;height:8px;border-radius:999px;background:linear-gradient(90deg,#E9B7AC 0%,#F1D28E 45%,#8FD6C5 75%,#138F7B 100%)}
-  .score-scale b{color:var(--ink);font-variant-numeric:tabular-nums}
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0E171C; --surface:#152127; --surface-soft:#1C2B32;
+      --ink:#EAF2F3; --muted:#A2B5BA; --line:#2A3B43;
+      --navy:#0B1A21; --navy-2:#15333D;
+      --teal:#2FBFAE; --teal-ink:#5FD6C6; --teal-soft:#15342F;
+      --gold:#F0BE5B; --gold-soft:#3A2F17;
+      --coral:#F07F63; --coral-soft:#3A211B;
+      --accent:#2FBFAE; --accent-ink:#5FD6C6; --accent-soft:#15342F;
+      --accent-deep:#1E8F7F; --accent-light:#4FD3C0;
+      --shadow:0 12px 32px rgba(0,0,0,.4);
+      --ok:#2FBFAE; --ok-bg:#15342F; --ok-border:#1F5B52; --ok-text:#5FD6C6;
+      --part:#E3B04B; --part-bg:#3A2F17; --part-border:#5C4A23; --part-text:#F0BE5B;
+      --gap:#F07F63; --gap-bg:#3A211B; --gap-border:#6A3A2E; --gap-text:#F5A48D;
+      --track:#24343C; --line-soft:#2A3B43;
+      --gauge-track:#24343C; --gauge-gap:#B05A48; --gauge-part:#B78A2E; --gauge-ok:#1E8F7F;
+    }
+  }
+  .app{max-width:600px}
+  b,strong{font-weight:800}
+  button{font-family:inherit}
+  .hidden{display:none !important}
+  .mini-note{margin:8px 0 0;font-size:10.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:11px;box-shadow:0 4px 14px rgba(22,64,58,.05)}
+  .card-title{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+  .card-meta{font-size:10px;color:var(--muted);font-weight:700}
+  .card-head-row{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin-bottom:10px}
+  .count-text{font-size:10.5px;color:var(--muted);font-weight:700}
+  .lead{margin:0 0 10px;font-size:11.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .lead.good{color:var(--ok-text);font-weight:800}
+  .sec-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 2px 8px}
+  .sec-title-row .sec-title{margin:0}
+  .text-btn{border:0;background:none;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--accent-ink);cursor:pointer;padding:6px 2px;display:inline-flex;align-items:center;gap:4px;line-height:1.3}
+  .text-btn:active{transform:scale(.97)}
+  .btn-soft{background:var(--accent-soft);color:var(--accent-ink);border:1.4px solid rgba(17,141,128,.22);font-weight:800}
+  .btn.danger{background:var(--coral-soft);color:#9C3A24;border:1.4px solid rgba(217,96,74,.35)}
+  @media (prefers-color-scheme: dark){.btn.danger{color:#F7B7A6}}
+  .icon-btn{border:0;background:var(--surface-soft);width:32px;height:32px;border-radius:50%;font-size:14px;color:var(--muted);cursor:pointer;display:grid;place-items:center;line-height:1}
+
+  /* ── 상단 히어로(마스트헤드) ── */
+  .mast{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:10px}
+  .mast-top{position:relative;display:flex;align-items:center;gap:10px;background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 58%,#1E6470 100%);color:#fff;padding:15px 16px 15px 18px;overflow:hidden}
+  .mast-top::after{content:'';position:absolute;right:-50px;top:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+  .mast-copy{flex:1;min-width:0;position:relative;z-index:1}
+  .mast .hero-eyebrow{font-size:9px;letter-spacing:.12em;font-weight:800;color:#F2C97F;margin-bottom:6px;word-break:keep-all;line-height:1.4}
+  .mast-copy h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.02em;font-weight:800}
+  .mast .slogan{margin:7px 0 0;font-size:10.5px;color:#CFE6E4;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+  @media (max-width:380px){.mast .slogan{font-size:9.5px}}
+  .mast-art{position:relative;z-index:1;flex:0 0 92px;width:92px;height:92px;border-radius:20px;overflow:hidden;background:#FAF2EB;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+  .mast-art img{width:100%;height:100%;object-fit:cover;display:block}
+  .mast-body{padding:11px 16px 13px}
+  .mast-desc{margin:0 0 8px;font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .mast-desc strong{color:var(--ink)}
+  .mast-live{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-bottom:8px}
+  .mast-pill{font-size:11.5px;font-weight:800;color:var(--navy);background:var(--surface-soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}
+  @media (prefers-color-scheme: dark){.mast-pill{color:var(--ink)}}
+  .mast-pill b{color:var(--accent-ink)}
+  .mast-sub{font-size:10px;color:var(--muted);font-weight:600}
+
+  /* ── 탭 ── */
+  .tabbar{position:sticky;top:0;z-index:30;margin:0 -4px 10px;padding:6px 4px 7px;background:var(--bg)}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .tab{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:7px 2px 8px;text-align:center;font-family:inherit;color:var(--muted);cursor:pointer;transition:transform 120ms ease-out}
+  .tab:active{transform:scale(.97)}
+  .tab .n{display:block;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);line-height:1.2}
+  .tab .t{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);box-shadow:0 6px 14px rgba(22,64,58,.24)}
+  .tab[aria-selected="true"] .n{color:#F2C97F}
+  .tab[aria-selected="true"] .t{color:#fff}
+
+  /* ── 01 내 보험 · 계기판 ── */
+  .sum-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin-bottom:2px}
+  .sum-grid{display:grid;grid-template-columns:1fr;gap:4px}
+  @media (min-width:560px){
+    .sum-grid{grid-template-columns:minmax(0,1fr) 176px;gap:4px 12px;align-items:center}
+    .dial-side .side-rows{grid-template-columns:1fr}
+    .dial-side .side-row{justify-content:flex-start}
+    .dial-side .side-row b{margin-left:auto}
+    .dial-side .side-note{flex-direction:column;align-items:flex-start;gap:1px}
+  }
+  .dial-wrap{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:520/308}
+  .dial-svg{display:block;width:100%;height:100%;overflow:visible}
+  .dial-svg .g-track{fill:none;stroke:var(--gauge-track);stroke-width:40}
+  .dial-svg .g-gap{fill:none;stroke:var(--gauge-gap);stroke-width:40}
+  .dial-svg .g-part{fill:none;stroke:var(--gauge-part);stroke-width:40}
+  .dial-svg .g-ok{fill:none;stroke:var(--gauge-ok);stroke-width:40}
+  .dial-svg .g-cap-gap{fill:var(--gauge-gap)}
+  .dial-svg .g-cap-ok{fill:var(--gauge-ok)}
+  .dial-svg .g-mark{transition:transform .55s cubic-bezier(.3,1.15,.4,1)}
+  .dial-svg .g-mark-arrow{fill:var(--navy);stroke:var(--navy);stroke-width:3;stroke-linejoin:round}
+  .dial-svg .g-mark-ring{fill:var(--surface);stroke:var(--navy);stroke-width:3}
+  .dial-svg .g-mark-core{fill:var(--navy)}
+  @media (prefers-color-scheme: dark){
+    .dial-svg .g-mark-arrow,.dial-svg .g-mark-core{fill:#EAF2F3;stroke:#EAF2F3}
+    .dial-svg .g-mark-ring{stroke:#EAF2F3;fill:var(--surface)}
+  }
+  .dial-num{position:absolute;left:0;right:0;top:0;bottom:16.5%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none}
+  .bmi-state .sdot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+  .dial-num .dn{display:flex;align-items:baseline;gap:1px;line-height:1}
+  .dial-num .dn b{font-size:46px;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .dial-num .dn span{font-size:16px;font-weight:800;color:var(--ink)}
+  .dial-badge{display:inline-block;margin-top:7px;font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 14px 3px;border:1.5px solid transparent}
+  .dial-badge.st-ok{background:var(--ok-bg);color:var(--ok-text);border-color:var(--ok-border)}
+  .dial-badge.st-part{background:#F4C94F;color:#3d2800;border-color:#c98f1c}
+  .dial-badge.st-gap{background:var(--gap-bg);color:var(--gap-text);border-color:var(--gap-border)}
+  .dial-scale{position:relative;width:100%;max-width:300px;height:28px;margin:0 auto;font-size:10px;font-weight:800;line-height:1.15}
+  .dial-scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;text-align:center}
+  .dial-scale small{display:block;font-size:9px;font-weight:700;color:var(--muted)}
+  .dial-scale .s0{left:19.23%;color:var(--gap-text)}
+  .dial-scale .s40{left:40.49%;color:var(--part-text)}
+  .dial-scale .s75{left:71.76%;color:var(--ok-text)}
+  .dial-scale .s100{left:80.77%;color:var(--ok-text)}
+  .dial-side{display:flex;flex-direction:column;gap:5px}
+  .gold-pill{align-self:flex-start;background:var(--gold-soft);border:1.4px solid rgba(201,162,39,.42);color:#7A5300;font-size:12px;font-weight:800;border-radius:10px;padding:4px 13px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.gold-pill{color:var(--gold)}}
+  .side-cap{font-size:10.5px;font-weight:800;color:var(--muted);margin-top:2px}
+  .side-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .side-row{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;font-weight:800;padding:5px 6px;border-radius:9px;min-width:0}
+  .side-row i{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+  .side-row.ok{background:var(--ok-bg);color:var(--ok-text)} .side-row.ok i{background:var(--ok)}
+  .side-row.part{background:var(--part-bg);color:var(--part-text)} .side-row.part i{background:var(--part)}
+  .side-row.gap{background:var(--gap-bg);color:var(--gap-text)} .side-row.gap i{background:var(--gap)}
+  .side-row b{font-variant-numeric:tabular-nums}
+  .side-note{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted);border-top:1.4px dashed var(--line);padding-top:6px;margin-top:3px;line-height:1.35}
+  .side-note b{color:var(--accent-ink);font-weight:800}
+  .sum-bottom{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);border-top:1.4px dashed var(--line);margin-top:11px;padding-top:10px}
+  .sum-cell{min-width:0}
+  .sum-cell + .sum-cell{border-left:1.4px solid var(--line-soft);padding-left:12px}
+  .sum-cell .cl{font-size:10.5px;font-weight:800;color:var(--muted)}
+  .sum-cell .cv{margin-top:1px;line-height:1.1}
+  .sum-cell .cv b{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .sum-cell .cv b.idx{color:var(--accent-ink)}
+  .sum-cell .cv small{font-size:12px;font-weight:700;margin-left:2px}
+  .csub{font-size:10px;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .empty-cta{margin-top:12px;padding:12px;border-radius:14px;background:var(--surface-soft);border:1.4px dashed var(--line)}
+  .empty-title{margin:0 0 4px;font-size:13px;font-weight:800}
+  .empty-desc{margin:0 0 10px;font-size:11.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .empty-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .empty-acts .btn{padding:11px 6px;font-size:12.5px;border-radius:12px}
+
+  /* ── 핵심 6축 신호등 ── */
+  .sig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  @media (max-width:359px){.sig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .sig{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:98px;min-width:0;padding:8px 8px 7px;border:1.5px solid var(--line);border-radius:14px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);background:var(--surface);transition:transform 120ms ease-out}
+  .sig:active{transform:scale(.97)}
+  .sig.ok{border-color:var(--ok-border);background:linear-gradient(160deg,var(--surface),var(--ok-bg))}
+  .sig.part{border-color:var(--part-border);background:linear-gradient(160deg,var(--surface),var(--part-bg))}
+  .sig.gap{border-color:var(--gap-border);background:linear-gradient(160deg,var(--surface),var(--gap-bg))}
+  .sig[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent) inset}
+  .sig-top{display:flex;align-items:center;justify-content:space-between;gap:2px 4px;flex-wrap:wrap}
+  .sig-name{font-size:13px;font-weight:800;white-space:nowrap;letter-spacing:-.01em}
+  .sig-chip{font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 7px 2px;white-space:nowrap}
+  .sig.ok .sig-chip{background:var(--ok);color:#fff}
+  .sig.part .sig-chip{background:#D9A226;color:#2b1c00}
+  .sig.gap .sig-chip{background:var(--gap);color:#fff}
+  .sig-sub{font-size:10px;font-weight:600;color:var(--ink);opacity:.85;line-height:1.35;flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .sig-foot{display:flex;align-items:center;gap:2px;margin-top:1px}
+  .pip{width:9px;height:5px;border-radius:999px;background:var(--track);flex:0 0 9px}
+  .sig.ok .pip.on{background:var(--ok)}
+  .sig.part .pip.on{background:var(--part)}
+  .sig.gap .pip.on{background:var(--gap)}
+  .sig-foot .cnt{margin-left:auto;font-size:9.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .sig-note{display:flex;flex-direction:column;gap:2px;margin-top:9px}
+  .note-strip{font-size:10px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .note-strip b{color:var(--ink)}
+  .text-btn.go{align-self:flex-start;font-size:12px}
+
+  /* ── 보험료는 어디에 쓰나 ── */
+  .spend-row{display:flex;align-items:center;gap:6px;padding:9px 0;border-bottom:1px dashed var(--line);min-width:0;flex-wrap:wrap}
+  .spend-row:last-child{border-bottom:none;padding-bottom:2px}
+  .spend-row .sd{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+  .sd.cd-life,.sb-life{background:#1E5B52} .sd.cd-health,.sb-health{background:#E3A52C} .sd.cd-damage,.sb-damage{background:#D9604A}
+  .spend-row .sn{font-size:12.5px;font-weight:800}
+  .spend-row .sn small{font-size:10px;color:var(--muted);font-weight:700;margin-left:4px}
+  .spend-row .sdesc{font-size:10px;color:var(--muted);flex:1 1 auto;min-width:88px;order:4;width:100%;padding-left:16px}
+  .spend-row .sa{margin-left:auto;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+  .spend-row .sa small{font-size:10px;font-weight:700;margin-left:1px}
+  .spend-row.is-zero{opacity:.48}
+  .spend-bar{display:flex;gap:3px;height:14px;margin-top:9px}
+  .spend-bar i{display:block;height:100%;border-radius:5px;min-width:4px}
+  .spend-labels{display:flex;justify-content:space-between;gap:6px;font-size:10px;font-weight:700;color:var(--muted);margin-top:4px}
+  .sl-life{color:#0B6A61} .sl-health{color:#8A6412} .sl-damage{color:#A8442F}
+  @media (prefers-color-scheme: dark){.sl-life{color:#5FD6C6}.sl-health{color:#F0BE5B}.sl-damage{color:#F5A48D}}
+
+  /* ── 내 보험 목록 ── */
+  .policy-sec{margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 4px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips.scroll::-webkit-scrollbar{display:none}
+  .chips.scroll .chip{flex:none}
+  .chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:5px 13px;border:1.4px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:800}
+  .chip-pri{font-size:10px;font-weight:700;opacity:.78;margin-left:2px}
+  .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+  .toolbar .btn{padding:11px 6px;font-size:12.5px;border-radius:13px}
+  .sample-row{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;background:var(--gold-soft);border:1px solid rgba(201,162,39,.35);border-radius:12px;padding:7px 11px;margin-bottom:8px}
+  .sample-text{font-size:10.5px;font-weight:700;color:#7A5300}
+  @media (prefers-color-scheme: dark){.sample-text{color:var(--gold)}}
+  .confirm-inline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--coral-soft);border:1px solid rgba(217,96,74,.35);border-radius:12px;padding:8px 11px;margin-bottom:8px}
+  .ci-text{font-size:11px;font-weight:800;color:#9C3A24}
+  .ci-acts{display:flex;gap:6px}
+  .ci-acts .btn{width:auto;padding:7px 12px;font-size:11.5px;border-radius:10px}
+  .cat-sec{margin-bottom:8px}
+  .sec-head{display:flex;align-items:center;gap:7px;margin:10px 2px 6px}
+  .sec-head .cat-dot{width:8px;height:8px;border-radius:50%}
+  .cat-dot.cd-life{background:#1E5B52}.cat-dot.cd-health{background:#E3A52C}.cat-dot.cd-damage{background:#D9604A}
+  .sec-name{margin:0;font-size:13px;font-weight:800}
+  .sec-meta{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+  .pol-grid{display:grid;gap:8px}
+  .pol{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;font-family:inherit;color:var(--ink);background:var(--surface);border:1.4px solid var(--line);border-radius:16px;padding:11px 13px;cursor:pointer}
+  .pol-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .pol-title{font-size:13.5px;font-weight:800;word-break:keep-all}
+  .badge{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--gold-soft);color:#7A5300;border:1px solid rgba(201,162,39,.4);font-size:10px;font-weight:800;vertical-align:1px}
+  @media (prefers-color-scheme: dark){.badge{color:var(--gold)}}
+  .pol-edit{color:var(--muted);font-size:13px;flex:0 0 auto}
+  .pol-tags{display:flex;align-items:center;gap:6px}
+  .ptag{font-size:10px;font-weight:800;background:var(--surface-soft);border-radius:999px;padding:1px 8px;color:var(--muted)}
+  .pol-co{font-size:10.5px;color:var(--muted)}
+  .covers{display:flex;flex-wrap:wrap;gap:4px}
+  .cover{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line);font-size:10.5px;font-weight:700}
+  .cover-none{color:var(--muted);border-style:dashed}
+  .pol-bottom{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .pol-amount{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .pol-amount .won{font-size:11px;font-weight:700;margin-left:1px}
+  .pol-small{font-size:10px;color:var(--muted)}
+  .axis-filter{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--accent-soft);border-radius:12px;padding:7px 11px;font-size:11.5px;font-weight:800;color:var(--accent-ink);margin-bottom:8px}
+  .empty-slot .empty-title{font-size:13px;font-weight:800;margin:0 0 4px}
+  .empty-slot{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:14px}
+  .empty-slot .btn{margin-top:10px;padding:11px;font-size:12.5px;border-radius:12px}
+
+  /* ── 공유 카드 ── */
+  .share-card{background:var(--surface);border:1.6px solid var(--accent);border-radius:20px;padding:15px}
+  .share-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:4px 9px;margin-bottom:7px}
+  .share-title{margin:0 0 4px;font-size:15px;font-weight:800;word-break:keep-all}
+  .share-desc{margin:0 0 11px;font-size:11.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .share-actions{display:grid;gap:8px}
+  .share-actions .btn{padding:13px;font-size:13.5px;border-radius:13px}
+  .share-hint{margin:8px 0 0;font-size:10.5px;color:var(--muted);text-align:center}
+  .copybox textarea{width:100%;border:1.4px solid var(--line);border-radius:12px;background:var(--surface-soft);color:var(--ink);padding:11px;font-size:12px;font-family:inherit;resize:none}
+
+  /* ── 02 보장 점검 ── */
+  .cat-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .cat-stat{border:1.4px solid var(--line);border-radius:14px;padding:8px 9px;background:var(--surface);min-width:0}
+  .cat-stat.ok{border-color:var(--ok-border);background:linear-gradient(160deg,var(--surface),var(--ok-bg))}
+  .cat-stat.part{border-color:var(--part-border);background:linear-gradient(160deg,var(--surface),var(--part-bg))}
+  .cat-stat.gap{border-color:var(--gap-border);background:linear-gradient(160deg,var(--surface),var(--gap-bg))}
+  .cat-stat-top{display:flex;align-items:center;gap:4px}
+  .cat-stat-name{font-size:10.5px;font-weight:800;white-space:nowrap}
+  .state{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;white-space:nowrap}
+  .state .sdot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 6px}
+  .state.st-ok{color:var(--ok-text)} .state.st-part{color:var(--part-text)} .state.st-gap{color:var(--gap-text)}
+  .cat-stat-top .state{margin-left:auto}
+  .cat-stat-val{margin-top:3px;font-size:15px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+  .cat-stat-val small{font-size:9.5px;color:var(--muted);font-weight:700;margin-left:2px}
+  .cat-stat-sub{font-size:9px;color:var(--muted);line-height:1.4;margin-top:2px;word-break:keep-all}
+  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+  .grid2 > *{min-width:0}
+  .field{min-width:0}
+  .flabel{display:flex;align-items:baseline;gap:5px;font-size:11.5px;font-weight:800;margin-bottom:5px;flex-wrap:wrap}
+  .flabel-sub{font-size:10px;color:var(--accent-ink);font-weight:700}
+  .in-wrap{display:flex;align-items:center;gap:5px;border:1.4px solid var(--line);border-radius:12px;background:var(--surface);padding:0 11px;min-width:0;width:100%}
+  .in-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(17,141,128,.12)}
+  .in-wrap input{flex:1;width:100%;min-width:0;border:0;background:transparent;padding:11px 0;font-size:14px;font-family:inherit;color:var(--ink);outline:none}
+  .unit{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;min-width:0}
+  .seg button{min-width:0;overflow:hidden}
+  .seg button{min-height:42px;padding:6px 4px;border:1.4px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;word-break:keep-all;line-height:1.3}
+  .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:800}
+  .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .pick-grid .chip{width:100%;border-radius:11px;min-height:40px;padding:6px 4px;font-size:12px;white-space:normal;color:var(--ink)}
+  .pick-grid .chip[aria-pressed="true"]{color:#fff}
+  .bmi-block{background:var(--surface-soft);border:1.4px dashed var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+  .bmi-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}
+  .bmi-label{font-weight:800;color:var(--muted)}
+  .bmi-value{font-weight:800;color:var(--muted);font-size:11px;text-align:right}
+  .bmi-num{font-size:15px;color:var(--ink);margin-right:5px}
+  .bmi-state{display:inline-flex;align-items:center;gap:4px;font-weight:800}
+  .bmi-state.st-ok{color:var(--ok-text)} .bmi-state.st-part{color:var(--part-text)} .bmi-state.st-gap{color:var(--gap-text)}
+  .bmi-gauge{position:relative;height:8px;border-radius:999px;background:linear-gradient(90deg,#9ED7E8 0%,#8FD6A9 17.5%,#8FD6A9 40%,#F0C868 40%,#F0C868 50%,#E58B73 50%,#E58B73 100%);margin:9px 0 5px}
+  .bmi-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:rgba(11,106,97,.3)}
+  .bmi-pin{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.22);transform:translate(-50%,-50%)}
+  .bmi-scale{position:relative;height:14px;font-size:10px;color:var(--muted);font-weight:700}
+  .bmi-scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+  .bmi-scale span:nth-child(1){left:17.5%}
+  .bmi-scale span:nth-child(2){left:40%}
+  .bmi-scale span:nth-child(3){left:50%}
+  .bmi-scale span:nth-child(4){left:100%;transform:translateX(-100%)}
+  .rec{border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-bottom:7px;background:var(--surface)}
+  .rec-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rec-name{font-size:13px;font-weight:800}
+  .rec-cur{margin-left:auto}
+  .prio{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;line-height:1.5}
+  .prio.pr-core{background:var(--navy);color:#fff}
+  .prio.pr-rec{background:var(--gold-soft);color:#7A5300;border:1px solid rgba(201,162,39,.45)}
+  .prio.pr-opt{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+  @media (prefers-color-scheme: dark){.prio.pr-rec{color:var(--gold)}}
+  .rec-gauge{position:relative;height:7px;border-radius:999px;background:var(--track);margin:7px 0 6px}
+  .rec-gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+  i.g-ok{background:var(--ok)} i.g-part{background:var(--part)} i.g-gap{background:var(--gap)}
+  .rec-gauge b{position:absolute;top:-3px;bottom:-3px;width:2px;border-radius:2px;background:var(--ink)}
+  .rec-why{margin:0;font-size:11px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .rec-goal{display:inline-block;font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 6px;background:var(--surface-soft);color:var(--muted);margin-right:3px}
+  .rec-goal.done{background:var(--ok-bg);color:var(--ok-text)}
+  .rec-ext-head{font-size:11px;font-weight:800;color:var(--muted);margin:12px 0 6px}
+  .rec-mini{border:1px solid var(--line);border-radius:12px;padding:7px 10px;margin-bottom:6px}
+  .rec-mini-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rec-mini-name{font-size:12px;font-weight:800}
+  .rec-extra{margin-top:10px}
+  .cp{display:flex;gap:8px;background:var(--surface-soft);border-radius:12px;padding:10px 11px;margin-top:7px}
+  .cp .cp-ic{flex:0 0 auto;font-size:14px;line-height:1.4}
+  .cp-title{font-size:11.5px;font-weight:800;word-break:keep-all}
+  .cp-body{margin:3px 0 0;font-size:10.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .axes-sub{font-size:11px;font-weight:800;color:var(--muted);margin:8px 0 6px}
+  .axes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  @media (min-width:520px){.axes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .axis{border:1.4px solid var(--line);border-radius:13px;padding:8px 9px;background:var(--surface);min-width:0;display:flex;flex-direction:column;gap:1px}
+  .axis.st-ok{border-color:var(--ok-border);background:linear-gradient(160deg,var(--surface),var(--ok-bg))}
+  .axis.st-part{border-color:var(--part-border);background:linear-gradient(160deg,var(--surface),var(--part-bg))}
+  .axis.st-gap{border-color:var(--gap-border);background:linear-gradient(160deg,var(--surface),var(--gap-bg))}
+  .axis-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .axis-name{font-size:12.5px;font-weight:800;white-space:nowrap}
+  .meter{display:flex;gap:3px;height:5px;margin:5px 0 4px}
+  .meter i{flex:1;border-radius:999px;background:var(--track)}
+  .axis.st-ok .meter i.on{background:var(--ok)}
+  .axis.st-part .meter i.on{background:var(--part)}
+  .axis.st-gap .meter i.on{background:var(--gap)}
+  .axis-sub{font-size:10px;color:var(--muted);line-height:1.45;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  .axis-pol{font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.4;word-break:keep-all}
+  .ratio-num{display:flex;align-items:baseline;gap:2px;margin-bottom:6px}
+  .ratio-pct{font-size:30px;font-weight:800;color:var(--accent-ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .ratio-unit{font-size:14px;font-weight:800;color:var(--accent-ink)}
+  .ratio-bar{height:10px;border-radius:999px;background:var(--track);overflow:hidden}
+  .ratio-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-light))}
+  .ratio-formula{font-size:10.5px;color:var(--muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+
+  /* ── 03 필요 보장 · 시뮬레이터 ── */
+  .note-card{display:flex;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:11px}
+  .note-card b{flex:0 0 auto;font-size:12px}
+  .note-card p{margin:0;font-size:11px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .sim-compare{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}
+  .sim-side{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
+  .sim-side-next{align-items:flex-end;text-align:right}
+  .sim-cap{font-size:10px;font-weight:800;color:var(--muted)}
+  .sim-score-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .sim-side-next .sim-score-row{justify-content:flex-end}
+  .sim-score{display:flex;align-items:baseline;gap:2px}
+  .sim-score b{font-size:31px;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .sim-score span{font-size:12px;font-weight:800;color:var(--muted)}
+  .sim-side-next .sim-score b{color:var(--ok-text)}
+  .sim-arrow{font-size:18px;color:var(--muted);font-weight:800;padding-top:10px}
+  .sim-delta{font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;background:var(--gold-soft);color:#7A5300;white-space:nowrap}
+  .sim-delta.quiet{background:var(--surface-soft);color:var(--muted)}
+  .sim-pill{background:var(--gold);color:#231802}
+  @media (prefers-color-scheme: dark){.sim-delta{color:var(--gold)}}
+  .sim-state{font-size:10.5px;font-weight:800}
+  .sim-state.st-ok{color:var(--ok-text)} .sim-state.st-part{color:var(--part-text)} .sim-state.st-gap{color:var(--gap-text)}
+  .sim-hint-row{min-height:15px}
+  .sim-hint{margin:0 0 2px;font-size:10.5px;color:var(--muted);text-align:center}
+  .sim-bar{position:relative;height:16px;border-radius:999px;background:var(--track);margin-top:5px;overflow:hidden}
+  .sim-bar i{position:absolute;top:0;bottom:0}
+  .sim-bar-cur{left:0;border-radius:999px;background:var(--navy)}
+  .sim-bar-add{border-radius:0 999px 999px 0;background:var(--gold)}
+  .sim-bar.has-add .sim-bar-cur{border-radius:999px 0 0 999px}
+  .sim-bar.has-add:not(.has-cur) .sim-bar-add{border-radius:999px}
+  .sim-tick{position:absolute;top:0;bottom:0;width:1.5px;background:var(--surface);opacity:.85}
+  .sim-scale{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:3px}
+  .sim-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:6px}
+  .sim-swatch{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+  .sim-swatch.cur{background:var(--navy)} .sim-swatch.add{background:var(--gold)} .sim-swatch.gap{background:var(--track)}
+  .sim-ext{background:var(--surface-soft);border:1.4px dashed var(--line);border-radius:13px;padding:9px 12px;margin-top:10px}
+  .sim-ext-top{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;flex-wrap:wrap;font-size:11px;font-weight:800}
+  .sim-ext-cap{color:var(--muted);font-weight:700}
+  .sim-ext-val{white-space:nowrap}
+  .sim-ext-val b{font-variant-numeric:tabular-nums}
+  .sim-ext-val b.up{color:var(--accent-ink)}
+  .sim-ext-bar{display:flex;gap:4px;margin:7px 0 5px}
+  .sim-ext-bar i{flex:1;height:7px;border-radius:999px;background:var(--track)}
+  .sim-ext-bar i.cur{background:var(--navy)} .sim-ext-bar i.add{background:var(--gold)}
+  .sim-ext-sub{font-size:10.5px;color:var(--muted)}
+  .sim-combined{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;font-size:11.5px;font-weight:800;margin-top:9px}
+  .sim-combined b{font-size:14px;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+  .sim-comb-cap{font-size:10px;font-weight:700;color:var(--muted)}
+  .sim-axrows{margin-top:10px;display:grid;gap:3px}
+  .sim-axgroup{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--muted);margin-top:5px;padding-top:6px;border-top:1px dashed var(--line)}
+  .sim-axgroup:first-child{border-top:0;padding-top:0;margin-top:0}
+  .sim-axgroup-meta b{font-variant-numeric:tabular-nums}
+  .sim-axgroup-meta.up b{color:var(--accent-ink)}
+  .sim-arow{display:grid;grid-template-columns:60px minmax(0,1fr) 84px;gap:6px;align-items:center;min-height:28px;padding:1px 5px;border-radius:8px}
+  .sim-arow.is-sel{background:var(--gold-soft)}
+  .sim-aname{font-size:11px;font-weight:700;white-space:nowrap}
+  .sim-abar{position:relative;height:9px;border-radius:999px;background:var(--track);overflow:hidden}
+  .sim-abar i{position:absolute;top:0;bottom:0}
+  .sim-abar .sim-bar-cur{left:0;background:var(--navy)}
+  .sim-abar .sim-bar-add{background:var(--gold)}
+  .sim-abar.has-add .sim-bar-cur{border-radius:999px 0 0 999px}
+  .sim-abar.has-add:not(.has-cur) .sim-bar-add{border-radius:999px}
+  .sim-arow-state{display:inline-flex;align-items:center;justify-content:flex-end;gap:3px;white-space:nowrap;min-width:0}
+  .sim-astate{font-size:10px;font-weight:800}
+  .sim-astate.st-ok{color:var(--ok-text)} .sim-astate.st-part{color:var(--part-text)} .sim-astate.st-gap{color:var(--gap-text)}
+  .sim-astate-arrow{font-size:9px;color:var(--muted)}
+  .sim-pop{animation:simPop .28s ease-out}
+  @keyframes simPop{0%{transform:scale(.82);opacity:.4}100%{transform:scale(1);opacity:1}}
+  .sim-formula{font-size:9.5px;color:var(--muted);line-height:1.55;margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line);word-break:keep-all}
+  .sim-chip-foot{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin:6px 0 4px}
+  .sim-chip{min-height:38px;font-size:11.5px;padding:5px 10px}
+  .sim-chip .cmark{font-size:11px;font-weight:800;line-height:1}
+  .sim-group{margin-bottom:8px}
+  .sim-group-label{font-size:10.5px;font-weight:800;color:var(--muted);margin:2px 0 5px}
+  .sim-sel{padding:10px 11px;background:var(--surface);border:1px solid var(--line)}
+  .sim-sel-body{flex:1;min-width:0}
+  .sim-sel-body .state{margin-left:4px}
+  .sim-add{margin-top:7px;padding:9px 10px;font-size:11.5px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:4px}
+  .subhead h3{margin:11px 0 6px;font-size:12.5px;font-weight:800}
+  .consult-foot{text-align:center;margin-top:2px}
+  .consult-title{font-size:13.5px;font-weight:800;margin:0 0 3px}
+  .consult-sub{font-size:11px;color:var(--muted);margin:0 0 10px}
+  .consult-foot .btn.kakao{background:#FEE500;color:#191919;font-size:13.5px;padding:13px;border-radius:13px;box-shadow:0 8px 18px rgba(227,165,44,.26)}
+  .contact-note{font-size:10.5px;color:var(--muted);margin:9px 0 0}
+
+  /* ── 04 유익 정보 ── */
+  .tip-top{margin-bottom:10px}
+  .tip-updated{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--muted);margin:0 0 7px}
+  .read-wrap{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .read-text{font-size:10.5px;font-weight:800;color:var(--accent-ink);white-space:nowrap}
+  .read-bar{flex:1;height:6px;border-radius:999px;background:var(--track);overflow:hidden}
+  .read-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .3s}
+  .search-wrap{position:relative;display:flex;align-items:center;margin-bottom:8px}
+  #tipSearch{width:100%;border:1.4px solid var(--line);border-radius:12px;padding:11px 38px 11px 13px;font-family:inherit;font-size:13px;background:var(--surface);color:var(--ink);outline:none}
+  #tipSearch:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(17,141,128,.12)}
+  .search-clear{position:absolute;right:8px;border:0;background:var(--surface-soft);width:26px;height:26px;border-radius:50%;font-size:11px;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+  .tip{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+  .tip-head{display:flex;align-items:flex-start;gap:9px;width:100%;padding:12px 12px 12px 11px;border:0;background:transparent;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer}
+  .tip-mark{flex:0 0 18px;width:18px;height:18px;display:grid;place-items:center;margin-top:1px}
+  .udot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .tip-read{color:var(--accent-ink);font-size:15px;font-weight:800;line-height:1}
+  .tip-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .tip-cat{font-size:9.5px;font-weight:800;letter-spacing:.04em;color:var(--accent-ink)}
+  .new-tag{margin-left:4px;background:var(--coral);color:#fff;border-radius:999px;padding:0 5px;font-size:8.5px;font-weight:800}
+  .tip-title{font-size:13.5px;font-weight:800;line-height:1.4;word-break:keep-all;color:var(--ink)}
+  .tip-sum{font-size:11px;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .tip-chev{flex:0 0 auto;color:var(--muted);font-size:12px;margin-top:3px;transition:transform .2s}
+  .tip-head[aria-expanded="true"] .tip-chev{transform:rotate(180deg)}
+  .tip-body{padding:0 14px 13px 38px}
+  .tip-ul{margin:0;padding-left:15px;display:grid;gap:5px}
+  .tip-ul li{font-size:11.5px;line-height:1.62;color:var(--ink);word-break:keep-all}
+  .tip-ul li::marker{color:var(--teal-ink)}
+  .tip-check{font-size:10.5px;color:var(--muted);margin:8px 0 3px;line-height:1.5;word-break:keep-all}
+  .tip-check b{color:var(--accent-ink)}
+  .tip-src{font-size:9.5px;color:var(--muted);margin:0;line-height:1.5;word-break:keep-all}
+  .tip-empty{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:16px;text-align:center}
+
+  /* ── 바텀 시트 ── */
+  .sheet-layer{position:fixed;inset:0;z-index:100}
+  .scrim{position:absolute;inset:0;background:rgba(15,25,22,.52)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1.5px solid var(--line);border-bottom:none;border-radius:22px 22px 0 0;padding:6px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(0,0,0,.18);outline:none}
+  .sheet-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;background:var(--surface);border-bottom:1.5px dashed var(--line);margin-bottom:12px}
+  .sheet-head h2{margin:0;font-size:17px;font-weight:800}
+  .sheet-actions{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+  .confirm-box{background:var(--coral-soft);border-radius:13px;padding:11px;margin-top:8px;font-size:12px;font-weight:800;color:#9C3A24}
+  .confirm-box p{margin:0}
+  .confirm-acts{display:flex;gap:8px;margin-top:8px}
+  .confirm-acts .btn{width:auto;flex:1;padding:9px;font-size:12px;border-radius:10px}
+  .sample-note{font-size:10.5px;color:var(--muted);margin:9px 0 0;line-height:1.5}
+  .picks-group{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+  .picks-label{font-size:11px;font-weight:800;color:var(--muted)}
+  .picks{display:flex;flex-wrap:wrap;gap:6px}
+  .pck{display:inline-flex;align-items:center;gap:5px;border:1.4px solid var(--line);border-radius:999px;padding:7px 11px;background:var(--surface);color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+  .pck[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:800}
+  .cbox{width:13px;height:13px;border-radius:4px;border:1.4px solid var(--line);display:grid;place-items:center;font-size:9px;line-height:1;color:transparent;background:var(--surface);flex:0 0 13px}
+  .pck[aria-checked="true"] .cbox{background:var(--accent);border-color:var(--accent);color:#fff}
+  .src-list{display:grid;gap:8px}
+  .src-row{display:flex;align-items:center;gap:10px;width:100%;border:1.4px dashed var(--line);border-radius:14px;padding:12px;background:var(--surface-soft);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+  .src-row .sic{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+  .src-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .src-title{font-size:13px;font-weight:800}
+  .src-sub{font-size:10.5px;color:var(--muted)}
+  .src-chev{color:var(--muted);font-size:13px;flex:0 0 auto}
+  .src-note{font-size:10.5px;color:var(--muted);margin:10px 0 0;line-height:1.55;word-break:keep-all}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (prefers-color-scheme: dark){
+    .tab[aria-selected="true"]{background:#15333D;border-color:var(--accent)}
+    .sim-bar-cur,.sim-abar .sim-bar-cur{background:#57C9BC}
+    .sim-swatch.cur{background:#57C9BC}
+    .sim-ext-bar i.cur{background:#57C9BC}
+    .sim-tick{background:#152127}
+    .prio.pr-core{background:#1E4A45;color:#BFF3EA}
+    .dial-badge.st-part{background:#F0BE5B;color:#2b1c00;border-color:#c98f1c}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
 <body>
@@ -50,235 +537,533 @@
     <span class="lab-tag">LAB REPORT 09</span>
   </header>
 
-  <main>
-    <!-- ============ INTRO ============ -->
-    <section id="viewIntro">
-      <div class="hero">
-        <div class="hero-top">
-          <div class="hero-eyebrow">LAB REPORT 09 · MY INSURANCE SCORE</div>
-          <h1>내 보험 점수는<br><span>몇 점</span>일까?</h1>
-          <p class="slogan">“정확한 진단이 명쾌한 솔루션을 만듭니다”</p>
-        </div>
-        <div class="hero-art"><img src="assets/hero.jpg" width="900" height="900" alt="보험 점검을 함께하는 캐릭터 든든이와 꼼꼼이" fetchpriority="high"></div>
-        <div class="hero-body">
-          <div class="hero-copy">
-            <p>실손·진단비·수술·입원·사망·가족·갱신·청구 습관까지 <strong>8문항 · 약 1분</strong>. 내 <strong>보험 점수(0~100점)</strong>와 유형이 바로 나옵니다.</p>
-            <div class="meta-chips"><span>8문항</span><span>약 1분</span><span>로그인 없이</span><span>무료</span></div>
+  <!-- 마스트헤드 -->
+  <section class="mast" aria-labelledby="pageTitle">
+    <div class="mast-top">
+      <div class="mast-copy">
+        <div class="hero-eyebrow">LAB REPORT 09 · MY INSURANCE SCORE</div>
+        <h1 id="pageTitle">내 보험 점수는?</h1>
+        <p class="slogan">“정확한 진단이 명쾌한 솔루션을 만듭니다”</p>
+      </div>
+      <div class="mast-art"><img src="assets/hero.jpg" width="900" height="900" alt="보험 점검을 함께하는 캐릭터 든든이와 꼼꼼이" fetchpriority="high"></div>
+    </div>
+    <div class="mast-body">
+      <p class="mast-desc">월 보험료와 <strong>생명·건강·손해 3분류</strong>, <strong>핵심 6축 + 확장 6축(12개 보장 축)</strong>을 한눈에 점검하고 채워보세요.</p>
+      <div class="mast-live">
+        <span class="mast-pill">한달 보험료 <b id="headTotal">0</b>원</span>
+        <span class="mast-pill">총 <b id="headCount">0</b>건</span>
+        <span class="mast-sub" id="headSub"></span>
+      </div>
+      <div class="meta-chips"><span>로그인 없이</span><span>무료</span><span>자가 점검</span><span>예시 3건으로 바로 체험</span></div>
+    </div>
+  </section>
+
+  <!-- 탭 -->
+  <div class="tabbar">
+    <nav class="tabs" role="tablist" aria-label="내 보험 점수는? 메뉴">
+      <button type="button" class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0" data-tab="0"><span class="n">01</span><span class="t">내 보험</span></button>
+      <button type="button" class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" data-tab="1"><span class="n">02</span><span class="t">보장 점검</span></button>
+      <button type="button" class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-tab="2"><span class="n">03</span><span class="t">필요 보장</span></button>
+      <button type="button" class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-tab="3"><span class="n">04</span><span class="t">유익 정보</span></button>
+    </nav>
+  </div>
+
+  <main class="main">
+
+    <!-- ============ 01 내 보험 ============ -->
+    <section class="panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0">
+      <div class="stack">
+
+        <section class="card sum-card" aria-labelledby="sumTitle">
+          <div class="sum-head">
+            <h2 class="card-title" id="sumTitle">핵심 6축 보장 점수</h2>
+            <span class="card-meta">0건 부족 · 1건 보통 · 2건 이상 충분</span>
           </div>
-        </div>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-primary" id="startBtn">내 보험 점수 확인하기</button>
-          <p class="hero-note">민감한 금액은 묻지 않아요 · 결과 먼저, 이메일은 선택</p>
-        </div>
-      </div>
-
-      <div class="preview">
-        <h3>6가지 보험 영역을 점검합니다</h3>
-        <div class="axis-grid">
-          <div class="axis-item"><span class="axis-ico">🧾</span><div><b>실손보험</b><small>세대 · 자기부담금</small></div></div>
-          <div class="axis-item"><span class="axis-ico">🩺</span><div><b>진단비 보장</b><small>큰 병 진단비</small></div></div>
-          <div class="axis-item"><span class="axis-ico">🏥</span><div><b>수술·입원</b><small>수술비 · 입원일당</small></div></div>
-          <div class="axis-item"><span class="axis-ico">👨‍👩‍👧</span><div><b>사망·가족 보호</b><small>유족 · 소득 공백</small></div></div>
-          <div class="axis-item"><span class="axis-ico">🔄</span><div><b>갱신·보험료</b><small>갱신 구조 · 월 부담</small></div></div>
-          <div class="axis-item"><span class="axis-ico">🗂️</span><div><b>청구·관리 습관</b><small>청구 · 연 1회 점검</small></div></div>
-        </div>
-      </div>
-
-      <div class="preview">
-        <h3>보험 점수는 이렇게 나옵니다</h3>
-        <div class="tier-row"><span class="em">🛡️</span><span class="nm">보험 만렙형</span><span class="rt">85~100점</span></div>
-        <div class="tier-row"><span class="em">🧱</span><span class="nm">든든 안심형</span><span class="rt">70~84점</span></div>
-        <div class="tier-row"><span class="em">🔍</span><span class="nm">반쪽 점검형</span><span class="rt">50~69점</span></div>
-        <div class="tier-row"><span class="em">🩹</span><span class="nm">얇은 방패형</span><span class="rt">30~49점</span></div>
-        <div class="tier-row"><span class="em">🌱</span><span class="nm">맨땅 시작형</span><span class="rt">0~29점</span></div>
-      </div>
-
-      <div class="trust">
-        <b>🔒 개인정보·안내 문구</b>
-        <p>이름·연령대·이메일 없이 <strong>문항만 고르면 결과가 바로</strong> 나옵니다. 이메일·연락처는 결과 화면에서 <strong>원할 때만</strong> 남기는 선택 입력이고, 남긴 연락처로 영업·권유 전화는 하지 않습니다. 본 테스트는 <strong>자가 점검용 정보</strong>이며 특정 보험·금융 상품의 권유가 아니고, 실제 보장과 보험료는 약관·계약 조건에 따라 달라집니다.</p>
-      </div>
-    </section>
-
-    <!-- ============ QUIZ ============ -->
-    <section id="viewQuiz" class="hidden">
-      <div class="quiz-head">
-        <span id="qStepText">질문 1 / 8</span>
-        <span id="qPercentText">13%</span>
-      </div>
-      <div class="bar"><i id="progressFill" style="width:13%"></i></div>
-      <div class="q-card">
-        <span class="q-axis" id="qAxisTag">실손보험</span>
-        <h2 class="q-title" id="qTitle"></h2>
-        <div class="opts" id="qOptions"></div>
-        <p class="q-hint">정답은 없습니다. 지금 내 보험에 가장 가까운 쪽을 탭해 주세요.</p>
-      </div>
-      <div class="quiz-foot">
-        <button type="button" class="link-btn hidden" id="prevQBtn">← 이전 질문</button>
-        <button type="button" class="link-btn" id="quitBtn">처음으로</button>
-      </div>
-    </section>
-
-    <!-- ============ RESULT ============ -->
-    <section id="viewResult" class="hidden">
-      <div class="res-hero">
-        <div class="res-code" id="resCode">REPORT 09 · MY INSURANCE SCORE</div>
-        <div class="res-name" id="resName">든든 안심형</div>
-        <p class="res-tag" id="resTag"></p>
-        <div class="gauge-wrap">
-          <div class="gauge" id="gauge"><i><b id="gaugeNum">72</b><small>보험 점수</small></i></div>
-          <div class="gauge-info">
-            <div class="k">MY INSURANCE SCORE</div>
-            <div class="v" id="gaugeTitle">보험 점수 72점</div>
-            <div class="s" id="gaugeSub">한두 칸만 메우면 가족의 보장판이 완성되는 상태예요.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="share-first" id="shareFirst">
-        <span class="share-first-badge">🎉 1분 점검 완료</span>
-        <h4 class="share-first-title">내 보험 점수 카드 공유하기</h4>
-        <p class="share-first-desc">이메일을 남기지 않아도 내 점수와 유형을 카드로 만들어 바로 보낼 수 있어요.</p>
-        <div class="share-actions">
-          <button type="button" class="btn btn-primary" id="topShareCardBtn">🖼️ 내 점수 카드 만들기 · 공유</button>
-          <button type="button" class="btn btn-ghost" id="topShareLinkBtn">🔗 테스트 링크 복사</button>
-        </div>
-        <div class="share-first-preview hidden" id="topShareCardWrap">
-          <img id="topShareCardPreview" alt="내 보험 점수 결과 카드">
-          <a id="topShareCardSave" class="btn btn-ghost" download style="margin-top:10px;display:block">⬇️ 이미지로 저장하기</a>
-          <p class="share-first-hint">이미지를 길게 눌러 저장해도 돼요.</p>
-        </div>
-      </div>
-
-      <div class="mini-scores" id="miniScores"></div>
-
-      <div id="weakBlock">
-        <div class="sec-title">먼저 점검할 곳 2가지 <em>CHECK FIRST</em></div>
-        <div id="weakCards"></div>
-      </div>
-
-      <div class="sec-title">이 점수의 해석 <em>TYPE NOTE</em></div>
-      <div class="sr-grid">
-        <div class="sr good"><h5>💪 지금 잘하고 있는 것</h5><ul id="resStrengths"></ul></div>
-        <div class="sr risk"><h5>⚠️ 놓치기 쉬운 부분</h5><ul id="resRisks"></ul></div>
-      </div>
-
-      <div class="sec-title">오늘의 처방 <em>ONE POINT</em></div>
-      <div class="insight warm" id="adviceBox">
-        <span class="tag">한 가지만 바꾼다면</span>
-        <h5 id="adviceTitle">한 가지만 바꾸면 달라집니다</h5>
-        <p id="adviceText"></p>
-      </div>
-      <div id="resInsights"></div>
-
-      <div class="sec-title">무료 체크리스트 받기 <em>FREE PDF</em></div>
-      <div class="db-block" id="dbBlock">
-        <div class="pdf-panel locked" id="pdfPanel">
-          <span class="pdf-badge" id="pdfPanelBadge">🎁 이메일 1칸으로 즉시 받기</span>
-          <p class="pdf-title" id="pdfPanelTitle">5분 건강·자산 점검표 PDF</p>
-          <p class="pdf-desc" id="pdfPanelDesc">이메일과 연령대만 고르면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아져요. 내 보험 점수 결과와 함께 보관해 두세요.</p>
-          <div id="dbEmailForm">
-            <div class="field">
-              <label for="dbEmail">이메일 <span>(필수)</span></label>
-              <input class="input" id="dbEmail" type="email" inputmode="email" maxlength="60" placeholder="example@email.com" autocomplete="email">
-            </div>
-            <div class="field" id="dbAgeField">
-              <label>연령대 <span>(필수 선택)</span></label>
-              <div class="pills" id="dbAgePills">
-                <button type="button" class="pill" data-age="20대">20대</button>
-                <button type="button" class="pill" data-age="30대">30대</button>
-                <button type="button" class="pill" data-age="40대">40대</button>
-                <button type="button" class="pill" data-age="50대">50대</button>
-                <button type="button" class="pill" data-age="60대 이상">60대 이상</button>
+          <div class="sum-grid">
+            <div class="dial-box">
+              <div class="dial-wrap">
+                <svg class="dial-svg" viewBox="0 0 520 308" role="img" aria-labelledby="gaugeAria">
+                  <title id="gaugeAria">핵심 6축 보장 점수 계기판</title>
+                  <path class="g-track" d="M 100 255 A 160 160 0 0 1 420 255"/>
+                  <path class="g-gap" d="M 100 255 A 160 160 0 0 1 207.6 103.8"/>
+                  <path class="g-part" d="M 213.4 101.9 A 160 160 0 0 1 371.0 139.7"/>
+                  <path class="g-ok" d="M 375.3 144.0 A 160 160 0 0 1 420 255"/>
+                  <circle class="g-cap-gap" cx="100" cy="255" r="20"/>
+                  <circle class="g-cap-ok" cx="420" cy="255" r="20"/>
+                  <g id="gaugeMark" class="g-mark" transform="rotate(-90 260 255)">
+                    <path class="g-mark-arrow" d="M 249 52 L 271 52 L 260 72 Z"/>
+                    <circle class="g-mark-ring" cx="260" cy="95" r="15"/>
+                    <circle class="g-mark-core" cx="260" cy="95" r="7.5"/>
+                  </g>
+                </svg>
+                <div class="dial-num" aria-hidden="true">
+                  <div class="dn"><b id="gaugeScore">0</b><span>점</span></div>
+                  <div class="dial-badge st-part" id="gaugeBadge">보통</div>
+                </div>
+              </div>
+              <div class="dial-scale" aria-hidden="true">
+                <span class="s0">0<small>부족</small></span>
+                <span class="s40">40<small>보통</small></span>
+                <span class="s75">75<small>충분</small></span>
+                <span class="s100">100</span>
               </div>
             </div>
-            <label class="consent" for="dbConsent">
-              <input type="checkbox" id="dbConsent">
-              <span><b>[필수]</b> 체크리스트 PDF 발송을 위한 이메일·진단 결과 수집·이용에 동의합니다.</span>
-            </label>
-            <p class="form-err hidden" id="dbEmailErr"></p>
-            <button type="button" class="btn btn-primary" id="dbEmailSubmit">체크리스트 PDF 즉시 받기</button>
-            <p class="db-hint">제출하면 PDF가 바로 다운로드되고, 아래에 다시 받기 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
-          </div>
-          <div class="pdf-actions hidden" id="pdfActions">
-            <a class="btn btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📥 체크리스트 PDF 바로 열기 / 다시 받기</a>
-            <a class="btn btn-ghost" id="pdfSaveBtn" href="#" download>⬇️ PDF 저장</a>
-          </div>
-          <details class="db-privacy">
-            <summary>개인정보 수집·이용 안내</summary>
-            <ul>
-              <li>수집·이용 목적: 진단 결과 리포트 제공, 체크리스트 PDF 제공, 1:1 무료 리포트 추첨 안내</li>
-              <li>수집 항목: [필수] 이메일, 진단 결과 / [선택] 연락처</li>
-              <li>보유·이용 기간: 수집일로부터 1년 (철회 요청 시 즉시 파기)</li>
-              <li>제3자 제공 없음 · 동의를 거부할 권리가 있으며, 거부해도 결과는 볼 수 있습니다.</li>
-            </ul>
-          </details>
-          <p class="pdf-note">선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.</p>
-        </div>
-
-        <div class="vip-panel" id="vipPanel">
-          <span class="vip-badge">👑 추첨 · 선택 입력</span>
-          <h4 class="vip-title">VIP 및 기업 컨설팅 전문가 1:1 무료 상담</h4>
-          <p class="vip-desc">연락처를 남기면 매주 추첨으로 <strong>건강 및 자산관리 전문가의 1:1 맞춤 점검</strong>을 받을 수 있어요. 남기지 않아도 결과와 체크리스트는 그대로 이용됩니다.</p>
-          <div id="vipForm">
-            <div class="field">
-              <label for="dbPhone">연락처 <span>(선택)</span></label>
-              <input class="input" id="dbPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+            <div class="dial-side">
+              <div class="gold-pill">총 <span id="sumCount">0</span>건</div>
+              <div class="side-cap">핵심 6축 현황</div>
+              <div class="side-rows">
+                <div class="side-row ok"><i aria-hidden="true"></i><span>충분</span><b id="sumOk">0</b></div>
+                <div class="side-row part"><i aria-hidden="true"></i><span>보통</span><b id="sumPart">0</b></div>
+                <div class="side-row gap"><i aria-hidden="true"></i><span>부족</span><b id="sumGap">0</b></div>
+              </div>
+              <div class="side-note"><span>생활·확장 6축</span><span><b id="sumExt">0 / 6</b> 채움</span></div>
             </div>
-            <label class="consent" for="vipConsent">
-              <input type="checkbox" id="vipConsent">
-              <span><b>[필수]</b> 추첨 응모를 위한 연락처 수집·이용에 동의합니다.</span>
-            </label>
-            <p class="form-err hidden" id="vipErr"></p>
-            <button type="button" class="btn btn-ghost" id="dbVipSubmit">연락처 남기고 무료 추첨 응모</button>
-            <p class="db-hint">당첨 안내 외에는 연락하지 않습니다.</p>
           </div>
-          <p class="vip-done hidden" id="vipDone">✅ 응모 완료! 추첨 결과는 남긴 연락처로만 안내드립니다.</p>
-        </div>
-      </div>
+          <div class="sum-bottom">
+            <div class="sum-cell">
+              <div class="cl">나의 한달 보험료</div>
+              <div class="cv"><b id="sumPremium">0</b><small>원</small></div>
+              <div class="csub" id="sumPremiumSub"></div>
+              <div class="csub" id="sumPremiumCats"></div>
+            </div>
+            <div class="sum-cell">
+              <div class="cl">통합 지수</div>
+              <div class="cv"><b class="idx" id="sumCombined">0</b><small>점</small></div>
+              <div class="csub" id="sumCombinedSub"></div>
+            </div>
+          </div>
+          <div class="empty-cta" id="emptyCta" hidden>
+            <p class="empty-title">아직 정리한 보험이 없어요</p>
+            <p class="empty-desc">가진 보험을 등록하면 이 계기판이 바로 채워져요. 증권을 보면서 ‘보험 추가’로 직접 정리해 보세요.</p>
+            <div class="empty-acts">
+              <button type="button" class="btn btn-soft" data-act="open-import">증권정보 가져오기</button>
+              <button type="button" class="btn btn-primary" data-act="open-add">＋ 보험 추가</button>
+            </div>
+          </div>
+        </section>
 
-      <div class="openchat">
-        <div class="k">1:1 OPEN CHAT</div>
-        <h4>VIP 및 기업 컨설팅 전문가<br>1:1 무료 상담</h4>
-        <p>내 보험 점수와 부족한 영역 해석이 궁금하다면 결과 화면을 보면서 바로 물어보세요.</p>
-        <a class="btn" href="https://open.kakao.com/o/sJfAve1i" target="_blank" rel="noopener noreferrer">💬 카카오 오픈채팅으로 상담하기</a>
-        <p class="tiny">카카오톡 앱에서 열려요 · 영업·권유 전화 없음</p>
-      </div>
+        <section class="card sig-card" aria-labelledby="sigTitle">
+          <div class="card-head-row">
+            <h2 class="card-title" id="sigTitle">핵심 6축 신호등</h2>
+            <span class="card-meta">가입 건수 기준 · 0건 부족 · 1건 보통 · 2건 이상 충분</span>
+          </div>
+          <div class="sig-grid" id="sigGrid"></div>
+          <div class="sig-note">
+            <span class="note-strip"><b>점수 읽는 법</b> — 가입 건수 기준 참고값(0건 12점 · 1건 60점 · 2건 이상 100점)으로 핵심 6축을 평균해요. 실제 보장은 증권·약관으로 확인하세요.</span>
+            <button type="button" class="text-btn go" id="boardGo" hidden><span id="boardGoText">부족한 보장 채우기 보기</span> ›</button>
+          </div>
+        </section>
 
-      <div class="share-panel">
-        <h4>결과 공유하기</h4>
-        <p>내 보험 점수를 카톡·단톡방에 공유해 보세요. 카톡에는 이미지와 링크를 따로 보내면 깔끔합니다.</p>
-        <div class="share-actions">
-          <button type="button" class="btn btn-primary" id="shareCardImgBtn">🖼️ 내 점수 카드 저장·공유</button>
-          <button type="button" class="btn btn-gold" id="shareResultLinkBtn">🔗 내 결과 링크 보내기</button>
-          <button type="button" class="btn btn-ghost" id="shareTestLinkBtn">💬 테스트 링크 보내기</button>
-        </div>
-        <div class="copybox hidden" id="shareBoxWrap">
-          <textarea id="shareBoxText" rows="3" readonly></textarea>
-        </div>
-        <div class="hidden" id="shareCardWrap" style="margin-top:12px">
-          <img id="shareCardPreview" alt="내 보험 점수 결과 카드" style="width:100%;border-radius:14px;border:1px solid var(--line);display:block">
-          <a id="downloadCardLink" class="btn btn-ghost" download style="margin-top:8px;display:block">⬇️ 이미지로 저장하기</a>
-        </div>
-      </div>
+        <section class="card spend-card" aria-labelledby="spendTitle">
+          <div class="card-head-row">
+            <h2 class="card-title" id="spendTitle">보험료는 어디에 쓰나</h2>
+            <span class="card-meta" id="spendMeta">생명 · 건강 · 손해 3분류</span>
+          </div>
+          <div class="spend-rows" id="spendRows"></div>
+          <div class="spend-bar" id="spendBar" aria-hidden="true" hidden></div>
+          <div class="spend-labels" id="spendLabels" aria-hidden="true" hidden></div>
+          <p class="mini-note" id="spendEmpty" hidden>보험을 등록하면 생명·건강·손해 보험료가 어디에 쓰이는지 비율로 보여드려요.</p>
+        </section>
 
-      <div class="trust" style="margin-top:16px">
-        <b>ℹ️ 안내 (금융소비자보호법 준수)</b>
-        <p>본 테스트는 <strong>자가 점검용 정보</strong>이며 특정 보험·금융 상품의 권유·광고가 아닙니다. 점수와 유형은 입력한 답을 기준으로 한 참고 지표이고, 실제 보장 내용·보험금·보험료는 가입한 약관과 계약 조건에 따라 달라집니다.</p>
-      </div>
+        <section class="policy-sec" id="policySec" aria-labelledby="policySecTitle">
+          <div class="sec-title-row">
+            <h2 class="sec-title" id="policySecTitle">내 보험 목록</h2>
+            <span class="count-text" id="policyCount"></span>
+          </div>
+          <div class="chips scroll" id="filterChips" role="group" aria-label="보험 분류 필터">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" class="chip" data-filter="life" aria-pressed="false">생명</button>
+            <button type="button" class="chip" data-filter="health" aria-pressed="false">건강</button>
+            <button type="button" class="chip" data-filter="damage" aria-pressed="false">손해</button>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" id="importBtn">⬆ 증권정보 가져오기</button>
+            <button type="button" class="btn btn-ghost" id="addBtn">＋ 보험 추가</button>
+          </div>
+          <div id="sampleTop"></div>
+          <div id="policyList"></div>
+        </section>
 
-      <div class="res-foot">
-        <button type="button" class="btn btn-ghost" id="restartBtn">다시 점검하기</button>
-        <button type="button" class="btn btn-ghost" id="topBtn">맨 위로</button>
+        <section class="card share-card" id="sharePanel" aria-labelledby="shareTitle">
+          <span class="share-badge">🖼️ 결과 공유 카드</span>
+          <h2 class="share-title" id="shareTitle">내 보험 점수 카드 공유하기</h2>
+          <p class="share-desc">이메일을 남기지 않아도 내 보험 점수와 12개 보장 축 현황을 카드로 만들어 바로 보낼 수 있어요.</p>
+          <div class="share-actions">
+            <button type="button" class="btn btn-primary" id="shareCardBtn">🖼️ 내 점수 카드 만들기 · 공유</button>
+            <button type="button" class="btn btn-gold" id="shareResultLinkBtn">🔗 내 결과 링크 보내기</button>
+            <button type="button" class="btn btn-ghost" id="shareTestLinkBtn">💬 테스트 링크 보내기</button>
+          </div>
+          <div class="copybox hidden" id="shareBoxWrap">
+            <textarea id="shareBoxText" rows="3" readonly></textarea>
+          </div>
+          <div class="hidden" id="shareCardWrap" style="margin-top:12px">
+            <img id="shareCardPreview" alt="내 보험 점수 결과 카드" style="width:100%;border-radius:14px;border:1px solid var(--line);display:block">
+            <a id="downloadCardLink" class="btn btn-ghost" download style="margin-top:8px;display:block">⬇️ 이미지로 저장하기</a>
+            <p class="share-hint">이미지를 길게 눌러 저장해도 돼요.</p>
+          </div>
+        </section>
+
+        <!-- 무료 체크리스트 PDF -->
+        <div class="sec-title">무료 체크리스트 받기 <em>FREE PDF</em></div>
+        <div class="db-block" id="dbBlock">
+          <div class="pdf-panel locked" id="pdfPanel">
+            <span class="pdf-badge" id="pdfPanelBadge">🎁 이메일 1칸으로 즉시 받기</span>
+            <p class="pdf-title" id="pdfPanelTitle">5분 건강·자산 점검표 PDF</p>
+            <p class="pdf-desc" id="pdfPanelDesc">이메일과 연령대만 고르면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아져요. 내 보험 점수 결과와 함께 보관해 두세요.</p>
+            <div id="dbEmailForm">
+              <div class="field">
+                <label for="dbEmail">이메일 <span>(필수)</span></label>
+                <input class="input" id="dbEmail" type="email" inputmode="email" maxlength="60" placeholder="example@email.com" autocomplete="email">
+              </div>
+              <div class="field" id="dbAgeField">
+                <label>연령대 <span>(필수 선택)</span></label>
+                <div class="pills" id="dbAgePills">
+                  <button type="button" class="pill" data-age="20대">20대</button>
+                  <button type="button" class="pill" data-age="30대">30대</button>
+                  <button type="button" class="pill" data-age="40대">40대</button>
+                  <button type="button" class="pill" data-age="50대">50대</button>
+                  <button type="button" class="pill" data-age="60대 이상">60대 이상</button>
+                </div>
+              </div>
+              <label class="consent" for="dbConsent">
+                <input type="checkbox" id="dbConsent">
+                <span><b>[필수]</b> 체크리스트 PDF 발송을 위한 이메일·진단 결과 수집·이용에 동의합니다.</span>
+              </label>
+              <p class="form-err hidden" id="dbEmailErr"></p>
+              <button type="button" class="btn btn-primary" id="dbEmailSubmit">체크리스트 PDF 즉시 받기</button>
+              <p class="db-hint">제출하면 PDF가 바로 다운로드되고, 아래에 다시 받기 버튼도 생겨요. 영업·권유 전화는 하지 않습니다.</p>
+            </div>
+            <div class="pdf-actions hidden" id="pdfActions">
+              <a class="btn btn-primary" id="pdfOpenBtn" href="#" target="_blank" rel="noopener">📥 체크리스트 PDF 바로 열기 / 다시 받기</a>
+              <a class="btn btn-ghost" id="pdfSaveBtn" href="#" download>⬇️ PDF 저장</a>
+            </div>
+            <details class="db-privacy">
+              <summary>개인정보 수집·이용 안내</summary>
+              <ul>
+                <li>수집·이용 목적: 진단 결과 리포트 제공, 체크리스트 PDF 제공, 1:1 무료 리포트 추첨 안내</li>
+                <li>수집 항목: [필수] 이메일, 진단 결과 / [선택] 연락처</li>
+                <li>보유·이용 기간: 수집일로부터 1년 (철회 요청 시 즉시 파기)</li>
+                <li>제3자 제공 없음 · 동의를 거부할 권리가 있으며, 거부해도 결과는 볼 수 있습니다.</li>
+              </ul>
+            </details>
+            <p class="pdf-note">선택 입력이에요. 남기지 않아도 위 결과와 해설은 그대로 볼 수 있습니다.</p>
+          </div>
+
+          <div class="vip-panel" id="vipPanel">
+            <span class="vip-badge">👑 추첨 · 선택 입력</span>
+            <h4 class="vip-title">VIP 및 기업 컨설팅 전문가 1:1 무료 상담</h4>
+            <p class="vip-desc">연락처를 남기면 매주 추첨으로 <strong>건강 및 자산관리 전문가의 1:1 맞춤 점검</strong>을 받을 수 있어요. 남기지 않아도 결과와 체크리스트는 그대로 이용됩니다.</p>
+            <div id="vipForm">
+              <div class="field">
+                <label for="dbPhone">연락처 <span>(선택)</span></label>
+                <input class="input" id="dbPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+              </div>
+              <label class="consent" for="vipConsent">
+                <input type="checkbox" id="vipConsent">
+                <span><b>[필수]</b> 추첨 응모를 위한 연락처 수집·이용에 동의합니다.</span>
+              </label>
+              <p class="form-err hidden" id="vipErr"></p>
+              <button type="button" class="btn btn-ghost" id="dbVipSubmit">연락처 남기고 무료 추첨 응모</button>
+              <p class="db-hint">당첨 안내 외에는 연락하지 않습니다.</p>
+            </div>
+            <p class="vip-done hidden" id="vipDone">✅ 응모 완료! 추첨 결과는 남긴 연락처로만 안내드립니다.</p>
+          </div>
+        </div>
+
+        <div class="openchat">
+          <div class="k">1:1 OPEN CHAT</div>
+          <h4>VIP 및 기업 컨설팅 전문가<br>1:1 무료 상담</h4>
+          <p>내 보험 점수와 부족한 보장 축이 궁금하다면 결과 화면을 보면서 바로 물어보세요.</p>
+          <a class="btn" href="https://open.kakao.com/o/sJfAve1i" target="_blank" rel="noopener noreferrer">💬 카카오 오픈채팅으로 상담하기</a>
+          <p class="tiny">카카오톡 앱에서 열려요 · 영업·권유 전화 없음</p>
+        </div>
+
+        <div class="trust" style="margin-top:14px">
+          <b>ℹ️ 안내 (금융소비자보호법 준수)</b>
+          <p>본 테스트는 <strong>자가 점검용 정보</strong>이며 특정 보험·금융 상품의 권유·광고가 아닙니다. 점수와 시뮬레이션은 입력한 보험 목록·기본 정보를 기준으로 한 참고 지표이고, 실제 보장 내용·보험금·보험료는 가입한 약관과 계약 조건에 따라 달라집니다.</p>
+        </div>
       </div>
     </section>
+
+    <!-- ============ 02 보장 점검 ============ -->
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+      <div class="stack">
+
+        <section class="card cat-status-card" aria-labelledby="catStatusTitle">
+          <div class="card-head-row">
+            <h2 class="card-title" id="catStatusTitle">생명·건강·손해 점검</h2>
+            <span class="count-text" id="catStatusSummary"></span>
+          </div>
+          <div class="cat-status-grid" id="catStatus"></div>
+          <p class="mini-note">3분류별 가입 건수 기준(0건 부족 · 1건 보통 · 2건 이상 충분) 상태예요.</p>
+        </section>
+
+        <section class="card prof-card" aria-labelledby="profileTitle">
+          <div class="card-head-row">
+            <h2 class="card-title" id="profileTitle">기본 정보</h2>
+            <span class="count-text">맞춤 권장 보장 계산에 쓰여요</span>
+          </div>
+          <div class="grid2" style="margin-bottom:12px">
+            <label class="field" for="prBirth" style="margin-bottom:0">
+              <span class="flabel">출생년도 <span class="flabel-sub" id="ageText"></span></span>
+              <span class="in-wrap"><input id="prBirth" type="text" inputmode="numeric" maxlength="4" placeholder="예: 1990" autocomplete="off"><span class="unit">년생</span></span>
+            </label>
+            <div class="field" style="margin-bottom:0">
+              <span class="flabel" id="genderLabel">성별</span>
+              <div class="seg" role="group" aria-labelledby="genderLabel" data-pseg="gender">
+                <button type="button" data-pval="남성" aria-pressed="false">남성</button>
+                <button type="button" data-pval="여성" aria-pressed="false">여성</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid2" style="margin-bottom:12px">
+            <label class="field" for="prHeight" style="margin-bottom:0">
+              <span class="flabel">키</span>
+              <span class="in-wrap"><input id="prHeight" type="text" inputmode="numeric" maxlength="3" placeholder="예: 172" autocomplete="off"><span class="unit">cm</span></span>
+            </label>
+            <label class="field" for="prWeight" style="margin-bottom:0">
+              <span class="flabel">몸무게</span>
+              <span class="in-wrap"><input id="prWeight" type="text" inputmode="numeric" maxlength="3" placeholder="예: 70" autocomplete="off"><span class="unit">kg</span></span>
+            </label>
+          </div>
+          <div class="bmi-block" id="bmiBlock">
+            <div class="bmi-head">
+              <span class="bmi-label">BMI 참고치</span>
+              <span class="bmi-value" id="bmiValue">키와 몸무게를 입력해 주세요</span>
+            </div>
+            <div class="bmi-gauge" aria-hidden="true"><i class="bmi-fill" id="bmiFill"></i><i class="bmi-pin" id="bmiPin"></i></div>
+            <div class="bmi-scale" aria-hidden="true"><span>18.5</span><span>23</span><span>25</span><span>35</span></div>
+            <p class="mini-note">BMI는 키와 몸무게로 계산하는 참고 지표이며 의학적 진단이 아니에요.</p>
+          </div>
+          <div class="field">
+            <span class="flabel" id="householdLabel">가구 형태</span>
+            <div class="pick-grid" role="group" aria-labelledby="householdLabel" data-pseg="household">
+              <button type="button" class="chip" data-pval="1인가구" aria-pressed="false">1인가구</button>
+              <button type="button" class="chip" data-pval="기혼" aria-pressed="false">기혼</button>
+              <button type="button" class="chip" data-pval="자녀 있음" aria-pressed="false">자녀 있음</button>
+              <button type="button" class="chip" data-pval="부모 부양" aria-pressed="false">부모 부양</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="flabel" id="jobLabel">직업</span>
+            <div class="seg" role="group" aria-labelledby="jobLabel" data-pseg="job">
+              <button type="button" data-pval="직장인" aria-pressed="false">직장인</button>
+              <button type="button" data-pval="프리랜서·자영업" aria-pressed="false">프리랜서·자영업</button>
+            </div>
+          </div>
+          <label class="field" for="prIncome" style="margin-bottom:4px">
+            <span class="flabel">월 소득</span>
+            <span class="in-wrap"><input id="prIncome" type="text" inputmode="numeric" maxlength="5" placeholder="예: 350" autocomplete="off"><span class="unit">만원</span></span>
+          </label>
+          <p class="mini-note">입력한 내용은 이 브라우저에만 저장되고, 자가 점검 참고용으로만 써요. 이름·연락처는 묻지 않습니다.</p>
+        </section>
+
+        <section class="card rec-card" aria-labelledby="recTitle">
+          <div class="card-head-row">
+            <h2 class="card-title" id="recTitle">내 조건 맞춤 권장 보장</h2>
+            <span class="count-text" id="recSummary"></span>
+          </div>
+          <p class="lead" id="recIntro"></p>
+          <div class="rec-list" id="recList"></div>
+          <div class="rec-ext" id="recExtList"></div>
+          <div class="rec-extra" id="recExtra"></div>
+          <p class="mini-note">가입 건수 기준 참고이며 의학적 진단이 아니에요. 특정 보험사·상품은 추천하지 않아요.</p>
+        </section>
+
+        <section class="card axes-card" aria-labelledby="axesTitle">
+          <div class="card-head-row">
+            <h2 class="card-title" id="axesTitle">보장 축 12개 점검</h2>
+            <span class="count-text" id="axesSummary"></span>
+          </div>
+          <div class="axes-sub">핵심 보장 축 6</div>
+          <div class="axes-grid" id="axesGrid"></div>
+          <div class="axes-sub" style="margin-top:12px">생활·확장 보장 축 6</div>
+          <div class="axes-grid" id="axesGridExt"></div>
+          <p class="mini-note">가입 건수 기준 참고 — 0건 부족 · 1건 보통 · 2건 이상 충분으로 표시해요. 축 이름 아래 태그는 내 조건에 맞춘 권장 우선순위예요. 실제 보장 여부·지급 조건은 약관과 보험사 심사에 따라 달라요.</p>
+        </section>
+
+        <section class="card ratio-card" aria-labelledby="ratioTitle">
+          <h2 class="card-title" id="ratioTitle" style="margin-bottom:8px">월 소득 대비 보험료 비중</h2>
+          <div id="ratioBody"></div>
+          <p class="mini-note">일반적 참고 기준이며 개인 상황별 상이해요. 적정 비중은 소득·가족 구성·보장 내용에 따라 달라요.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ 03 필요 보장 ============ -->
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div class="stack">
+        <section class="note-card">
+          <b>ℹ️ 안내</b>
+          <p>특정 보험사·상품을 추천하지 않아요. 1탭에 정리한 보장과 2탭 기본 정보를 바탕으로, 비어 있는 보장 축을 채웠을 때의 예상 점수만 시뮬레이션해요. 실제 보장 여부·지급 조건은 약관과 보험사 심사에 따라 달라요.</p>
+        </section>
+
+        <section class="card sim-card" aria-labelledby="simTitle">
+          <div class="card-head-row">
+            <h2 class="card-title" id="simTitle">보장 점수 시뮬레이터</h2>
+            <span class="count-text">실제 보험 목록은 그대로</span>
+          </div>
+          <div id="simCompare"></div>
+          <div id="simAxes"></div>
+          <p class="sim-formula">계산식: 핵심 6축 점수 = 핵심 6축 평균(0건 12 · 1건 60 · 2건 이상 100) · 확장 6축 점수 = 확장 6축 평균 · 확장 준비도 = 1건 이상 채운 확장 축 수 · 통합 지수 = 핵심 70% + 확장 30%</p>
+        </section>
+
+        <section class="card sim-pick-card" aria-labelledby="simPickTitle">
+          <div class="card-head-row">
+            <h2 class="card-title" id="simPickTitle">채워 볼 보장 축</h2>
+            <span class="count-text" id="simPickCount"></span>
+          </div>
+          <div id="simChips" role="group" aria-label="채워 볼 보장 축 선택"></div>
+          <div class="sim-chip-foot">
+            <span class="mini-note">우선순위 높은 축부터 보여드려요 · 탭해서 담기/빼기</span>
+            <button type="button" class="text-btn" id="simReset" hidden>↺ 선택 초기화</button>
+          </div>
+          <div id="simSelected"></div>
+        </section>
+
+        <section class="card consult-foot" aria-label="전문가 상담">
+          <p class="consult-title">더 궁금한 점은 전문가 상담으로</p>
+          <p class="consult-sub">익명 질문 가능 · 영업·권유 전화는 하지 않습니다</p>
+          <a class="btn kakao" href="https://open.kakao.com/o/sJfAve1i" target="_blank" rel="noopener noreferrer">💬 1:1 오픈채팅 무료상담</a>
+          <p class="contact-note">자가 점검 결과는 참고용이에요. 특정 보험사·상품을 권유하지 않아요.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ 04 유익 정보 ============ -->
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <div class="stack">
+        <div class="card tip-top">
+          <p class="tip-updated">📅 <span id="tipsUpdatedText">최근 업데이트: 2026-12-26 · 정기 자동 갱신</span></p>
+          <div class="read-wrap">
+            <span class="read-text" id="readCount">읽은 카드 0 / 8</span>
+            <div class="read-bar" aria-hidden="true"><i id="readFill"></i></div>
+          </div>
+          <div class="search-wrap">
+            <input id="tipSearch" type="search" placeholder="보험 상식 검색 (예: 실손, 간병, 해지)" aria-label="보험 상식 검색" autocomplete="off">
+            <button type="button" class="search-clear" id="tipClear" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <div class="chips scroll" id="tipCats" role="group" aria-label="카드 분류"></div>
+        </div>
+        <div class="tip-list" id="tipList"></div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
     <b>건강 및 자산관리 연구소 · HEALTH &amp; ASSET LAB</b><br>
-    본 테스트는 자가 점검용 정보이며 특정 보험·금융 상품의 권유가 아닙니다.<br>
+    자가 점검 및 정보 제공용 · 의학적 진단 및 실제 보장·지급과 무관 · 특정 상품 권유 아님<br>
     © 2026 HEALTH &amp; ASSET LAB
   </footer>
 </div>
+
+<!-- 보험 추가/수정 시트 -->
+<div class="sheet-layer" id="sheetLayer" hidden>
+  <div class="scrim" id="sheetScrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">보험 추가</h2>
+      <button type="button" class="icon-btn" id="sheetClose" aria-label="닫기">✕</button>
+    </div>
+    <form id="policyForm" novalidate>
+      <div class="field">
+        <span class="flabel" id="fmCatLabel">보험 분류</span>
+        <div class="seg" role="group" aria-labelledby="fmCatLabel" data-seg="category">
+          <button type="button" data-val="life" aria-pressed="false">생명보험</button>
+          <button type="button" data-val="health" aria-pressed="false">건강보험</button>
+          <button type="button" data-val="damage" aria-pressed="false">손해보험</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel" id="fmCoLabel">보험사 구분</span>
+        <div class="seg" role="group" aria-labelledby="fmCoLabel" data-seg="companyType">
+          <button type="button" data-val="life" aria-pressed="false">생보사</button>
+          <button type="button" data-val="nonlife" aria-pressed="false">손보사</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <label class="field" for="fmCompany" style="margin-bottom:12px">
+          <span class="flabel">보험사명</span>
+          <span class="in-wrap"><input id="fmCompany" type="text" placeholder="보험사명" autocomplete="off"></span>
+        </label>
+        <label class="field" for="fmPremium" style="margin-bottom:12px">
+          <span class="flabel">월 보험료</span>
+          <span class="in-wrap"><input id="fmPremium" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">원</span></span>
+        </label>
+      </div>
+      <label class="field" for="fmName">
+        <span class="flabel">상품명 · 메모</span>
+        <span class="in-wrap"><input id="fmName" type="text" placeholder="예: 종신보험, 4세대 실손" autocomplete="off"></span>
+      </label>
+      <label class="field" for="fmPayment">
+        <span class="flabel">납입 / 만기 메모</span>
+        <span class="in-wrap"><input id="fmPayment" type="text" placeholder="예: 20년납 / 종신" autocomplete="off"></span>
+      </label>
+      <div class="field">
+        <span class="flabel" id="fmRenewLabel">갱신 유형</span>
+        <div class="seg" role="group" aria-labelledby="fmRenewLabel" data-seg="renewal">
+          <button type="button" data-val="renew" aria-pressed="false">갱신형</button>
+          <button type="button" data-val="nonrenew" aria-pressed="false">비갱신형</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel" id="fmCoversLabel">보장 축 <span class="flabel-sub">복수 선택</span></span>
+        <div class="picks-group">
+          <div class="picks-label" id="pfCoversCoreLabel">핵심 축</div>
+          <div class="picks" id="pfCovers" role="group" aria-labelledby="pfCoversCoreLabel"></div>
+        </div>
+        <div class="picks-group">
+          <div class="picks-label" id="pfCoversExtLabel">확장 축</div>
+          <div class="picks" id="pfCoversExt" role="group" aria-labelledby="pfCoversExtLabel"></div>
+        </div>
+      </div>
+      <p class="form-err" id="formErr" role="alert" hidden></p>
+      <div class="sheet-actions">
+        <button type="submit" class="btn btn-primary" id="saveBtn">저장</button>
+        <button type="button" class="btn danger" id="deleteBtn" hidden>🗑 이 보험 삭제</button>
+      </div>
+      <div class="confirm-box" id="delConfirm" hidden>
+        <p>이 보험을 삭제할까요? 되돌릴 수 없어요.</p>
+        <div class="confirm-acts">
+          <button type="button" class="btn btn-soft" id="delCancel">취소</button>
+          <button type="button" class="btn btn-primary" id="delYes">삭제</button>
+        </div>
+      </div>
+      <p class="sample-note" id="sampleNote" hidden>예시로 채워 둔 항목이에요. 실제 내 보험으로 저장하면 '예시' 표시가 사라져요.</p>
+    </form>
+  </div>
+</div>
+
+<!-- 증권정보 가져오기 시트 -->
+<div class="sheet-layer" id="importLayer" hidden>
+  <div class="scrim" id="importScrim"></div>
+  <div class="sheet" id="importSheet" role="dialog" aria-modal="true" aria-labelledby="importTitle" tabindex="-1">
+    <div class="sheet-head">
+      <h2 id="importTitle">증권정보 가져오기</h2>
+      <button type="button" class="icon-btn" id="importClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="src-list">
+      <button type="button" class="src-row" data-src="mail">
+        <span class="sic" aria-hidden="true">✉️</span>
+        <span class="src-main"><span class="src-title">메일에서 증권 찾기</span><span class="src-sub">보험사 안내 메일의 보장·보험료 확인</span></span>
+        <span class="src-chev" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="src-row" data-src="find">
+        <span class="sic" aria-hidden="true">🔍</span>
+        <span class="src-main"><span class="src-title">내보험다보여 · 내보험찾아줌 조회</span><span class="src-sub">본인인증 후 전체 가입 내역 확인</span></span>
+        <span class="src-chev" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="src-row" data-src="paper">
+        <span class="sic" aria-hidden="true">🖼️</span>
+        <span class="src-main"><span class="src-title">증권 사진 · PDF</span><span class="src-sub">증권의 보장 축·월 보험료를 보고 직접 입력</span></span>
+        <span class="src-chev" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <p class="src-note">웹에서는 자동 불러오기 대신, 증권·내보험다보여 내역을 보면서 <b>‘보험 추가’</b>로 직접 정리해 주세요. 입력한 내용은 이 브라우저에만 저장돼요.</p>
+  </div>
+</div>
+
 <iframe name="gformSink" title="응답 전송" style="position:absolute;width:0;height:0;border:0;opacity:0" aria-hidden="true"></iframe>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -290,13 +1075,14 @@
   var CHECKLIST_PDF = '/assets/health-asset-checklist.pdf';
   var CHECKLIST_PDF_NAME = 'health-asset-checklist.pdf';
 
+  /* ---------- ?ch= 채널 추적 (허브와 동일) ---------- */
   var CH_KEY = 'hal_ch';
   var CH = (function(){
     try{
       var q = (new URLSearchParams(window.location.search).get('ch') || '').trim().toLowerCase();
       if (q) sessionStorage.setItem(CH_KEY, q.slice(0, 12));
       return sessionStorage.getItem(CH_KEY) || '';
-    } catch(e){ return ''; }
+    }catch(e){ return ''; }
   })();
   function withChannel(value){
     var base = (value || '').trim();
@@ -304,7 +1090,7 @@
     return base ? base + ' [ch:' + CH + ']' : '[ch:' + CH + ']';
   }
 
-  // 기존 3탄+ 통합 폼(연령대 필수 선택형)을 그대로 쓴다.
+  /* ---------- 기존 통합 Google Form (그대로) ---------- */
   var DB_AGE_REQUIRED = true;
   var GFORM = {
     base: 'https://docs.google.com/forms/d/e/1FAIpQLSfNWlm-qfRJkH60QzHJPR_ZnFCtpT13KgZwOyXG_97TReBz3w',
@@ -320,269 +1106,1398 @@
     }
   };
 
-  var AXES = [
-    { key:'silson', icon:'🧾', label:'실손보험',   short:'실손' },
-    { key:'diag',   icon:'🩺', label:'진단비',     short:'진단비' },
-    { key:'hosp',   icon:'🏥', label:'수술·입원',  short:'수술·입원' },
-    { key:'family', icon:'👨‍👩‍👧', label:'사망·가족', short:'사망·가족' },
-    { key:'renew',  icon:'🔄', label:'갱신·보험료', short:'갱신·보험료' },
-    { key:'manage', icon:'🗂️', label:'청구·관리',  short:'청구·관리' }
-  ];
+  /* ---------- 원본 미니앱과 동일한 데이터·계산식 ---------- */
+  var CURRENT_YEAR = new Date().getFullYear();
 
-  var CATS = {
-    silson: { label:'실손보험', icon:'🧾', short:'실손',
-      good:'실손 구조를 알고 있어 병원비 청구에서 새는 돈을 막을 수 있어요.',
-      gap:'실손 세대·자기부담금을 모르면 청구할 수 있는데도 놓치기 쉬워요.',
-      advice:'보험사 앱에서 내 실손 세대와 자기부담금을 확인해 두면 청구 때 놓치는 돈을 줄일 수 있어요.' },
-    diag: { label:'진단비 보장', icon:'🩺', short:'진단비',
-      good:'큰 병에 대비한 진단비가 있어 통장이 먼저 무너지지 않아요.',
-      gap:'진단비가 얇으면 입원 첫 달에 통장이 먼저 흔들려요.',
-      advice:'가입한 진단비 특약의 보장 금액과 갱신 여부를 먼저 확인해 보세요. 내 금액을 아는 것이 점검의 시작입니다.' },
-    hosp: { label:'수술·입원 보장', icon:'🏥', short:'수술·입원',
-      good:'수술비·입원일당이 있어 입원 기간의 생활비 부담을 덜 수 있어요.',
-      gap:'수술·입원 보장이 없으면 입원한 날부터 생활비가 그대로 나가요.',
-      advice:'수술비와 입원일당 특약이 있는지 보장내역서 한 장으로 확인해 보세요. 없는 항목은 가족 보장 설계와 함께 점검해 볼 수 있어요.' },
-    family: { label:'사망·가족 보호', icon:'👨‍👩‍👧', short:'사망·가족',
-      good:'가족에게 생길 일까지 대비돼 있어 소득 공백이 생겨도 버틸 수 있어요.',
-      gap:'가족에게 생길 일에 대한 대비가 없으면 소득 공백이 그대로 남아요.',
-      advice:'사망보험금·유족 보장이 있는지, 있다면 금액이 생활비 몇 개월 치인지 계산해 보세요.' },
-    renew: { label:'갱신·보험료', icon:'🔄', short:'갱신·보험료',
-      good:'갱신 구조와 보험료 부담을 파악하고 있어 인상 시점을 미리 대비할 수 있어요.',
-      gap:'갱신형 구조와 보험료 부담을 모르면 재계약 때 보험료가 확 뛰어 당황하기 쉬워요.',
-      advice:'보험 증권에서 갱신형 특약과 다음 갱신 시점을 표시해 두고, 월 보험료가 소득의 10% 안에 있는지 확인해 보세요.' },
-    manage: { label:'청구·관리 습관', icon:'🗂️', short:'청구·관리',
-      good:'청구와 점검을 챙기는 습관이 있어 보험을 제대로 쓰고 있어요.',
-      gap:'청구·점검 습관이 없으면 보험료만 내고 정작 받을 돈은 놓치기 쉬워요.',
-      advice:'한 해 한 번 보장 점검일을 정하고, 병원 다녀온 달에는 청구할 수 있는 진료비가 있는지 확인해 보세요.' }
+  var LS = {
+    policy: 'ins:policy:',
+    profile: 'ins:profile:',
+    read: 'ins:read:',
+    gap: 'ins:gap:',
+    sim: 'ins:sim:',
+    sampleCleared: 'ins:sample:cleared',
+    tab: 'ins:activeTab'
   };
 
-  var QUESTIONS = [
-    { cat:'silson', axis:'실손보험', q:'실손보험, 지금 어느 쪽에 가깝나요?', opts:[
-      { t:'1~2세대 실손 (자기부담이 적은 편)', v:100 },
-      { t:'3~4세대 실손 (자기부담 20~30%)', v:72 },
-      { t:'가입은 했는데 세대·자기부담을 모른다', v:50 },
-      { t:'실손보험이 없다', v:15 } ] },
-    { cat:'diag', axis:'진단비 보장', q:'암·뇌·심장 같은 큰 병의 진단비 보장은?', opts:[
-      { t:'넉넉히 준비돼 있다 (각 3천만원 이상)', v:100 },
-      { t:'하나쯤 있지만 금액은 부족하다', v:65 },
-      { t:'있는 것 같은데 금액·특약을 모른다', v:45 },
-      { t:'거의 없다', v:12 } ] },
-    { cat:'hosp', axis:'수술·입원 보장', q:'수술·입원 보장은 어떻게 돼 있나요?', opts:[
-      { t:'수술비와 입원일당이 모두 있다', v:100 },
-      { t:'둘 중 하나만 있다', v:65 },
-      { t:'있는지 모르겠다', v:40 },
-      { t:'없다', v:20 } ] },
-    { cat:'family', axis:'사망·가족 보호', q:'가족에게 생길 일(사망·소득 공백) 대비는?', opts:[
-      { t:'사망보험금·유족 보장이 충분히 있다', v:100 },
-      { t:'일부 있다 (정기·종신 등)', v:65 },
-      { t:'생각해 본 적 없다', v:30 },
-      { t:'없다', v:20 } ] },
-    { cat:'renew', axis:'갱신·보험료', q:'내 보험의 갱신 구조는?', opts:[
-      { t:'만기까지 보험료가 그대로 (비갱신 위주)', v:100 },
-      { t:'갱신형이 섞여 있고 인상 시점을 안다', v:72 },
-      { t:'갱신형이 있다는데 정확히는 모른다', v:42 },
-      { t:'전혀 모른다', v:25 } ] },
-    { cat:'renew', axis:'갱신·보험료', q:'월 보험료 부담은 어느 정도인가요?', opts:[
-      { t:'월 소득의 10% 이내', v:100 },
-      { t:'10~15% 정도', v:70 },
-      { t:'15% 이상이라 부담스럽다', v:35 },
-      { t:'얼마 내는지도 잘 모른다', v:45 } ] },
-    { cat:'manage', axis:'청구·관리 습관', q:'병원에 다녀온 뒤 보험 청구는?', opts:[
-      { t:'매번 챙겨서 청구한다', v:100 },
-      { t:'큰 일만 청구한다', v:65 },
-      { t:'청구 방법을 잘 모른다', v:35 },
-      { t:'한 번도 해보지 않았다', v:25 } ] },
-    { cat:'manage', axis:'청구·관리 습관', q:'보험 점검은 얼마나 자주 하나요?', opts:[
-      { t:'1년에 한 번은 보장·보험료를 점검한다', v:100 },
-      { t:'생각날 때 가끔 본다', v:60 },
-      { t:'가입 후 한 번도 안 봤다', v:30 },
-      { t:'가입한 보험조차 가물가물하다', v:20 } ] }
+  var CATS = {
+    life: { name: '생명보험', desc: '종신·정기 · 사망보장' },
+    health: { name: '건강보험', desc: '실손·진단비 · 입원수술' },
+    damage: { name: '손해보험', desc: '운전자·일상배상' }
+  };
+  var CAT_ORDER = ['life', 'health', 'damage'];
+  var COMPANY_TYPES = { life: '생보사', nonlife: '손보사' };
+  var RENEWALS = { renew: '갱신형', nonrenew: '비갱신형' };
+
+  var AXES = [
+    {
+      id: 'silson', name: '실손', group: 'core',
+      gap: '실손 가입 여부와 가입 시기(세대), 자기부담률·통원 공제금·연 한도를 증권에서 확인하세요.',
+      part: '실손 1건 — 세대·자기부담률·연 한도·재가입 주기를 확인하세요.',
+      full: '실손 2건 이상 — 중복 가입 시 비례보상 여부를 약관에서 확인하세요.'
+    },
+    {
+      id: 'cancer', name: '암', group: 'core',
+      gap: '일반암·소액암 구분, 진단비 한도, 면책 기간·감액 기간을 약관에서 확인하세요.',
+      part: '암 보장 1건 — 진단비 한도와 납입·만기 조건을 확인하세요.',
+      full: '암 보장 2건 이상 — 진단비가 중복되면 비례보상 여부를 확인하세요.'
+    },
+    {
+      id: 'brain', name: '뇌·심', group: 'core',
+      gap: '뇌졸중·뇌출혈·심근경색 등 뇌·심혈관 진단비 담보가 있는지 증권에서 확인하세요.',
+      part: '뇌·심 보장 1건 — 보장 범위·한도와 후유장해 담보 여부를 확인하세요.',
+      full: '뇌·심 보장 2건 이상 — 중복 보장과 한도를 확인하세요.'
+    },
+    {
+      id: 'hospital', name: '입원·수술', group: 'core',
+      gap: '입원일당·수술비 담보 유무와 통원·입원 공제금, 연 한도를 확인하세요.',
+      part: '입원·수술 1건 — 통원 공제금·입원 한도를 확인하세요.',
+      full: '입원·수술 2건 이상 — 한도와 공제금을 확인하세요.'
+    },
+    {
+      id: 'care', name: '간병', group: 'core',
+      gap: '간병인 사용일당 등 간병 특약이 있는지 확인하고, 없다면 간호·간병통합서비스를 이용할 수 있는 병원을 미리 알아보세요.',
+      part: '간병 1건 — 지급 요건과 증빙, 한도를 확인하세요.',
+      full: '간병 2건 이상 — 지급 요건과 한도를 확인하세요.'
+    },
+    {
+      id: 'death', name: '사망·배상', group: 'core',
+      gap: '사망보장과 일상생활배상책임·운전자보험 등 배상 책임 담보가 있는지 확인하세요.',
+      part: '사망·배상 1건 — 보장 금액과 수익자 지정을 확인하세요.',
+      full: '사망·배상 2건 이상 — 보장 금액과 수익자 지정을 확인하세요.'
+    },
+    {
+      id: 'dental', name: '치아', group: 'ext',
+      gap: '치아 보존·보철·임플란트 치료비를 보장하는 치과 특약 유무와 한도·자기부담률을 증권에서 확인하세요.',
+      part: '치과 보장 1건 — 보존·보철·임플란트 한도와 자기부담률을 확인하세요.',
+      full: '치과 보장 2건 이상 — 중복 보장과 한도를 확인하세요.'
+    },
+    {
+      id: 'driver', name: '운전자', group: 'ext',
+      gap: '교통사고 벌금·합의금·변호사 선임 등 형사·행정 비용을 보장하는 운전자보험 특약 유무를 확인하세요.',
+      part: '운전자 보장 1건 — 벌금·합의금·변호사 선임 비용 한도를 확인하세요.',
+      full: '운전자 보장 2건 이상 — 중복 보장과 한도를 확인하세요.'
+    },
+    {
+      id: 'fire', name: '화재·주택', group: 'ext',
+      gap: '화재·누수로 인한 집 피해와 이웃 배상 책임을 보장하는 주택화재 특약 유무를 확인하세요.',
+      part: '화재·주택 보장 1건 — 건물·가재도구·배상책임 한도를 확인하세요.',
+      full: '화재·주택 보장 2건 이상 — 중복 보장과 한도를 확인하세요.'
+    },
+    {
+      id: 'disability', name: '후유장해', group: 'ext',
+      gap: '질병·상해로 장해 진단을 받았을 때 생활비를 보완하는 후유장해 담보 유무와 지급률을 확인하세요.',
+      part: '후유장해 보장 1건 — 장해 지급률과 보장 한도를 확인하세요.',
+      full: '후유장해 보장 2건 이상 — 중복 보장과 한도를 확인하세요.'
+    },
+    {
+      id: 'fracture', name: '상해·골절', group: 'ext',
+      gap: '골절·화상·깁스 등 일상 상해를 보장하는 상해 진단비·입원일당 특약 유무를 확인하세요.',
+      part: '상해·골절 보장 1건 — 상해 진단비·입원일당 한도를 확인하세요.',
+      full: '상해·골절 보장 2건 이상 — 중복 보장과 한도를 확인하세요.'
+    },
+    {
+      id: 'pension', name: '노후·연금', group: 'ext',
+      gap: '은퇴 후 현금흐름을 준비하는 연금저축·연금보험 등 납입 계획을 보장성 보험과 구분해 확인하세요.',
+      part: '노후·연금 1건 — 납입 기간·수령 개시 시기와 해지환급금을 확인하세요.',
+      full: '노후·연금 2건 이상 — 납입 계획과 세제 조건을 확인하세요.'
+    }
+  ];
+  var AXIS_MAP = {};
+  AXES.forEach(function (a) { AXIS_MAP[a.id] = a; });
+  var CORE_AXES = AXES.filter(function (a) { return a.group === 'core'; });
+  var EXT_AXES = AXES.filter(function (a) { return a.group === 'ext'; });
+  var CORE_WEIGHT = 0.7;
+  var EXT_WEIGHT = 0.3;
+  function axisName(id) { return AXIS_MAP[id] ? AXIS_MAP[id].name : id; }
+
+  var SAMPLE_POLICIES = [
+    { id: 'sample-life', name: '[예시] 종신·정기보험', company: '', category: 'life', companyType: 'life', premium: 88000, payment: '20년납 / 종신', renewal: 'nonrenew', covers: ['death'], sample: true, createdAt: 1 },
+    { id: 'sample-health', name: '[예시] 4세대 실손·건강', company: '', category: 'health', companyType: 'nonlife', premium: 112000, payment: '1년 갱신 / 5년 재가입', renewal: 'renew', covers: ['silson', 'cancer', 'hospital'], sample: true, createdAt: 2 },
+    { id: 'sample-damage', name: '[예시] 운전자·일상배상', company: '', category: 'damage', companyType: 'nonlife', premium: 48000, payment: '20년납 / 80세 만기', renewal: 'renew', covers: ['death'], sample: true, createdAt: 3 }
   ];
 
-  var TIERS = [
-    { min:85, key:'GUARD', em:'🛡️', name:'보험 만렙형',
-      tag:'실손·진단비·수술·사망까지 촘촘하게 채운, 흔들리지 않는 보장',
-      adviceTitle:'지금 보장은 1년에 한 번 점검으로 지키세요',
-      advice:'보장이 두껍게 준비돼 있어요. 다만 갱신형 특약의 인상 시점과 실손 세대는 해마다 달라질 수 있으니, 1년에 한 번 보장 점검일을 정해 확인만 해 두면 충분합니다.' },
-    { min:70, key:'SOLID', em:'🧱', name:'든든 안심형',
-      tag:'한두 칸만 메우면 가족의 보장판이 완성되는 상태',
-      adviceTitle:'비어 있는 한 칸부터 메우세요',
-      advice:'기본 보장은 잘 갖춰져 있어요. 아래 먼저 점검할 곳 1번 하나만 3개월 안에 확인·보완해도 갑작스러운 입원·수술 앞에서 훨씬 든든해집니다.' },
-    { min:50, key:'HALF', em:'🔍', name:'반쪽 점검형',
-      tag:'기본은 있지만 어딘가 새는 칸이 보이는 상태',
-      adviceTitle:'먼저 실손·청구 습관부터',
-      advice:'보장의 절반은 갖춰져 있지만 비어 있는 칸이 뚜렷해요. 실손 세대와 자기부담금을 확인하고 병원비 청구를 챙기는 것만으로도 새는 돈을 줄일 수 있습니다.' },
-    { min:30, key:'THIN', em:'🩹', name:'얇은 방패형',
-      tag:'작은 수술·입원 한 번에도 통장이 흔들릴 수 있는 상태',
-      adviceTitle:'보장의 우선순위부터 정하세요',
-      advice:'지금은 비급여 지출이 그대로 내 부담이 되기 쉬워요. ① 실손보험 가입 여부와 세대 확인 ② 수술·입원·진단비 보장 여부 확인 — 이 두 가지만 먼저 점검해 보세요.' },
-    { min:0,  key:'START', em:'🌱', name:'맨땅 시작형',
-      tag:'보장의 지도부터 새로 그려야 하는 상태',
-      adviceTitle:'오늘은 딱 한 가지만',
-      advice:'한 번에 다 준비하려 하면 지치기 쉬워요. 이번 달 안에 내가 가입한 보험이 몇 개인지 보장내역서 한 장으로 확인하는 것부터 시작해 보세요.' }
+  var TIP_CATS = { hospital: '병원비', silson: '실손', care: '돌봄', claim: '청구' };
+
+  var DEFAULT_TIPS = [
+    {
+      id: 'tip1', cat: 'hospital', title: '영수증 급여·비급여 구별법',
+      summary: '영수증은 급여와 비급여 칸을 나눠 읽어요.',
+      bullets: [
+        '급여 — 건강보험이 적용돼 공단이 일부 부담하고, 영수증에는 내 본인부담금이 찍혀요. 외래 일반환자 예시: 의원 30% · 병원 40% · 종합병원 50% · 상급종합병원 60%(진찰료 별도), 입원 20%.',
+        '비급여 — 전액 내가 부담해요. 병원이 정한 가격이라 병원마다 다를 수 있어요.',
+        '확인 — 진료비 세부내역서의 급여·비급여 칸, 병원이 게시한 비급여 가격, 심평원 비급여 진료비용 공개를 확인하세요.',
+        '본인부담상한제 환급금은 최종적으로 내가 부담한 금액이 아니어서 실손 보상 대상에서 빠질 수 있어요.',
+        '보상 여부·자기부담률은 가입 세대·특약·약관에 따라 달라요.'
+      ],
+      check: '진료비 세부내역서의 급여·비급여 칸과 병원 게시 비급여 가격',
+      source: '국민건강보험법 시행령 별표 2(2026.12 시행)·금융감독원 안내 기준. 본인부담률은 병원 종별·환자 구분에 따라 달라요.'
+    },
+    {
+      id: 'tip2', cat: 'silson', title: '도수치료·비급여 주사 실손 청구 체크',
+      summary: '목적·기록·세대를 먼저 확인하세요.',
+      bullets: [
+        '목적 — 질병 치료인가요? 피로회복·미용·영양 목적은 보상 대상이 아닐 수 있어요. 치료가 필요한지는 의료진 판단이 우선이에요.',
+        '기록 — 주사명·성분·횟수, 치료 항목이 적힌 진료비 세부내역서를 챙겨 두세요. 도수치료는 2026.7.1.부터 관리급여로 바뀌었어요(1회 43,850원·본인부담 95%, 주 2회·연 15회 기준, 예외 24회).',
+        '세대 — 3·4세대 비급여 특약 예시: 비급여 주사 연 250만 원·연 50회·자기부담 30%. 5세대(2026.5.6~) 비중증 특약은 비급여 주사제가 보상 대상에서 빠졌어요. 1·2세대는 가입 당시 약관을 확인하세요.',
+        '한도·횟수·자기부담은 세대·약관·보험사에 따라 달라요.'
+      ],
+      check: '진료비 세부내역서, 보험사 약관의 비급여 특약 한도·횟수',
+      source: '금융위원회 보도자료(2021.6.29·2026.5.6), 보건복지부 도수치료 관리급여(2026.7.1) 기준. 제도·수치는 변경될 수 있어요.'
+    },
+    {
+      id: 'tip3', cat: 'silson', title: '실손 세대별(1~4세대) 핵심 차이',
+      summary: '가입 시기마다 자기부담·한도·재가입 주기가 달라요.',
+      bullets: [
+        '1세대(~2009.9) — 자기부담 없거나 낮음(상품마다 상이) · 비급여 포함 · 재가입 없음(상품별).',
+        '2세대(2009.10~2017.3) — 자기부담 10~20% · 입원 5천만·통원 30만 원(외래 25+약제 5) · 재가입 15년(2013.3 이전 일부 없음).',
+        '3세대(2017.4~2021.6) — 급여 10~20%·비급여 20% · 3대 비급여 특약 분리 · 재가입 15년.',
+        '4세대(2021.7~2026.5.5) — 급여 20%·비급여 30% · 주계약+비급여 특약 · 재가입 5년 · 비급여 보험료 차등제.',
+        '5세대(2026.5.6~) — 중증 30%·비중증 50%로 나뉜 별도 구조. (참고)',
+        '갱신·전환 전 ① 재가입 주기 ② 보장 항목·한도·자기부담 ③ 보험료 변화를 비교해 보세요. 전환을 권유하는 내용이 아니에요.'
+      ],
+      check: '내 증권의 가입 시기, 특약 구성, 재가입 주기',
+      source: '금융위원회 보도자료·표준약관 기준의 일반적 구조·예시. 세대 구분·한도는 보험사·약관에 따라 달라요.'
+    },
+    {
+      id: 'tip4', cat: 'hospital', title: '실손 있어도 0원인 병원비 3가지',
+      summary: '보상하지 않는 항목이 따로 있어요.',
+      bullets: [
+        '치과 보철·임플란트·교정 — 비급여 치과치료는 실손 비급여 특약에서 제외돼요. 단, 충치 치료 등 급여로 처리된 치과 진료는 급여 본인부담금이 보장될 수 있고, 65세 이상 틀니·임플란트의 급여 적용분도 급여로 처리돼요.',
+        '미용·성형 목적 치료 — 쌍꺼풀·코성형·지방흡입·시력교정술 등 비급여 미용 치료는 제외. 안검하수처럼 질병·외상 치료 목적이면 달라질 수 있어요(의학적 소견·진료 기록 기준).',
+        '예방 목적 예방접종 — 독감·폐렴 등 예방 백신은 제외. 파상풍 혈청주사처럼 치료 목적이거나 건강검진 이상 소견에 따른 추가 검사·치료는 예외가 될 수 있어요.',
+        '기준은 치료 목적과 진료 기록이에요. 세대·약관·특약에 따라 달라요.'
+      ],
+      check: '약관의 보상하지 않는 사항, 진료 기록·진단명',
+      source: '4·5세대 실손 표준약관(2026 개정) 기준. 1~3세대는 가입 당시 약관을 확인하세요.'
+    },
+    {
+      id: 'tip5', cat: 'care', title: '간병비·노후 돌봄 공백',
+      summary: '사설 간병비는 실손 표준약관상 보상하지 않아요.',
+      bullets: [
+        '사설 간병비(1:1 24시간) 시세는 하루 약 12~15만 원 수준이에요(2026년 보도 기준·병원·지역·환자 상태에 따라 다름). 실손 기본형·비급여 특약 모두 보상하지 않는 사항이에요. 별도 간병인 사용일당 특약이 있으면 약관·증빙 요건을 확인하세요.',
+        '상급병실료 차액은 4·5세대 비급여 특약 가입 시 차액의 50%, 1일 평균 10만 원 한도로 보상돼요. 예) 1인실 38만 원·기준병실 8만 원 → 차액 30만 원의 50%=15만 원 → 한도 적용 10만 원.',
+        '줄이는 방법 — 간호·간병통합서비스 병동은 건강보험이 적용돼 하루 2~3만 원대(6인실 2만 원 안팎·4인실 3만 원 안팎)예요. 통합병동 입원료(급여)는 실손 청구가 가능하고, 1인실은 전액 비급여예요.',
+        '노후 돌봄 — 부모 간병과 내 노후 돌봄은 겹칠 수 있어요. 1인가구는 전체 가구의 36.1%(2024, 국가데이터처)로 늘고 있어, 입원 시 이용 가능한 병원과 도움받을 곳을 미리 확인해 두는 게 좋아요.',
+        '2027년 요양병원 간병비 건강보험 시범사업이 추진 중이에요(계획 단계).'
+      ],
+      check: '실손 약관의 간병비 제외 조항, 간병인 사용일당 특약, 간호·간병통합서비스 병원',
+      source: '실손 표준약관(2026)·건강보험공단·보건복지부 자료(2026) 기준. 시세·본인부담은 병원·지역·환자 상태에 따라 달라요.'
+    },
+    {
+      id: 'tip6', cat: 'care', title: '프리랜서·1인가구 3중 공백',
+      summary: '아플 때 병원비·수입·돌봄이 동시에 빌 수 있어요.',
+      bullets: [
+        '수입 공백 — 유급병가 제공: 프리랜서·특수고용 35.1% vs 정규직 83.8%(2026년 노동자 908명 조사). 아파도 일한 경험 55.5%.',
+        '병원비 공백 — 실손 급여 본인부담과 비급여 특약(4·5세대는 특약 가입 시), 진단비·입원일당은 약관을 확인하세요. 병원비 부담을 덜어 줄 수 있어요.',
+        '돌봄 공백 — 1인가구 804만 5천 가구·전체의 36.1%(2024). 1인가구 중 아플 때 도움받을 사람이 있다 68.9%.',
+        '준비할 것 — 비상금 3~6개월치(일반 가이드), 실손 구조, 입원 시 간호·간병통합서비스·지인 연락망. 상병수당은 시범사업으로 운영 중이니 거주 지역·요건을 공단에서 확인하세요.'
+      ],
+      check: '거주 지역 상병수당 시범사업 여부, 비상금·실손·돌봄 연락망',
+      source: '국가데이터처(2025.12)·민주노총 부설 연구원 조사(2026.9)·일반 재무 가이드 기준. 통계·제도는 시점과 지역에 따라 달라요.'
+    },
+    {
+      id: 'tip7', cat: 'claim', title: '청구 소멸시효(3년)·숨은 보험금',
+      summary: '보험금 청구권은 진료일마다 따로 3년이에요.',
+      bullets: [
+        '보험금 청구권 소멸시효는 상법 제662조 기준 3년이에요. 진료일마다 따로 계산하니, 3년이 지나지 않은 영수증은 아직 청구해 볼 수 있어요.',
+        '이미 지급금액이 확정된 숨은보험금(만기·중도보험금 등)은 내보험찾아줌에서 조회할 수 있어요.',
+        '휴면보험금은 서민금융진흥원(1397)에서 안내받을 수 있어요.',
+        '기산점·약관·상품에 따라 달라질 수 있으니 보험사에 확인하세요.'
+      ],
+      check: '보험사 고객센터, 내보험찾아줌(미청구 보험금 조회)',
+      source: '상법 제662조·금융위원회·생명보험협회 안내 기준. 숨은보험금과 휴면보험금은 구분해서 확인하세요.'
+    },
+    {
+      id: 'tip8', cat: 'claim', title: '보험 해지 전 딱 3가지 체크',
+      summary: '해지환급금이 낸 보험료보다 적을 수 있어요.',
+      bullets: [
+        '감액완납·감액 — 보장을 줄이고 보험료를 멈추거나 낮추는 방법이 있어요. 해지 전에 약관으로 조건을 확인하세요.',
+        '중도인출·보험계약대출 — 적립금·해지환급금 범위에서 돈을 꺼내 쓰는 제도예요. 이자와 상환 조건을 확인하세요.',
+        '세금 — 연금저축 등 세제 혜택을 받은 상품을 중도 해지하면 기타소득세 등이 부과될 수 있어요(예시 16.5%).',
+        '해지하면 같은 보장을 다시 들기 어려울 수 있어요(나이·건강 상태에 따라 가입 조건이 달라짐). 급전이 필요하다면 해지 말고 다른 방법부터 비교해 보세요.'
+      ],
+      check: '약관의 해지환급금·감액완납·중도인출 조항, 세금 안내',
+      source: '일반 약관·제도 기준. 환급금·세율·조건은 상품·약관·가입 시점에 따라 달라요.'
+    }
   ];
+  var DEFAULT_TIPS_UPDATED = '2026-12-26';
+  var TIPS = [];
+  var tipsUpdatedAt = DEFAULT_TIPS_UPDATED;
 
-  function $(id){ return document.getElementById(id); }
-  function esc(s){ return String(s).replace(/[&<>\"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]; }); }
-  function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-
-  var toastTimer = null;
-  function showToast(msg){
-    var t = $('toast');
-    t.textContent = msg; t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
-  }
-
-  var qIndex = 0, answers = [], current = null, dbAge = '', sharedView = false;
-
-  function showView(id){
-    ['viewIntro','viewQuiz','viewResult'].forEach(function(v){ $(v).classList.toggle('hidden', v !== id); });
-    window.scrollTo({ top:0, behavior:'auto' });
-  }
-
-  function tierOf(s){
-    for (var i = 0; i < TIERS.length; i += 1){ if (s >= TIERS[i].min) return TIERS[i]; }
-    return TIERS[TIERS.length - 1];
-  }
-
-  /* ---------- quiz ---------- */
-  function renderQuestion(){
-    var q = QUESTIONS[qIndex];
-    $('qStepText').textContent = '질문 ' + (qIndex + 1) + ' / ' + QUESTIONS.length;
-    var pct = Math.round((qIndex + 1) / QUESTIONS.length * 100);
-    $('qPercentText').textContent = pct + '%';
-    $('progressFill').style.width = pct + '%';
-    $('qAxisTag').textContent = q.axis;
-    $('qTitle').textContent = q.q;
-    $('prevQBtn').classList.toggle('hidden', qIndex === 0);
-    var wrap = $('qOptions');
-    wrap.innerHTML = '';
-    q.opts.forEach(function(o, i){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'opt';
-      b.innerHTML = '<span class="key">' + (i + 1) + '</span><span>' + esc(o.t) + '</span>';
-      b.addEventListener('click', function(){
-        answers[qIndex] = o.v;
-        if (qIndex + 1 < QUESTIONS.length){ qIndex += 1; renderQuestion(); window.scrollTo({ top:0, behavior:'smooth' }); }
-        else finishQuiz();
-      });
-      wrap.appendChild(b);
+  function loadTips() {
+    tipsUpdatedAt = DEFAULT_TIPS_UPDATED;
+    TIPS = DEFAULT_TIPS.map(function (t) { var c = clone(t); c.updatedAt = ''; c.isNew = false; return c; });
+    TIPS.forEach(function (t) {
+      if (!t.updatedAt) t.updatedAt = tipsUpdatedAt;
+      t._search = (t.title + ' ' + t.summary + ' ' + t.bullets.join(' ') + ' ' + (t.check || '') + ' ' + (t.source || '')).toLowerCase();
     });
   }
 
-  function finishQuiz(){
-    var sums = {}, counts = {};
-    QUESTIONS.forEach(function(q, i){
-      var v = answers[i];
-      sums[q.cat] = (sums[q.cat] || 0) + v;
-      counts[q.cat] = (counts[q.cat] || 0) + 1;
-    });
-    var cats = {}, sum = 0;
-    AXES.forEach(function(a){ cats[a.key] = Math.round(sums[a.key] / counts[a.key]); sum += cats[a.key]; });
-    var score = Math.round(sum / AXES.length);
-    score = Math.max(1, Math.min(100, score));
+  var PROFILE_FIELDS = ['gender', 'birthYear', 'height', 'weight', 'household', 'job', 'income'];
 
-    var keys = AXES.map(function(a){ return a.key; });
-    var order = keys.slice().sort(function(a, b){ return cats[a] - cats[b]; });
-    var weak = order.filter(function(k){ return cats[k] < 80; }).slice(0, 2);
-    var strong = order.slice().reverse().filter(function(k){ return cats[k] >= 60; }).slice(0, 2);
+  var policies = [];
+  var seededInMemory = false;
+  var profile = {};
+  var ui = {
+    tab: 0,
+    filter: 'all',
+    axisFilter: null,
+    sim: {},
+    tipCat: 'all',
+    tipQuery: '',
+    openTips: {},
+    confirmClearFrom: ''
+  };
+  var formState = null;
 
-    var res = { score:score, cats:cats, weak:weak, strong:strong, shared:false };
-    var lead = { name:'', age:'', concerns:['보장·비상금 점검'], phone:'', email:'', referrer:'', emailSent:false, phoneSent:false };
-    current = { lead: lead, res: res, tier: tierOf(score), shared:false };
-    sharedView = false;
-    renderResult();
-    showView('viewResult');
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fmt(n) {
+    var v = Math.round(Number(n) || 0);
+    var neg = v < 0;
+    var str = String(Math.abs(v));
+    var out = '';
+    while (str.length > 3) {
+      out = ',' + str.slice(-3) + out;
+      str = str.slice(0, -3);
+    }
+    return (neg ? '-' : '') + str + out;
+  }
+  function toInt(v) {
+    var n = parseInt(String(v == null ? '' : v).replace(/[^0-9]/g, ''), 10);
+    return isFinite(n) ? n : 0;
+  }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function setInputIfDiff(el, val) {
+    if (!el) return;
+    var s = String(val == null ? '' : val);
+    if (el.value !== s) el.value = s;
   }
 
-  function renderResult(){
-    var res = current.res, tier = current.tier;
-    $('resName').textContent = tier.em + ' ' + tier.name;
-    $('resTag').innerHTML = '<b>' + esc(tier.tag) + '</b>';
-    $('gauge').style.background = 'conic-gradient(#F6D38A 0 ' + res.score + '%, rgba(255,255,255,.16) ' + res.score + '% 100%)';
-    $('gaugeNum').textContent = res.score;
-    $('gaugeTitle').textContent = '보험 점수 ' + res.score + '점';
-    $('gaugeSub').textContent = tier.adviceTitle + ' — 아래 처방을 확인해 보세요.';
+  /* ---------- data load/save ---------- */
 
-    if (res.shared){
-      $('miniScores').classList.add('hidden');
-      $('weakBlock').classList.add('hidden');
-      $('resStrengths').innerHTML = '<li>공유된 결과라 세부 영역 점수는 표시하지 않아요. 8문항이면 내 점수도 바로 나옵니다.</li>';
-      $('resRisks').innerHTML = '<li>내 보험 점수를 직접 확인하면 먼저 점검할 곳 2가지와 처방까지 함께 볼 수 있어요.</li>';
-      $('adviceTitle').textContent = '친구가 공유한 결과예요';
-      $('adviceText').textContent = '8문항 · 약 1분이면 내 보험 점수와 유형, 먼저 점검할 곳까지 함께 볼 수 있습니다.';
-      $('resInsights').innerHTML = '';
-      $('pdfPanelBadge').textContent = '🎁 이메일 1칸으로 즉시 받기';
-      $('pdfPanelTitle').textContent = '무료 맞춤 체크리스트 PDF';
-      $('pdfPanelDesc').innerHTML = '이메일과 연령대만 고르면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아져요. 내 점검 결과와 함께 보관해 두세요.';
-      $('restartBtn').textContent = '나도 점검하기';
+  function normalizePolicy(o) {
+    var cat = CATS[o.category] ? o.category : 'life';
+    var covers = [];
+    if (Array.isArray(o.covers)) {
+      o.covers.forEach(function (c) { if (AXIS_MAP[c] && covers.indexOf(c) < 0) covers.push(c); });
+    }
+    return {
+      id: String(o.id),
+      name: String(o.name == null ? '' : o.name),
+      company: String(o.company == null ? '' : o.company),
+      category: cat,
+      companyType: o.companyType === 'nonlife' ? 'nonlife' : 'life',
+      premium: toInt(o.premium),
+      payment: String(o.payment == null ? '' : o.payment),
+      renewal: o.renewal === 'renew' ? 'renew' : 'nonrenew',
+      covers: covers,
+      sample: !!o.sample,
+      createdAt: Number(o.createdAt) || 0
+    };
+  }
+
+  function sortPolicies() {
+    var order = { life: 0, health: 1, damage: 2 };
+    policies.sort(function (a, b) {
+      if (order[a.category] !== order[b.category]) return order[a.category] - order[b.category];
+      if (a.createdAt !== b.createdAt) return a.createdAt - b.createdAt;
+      return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+    });
+  }
+
+  function loadPolicies() {
+    var list = [];
+    var cleared = lsGet(LS.sampleCleared) === '1';
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(LS.policy) === 0) keys.push(k);
+      }
+    } catch (e) { keys = []; }
+    keys.forEach(function (k) {
+      var raw = lsGet(k);
+      if (!raw) return;
+      try {
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object' && obj.id) list.push(normalizePolicy(obj));
+      } catch (e) {}
+    });
+    if (list.length === 0 && !cleared) {
+      policies = SAMPLE_POLICIES.map(clone);
+      seededInMemory = true;
+    } else {
+      policies = list;
+      seededInMemory = false;
+    }
+    sortPolicies();
+  }
+
+  function loadProfile() {
+    profile = {};
+    PROFILE_FIELDS.forEach(function (f) {
+      var v = lsGet(LS.profile + f);
+      profile[f] = (v === null) ? '' : v;
+    });
+  }
+
+  function persistPolicy(p) { lsSet(LS.policy + p.id, JSON.stringify(p)); }
+  function markSampleCleared() { lsSet(LS.sampleCleared, '1'); }
+
+  function ensurePersisted() {
+    if (!seededInMemory) return;
+    policies.forEach(function (p) { persistPolicy(p); });
+    seededInMemory = false;
+  }
+
+  function getPolicy(id) {
+    for (var i = 0; i < policies.length; i++) if (policies[i].id === id) return policies[i];
+    return null;
+  }
+
+  function addPolicy(rec) {
+    ensurePersisted();
+    policies.push(rec);
+    persistPolicy(rec);
+    markSampleCleared();
+    sortPolicies();
+  }
+
+  function updatePolicy(rec) {
+    ensurePersisted();
+    for (var i = 0; i < policies.length; i++) {
+      if (policies[i].id === rec.id) { policies[i] = rec; break; }
+    }
+    persistPolicy(rec);
+    markSampleCleared();
+    sortPolicies();
+  }
+
+  function deletePolicy(id) {
+    ensurePersisted();
+    policies = policies.filter(function (p) { return p.id !== id; });
+    lsRemove(LS.policy + id);
+    markSampleCleared();
+    sortPolicies();
+  }
+
+  function clearSamples() {
+    ensurePersisted();
+    var keep = [];
+    policies.forEach(function (p) {
+      if (p.sample) lsRemove(LS.policy + p.id);
+      else keep.push(p);
+    });
+    policies = keep;
+    markSampleCleared();
+    sortPolicies();
+  }
+
+  /* ---------- derived data ---------- */
+
+  function totals() {
+    var t = { total: 0, count: {}, sum: {}, sample: 0 };
+    CAT_ORDER.forEach(function (k) { t.count[k] = 0; t.sum[k] = 0; });
+    policies.forEach(function (p) {
+      t.total += p.premium;
+      if (t.count[p.category] == null) { t.count[p.category] = 0; t.sum[p.category] = 0; }
+      t.count[p.category] += 1;
+      t.sum[p.category] += p.premium;
+      if (p.sample) t.sample += 1;
+    });
+    return t;
+  }
+
+  function axisStats() {
+    var stats = {};
+    AXES.forEach(function (a) { stats[a.id] = []; });
+    policies.forEach(function (p) {
+      p.covers.forEach(function (c) { if (stats[c]) stats[c].push(p); });
+    });
+    return stats;
+  }
+
+  function getAge() {
+    var y = toInt(profile.birthYear);
+    if (y >= 1900 && y <= CURRENT_YEAR) return CURRENT_YEAR - y;
+    return null;
+  }
+
+  function ratioPct() {
+    var income = toInt(profile.income);
+    var total = totals().total;
+    if (income <= 0 || total <= 0) return null;
+    return total / (income * 10000) * 100;
+  }
+
+  function axisStateOf(n) {
+    if (n >= 2) return { n: n, label: '충분', pct: 100, cls: 'st-ok', g: 'g-ok' };
+    if (n === 1) return { n: n, label: '보통', pct: 60, cls: 'st-part', g: 'g-part' };
+    return { n: n, label: '부족', pct: 12, cls: 'st-gap', g: 'g-gap' };
+  }
+
+  function overallState(score) {
+    if (score >= 75) return { label: '충분', cls: 'st-ok', g: 'g-ok' };
+    if (score >= 40) return { label: '보통', cls: 'st-part', g: 'g-part' };
+    return { label: '부족', cls: 'st-gap', g: 'g-gap' };
+  }
+
+  function groupScore(list, stats) {
+    var sum = 0;
+    list.forEach(function (a) { sum += axisStateOf(stats[a.id].length).pct; });
+    return Math.round(sum / list.length);
+  }
+
+  function extFilledOf(stats) {
+    var c = 0;
+    EXT_AXES.forEach(function (a) { if (stats[a.id].length >= 1) c++; });
+    return c;
+  }
+
+  function combinedIndex(core, ext) {
+    return Math.round(core * CORE_WEIGHT + ext * EXT_WEIGHT);
+  }
+
+  function scoreSummary() {
+    var stats = axisStats();
+    var coreScore = groupScore(CORE_AXES, stats);
+    var extScore = groupScore(EXT_AXES, stats);
+    return {
+      stats: stats,
+      coreScore: coreScore,
+      extScore: extScore,
+      combined: combinedIndex(coreScore, extScore),
+      extFilled: extFilledOf(stats),
+      ov: overallState(coreScore),
+      t: totals()
+    };
+  }
+
+  /* ---------- hero ---------- */
+
+  function renderHero() {
+    var t = totals();
+    $('headTotal').textContent = fmt(t.total);
+    $('headCount').textContent = String(policies.length);
+    var pieces = ['연 ' + fmt(t.total * 12) + '원'];
+    var ratio = ratioPct();
+    if (ratio !== null) pieces.push('월 소득의 ' + ratio.toFixed(1) + '%');
+    if (t.sample > 0) pieces.push('예시 ' + t.sample + '건 포함');
+    $('headSub').textContent = pieces.join(' · ');
+  }
+
+  /* ---------- recommend + board ---------- */
+
+  var PRIO_LABEL = { 3: '핵심', 2: '권장', 1: '선택' };
+  function prioClass(level) { return level >= 3 ? 'pr-core' : (level === 2 ? 'pr-rec' : 'pr-opt'); }
+
+  function recLevels() {
+    var age = getAge();
+    var L = {
+      silson: 3, cancer: 2, brain: 2, hospital: 2, care: 1, death: 1,
+      dental: 1, driver: 1, fire: 1, disability: 1, fracture: 1, pension: 1
+    };
+    if (age !== null) {
+      if (age < 40) { L.silson = 3; L.cancer = 2; L.brain = 1; L.hospital = 2; L.care = 1; L.death = 1; }
+      else if (age < 45) { L.silson = 3; L.cancer = 3; L.brain = 2; L.hospital = 2; L.care = 1; L.death = 1; L.disability = 2; L.pension = 2; }
+      else if (age < 55) { L.silson = 3; L.cancer = 3; L.brain = 3; L.hospital = 2; L.care = 2; L.death = 1; L.dental = 2; L.disability = 2; L.pension = 2; }
+      else if (age < 65) { L.silson = 3; L.cancer = 3; L.brain = 3; L.hospital = 3; L.care = 3; L.death = 1; L.dental = 2; L.disability = 2; L.pension = 2; L.fracture = 2; }
+      else { L.silson = 3; L.cancer = 2; L.brain = 3; L.hospital = 3; L.care = 3; L.death = 1; L.dental = 2; L.disability = 2; L.pension = 2; L.fracture = 2; }
+    }
+    function up(id) { var cap = AXIS_MAP[id].group === 'ext' ? 2 : 3; if (L[id] < cap) L[id] += 1; }
+    if (profile.household === '1인가구') { up('care'); up('death'); up('fire'); }
+    else if (profile.household === '자녀 있음' || profile.household === '부모 부양') { up('death'); up('fire'); }
+    else if (profile.household === '기혼') { up('fire'); }
+    if (profile.job === '프리랜서·자영업') { up('hospital'); up('care'); up('driver'); up('disability'); up('fracture'); }
+    else if (profile.job === '직장인') { up('driver'); }
+    return L;
+  }
+
+  function recReason(id) {
+    var age = getAge();
+    var hh = profile.household;
+    var job = profile.job;
+    var ageTxt = age !== null ? age + '세' : '';
+    if (id === 'silson') {
+      if (job === '프리랜서·자영업') return '프리랜서·자영업 — 단체보험이 없다면 개인 실손으로 병원비 공백부터 확인하세요.';
+      return '병원비 공백을 줄이는 기본 보장 — 세대·자기부담률·연 한도를 확인하세요.';
+    }
+    if (id === 'cancer') {
+      if (age !== null && age >= 40) return ageTxt + ' — 암 진단비 한도와 납입·만기 조건을 확인하세요.';
+      return '기본 진단비 담보 — 암 진단비 한도와 면책·감액 기간을 확인하세요.';
+    }
+    if (id === 'brain') {
+      if (age !== null && age >= 45) return ageTxt + ' — 뇌졸중·뇌출혈·심근경색 진단비 담보를 우선 확인하세요.';
+      return '뇌졸중·심근경색 등 뇌·심혈관 진단비 담보 유무를 확인해 보세요.';
+    }
+    if (id === 'hospital') {
+      if (job === '프리랜서·자영업') return '프리랜서·자영업 — 입원·수술비와 입원일당(소득 공백 대비)을 확인하세요.';
+      if (age !== null && age >= 55) return '입원·수술비와 입원일당 한도·공제금을 확인하세요.';
+      return '입원일당·수술비 담보와 통원·입원 공제금을 확인하세요.';
+    }
+    if (id === 'care') {
+      if (hh === '1인가구') return '1인가구 — 아플 때 돌봄 공백이 커 간병 특약과 돌봄 연락망을 함께 점검하세요.';
+      if (age !== null && age >= 55) return '노후 간병·돌봄 — 간병인 사용일당 특약 유무를 확인하세요.';
+      return '간병인 사용일당 특약과 간호·간병통합서비스 병원을 확인하세요.';
+    }
+    if (id === 'death') {
+      if (hh === '1인가구') return '1인가구 — 소득 공백 대비 사망보장과 일상생활배상책임 담보를 확인하세요.';
+      if (hh === '자녀 있음' || hh === '부모 부양') return '가족 부양 — 사망보장(생활비 재원)과 배상책임 담보를 확인하세요.';
+      if (job === '프리랜서·자영업') return '프리랜서·자영업 — 사망보장과 사업·일상 배상책임 담보를 확인하세요.';
+      return '사망보장과 일상생활배상책임·운전자보험 등 배상 담보를 확인하세요.';
+    }
+    if (id === 'dental') {
+      if (age !== null && age >= 55) return '치아 보존·보철·임플란트 치료비 특약 한도와 자기부담률을 확인하세요.';
+      return '보존·보철·임플란트 치료비는 실손 비급여 특약에서 빠질 수 있어 별도 치과 특약 유무를 확인하세요.';
+    }
+    if (id === 'driver') {
+      if (job === '프리랜서·자영업') return '프리랜서·자영업 — 업무 이동 중 사고 시 벌금·합의금·변호사 선임 비용 담보를 확인하세요.';
+      if (job === '직장인') return '직장인 — 출퇴근·업무 운전 중 교통사고의 형사·행정 비용 담보를 확인하세요.';
+      return '교통사고 벌금·합의금·변호사 선임 등 형사·행정 비용 담보를 확인하세요.';
+    }
+    if (id === 'fire') {
+      if (hh === '1인가구') return '1인가구 — 집 화재·누수 시 내 집 피해와 이웃 배상 책임 담보를 확인하세요.';
+      if (hh === '기혼' || hh === '자녀 있음' || hh === '부모 부양') return '가족과 사는 집 — 화재·누수 피해와 배상 책임 담보를 확인하세요.';
+      return '화재·누수 등 집 관련 위험과 배상 책임 담보를 확인하세요.';
+    }
+    if (id === 'disability') {
+      if (job === '프리랜서·자영업') return '프리랜서·자영업 — 소득 공백에 대비해 후유장해 담보와 지급률을 확인하세요.';
+      if (age !== null && age >= 45) return ageTxt + ' — 질병·상해 장해 시 생활비를 보완하는 후유장해 담보를 확인하세요.';
+      return '질병·상해 장해 진단 시 생활비를 보완하는 후유장해 담보 유무를 확인하세요.';
+    }
+    if (id === 'fracture') {
+      if (job === '프리랜서·자영업') return '프리랜서·자영업 — 일상 상해 시 진단비·입원일당으로 소득 공백을 보완할 수 있는지 확인하세요.';
+      if (age !== null && age >= 55) return '골절·화상·깁스 등 상해 진단비·입원일당 특약을 확인하세요.';
+      return '골절·화상·깁스 등 일상 상해 진단비·입원일당 특약 유무를 확인하세요.';
+    }
+    if (job === '프리랜서·자영업') return '프리랜서·자영업 — 노후 현금흐름을 연금 납입 계획으로 점검하세요.';
+    if (age !== null && age >= 55) return '노후 준비 — 연금저축·연금보험 등 은퇴 후 현금흐름을 보장성 보험과 구분해 확인하세요.';
+    if (age !== null && age >= 45) return ageTxt + ' — 은퇴 후 현금흐름을 위한 연금 납입 계획을 보장성 보험과 구분해 점검하세요.';
+    return '은퇴 후 현금흐름을 준비하는 연금 납입 계획을 보장성 보험과 구분해 확인하세요.';
+  }
+
+  function computeRec() {
+    var levels = recLevels();
+    var stats = axisStats();
+    var items = {};
+    var list = AXES.map(function (a, i) {
+      var lvl = levels[a.id];
+      var n = stats[a.id].length;
+      var goalN = lvl >= 3 ? 2 : 1;
+      items[a.id] = {
+        level: lvl, label: PRIO_LABEL[lvl], goalN: goalN,
+        goalLabel: goalN >= 2 ? '충분' : '보통', achieved: n >= goalN
+      };
+      return { axis: a, order: i, level: lvl, label: PRIO_LABEL[lvl], reason: recReason(a.id) };
+    });
+    list.sort(function (a, b) { return (b.level - a.level) || (a.order - b.order); });
+    return { list: list, items: items };
+  }
+
+  /* ---------- tab 1 · 요약 ---------- */
+
+  function sigStateClass(st) {
+    if (st.cls === 'st-ok') return 'ok';
+    if (st.cls === 'st-part') return 'part';
+    return 'gap';
+  }
+
+  function sigCardHTML(a, stats) {
+    var arr = stats[a.id];
+    var n = arr.length;
+    var st = axisStateOf(n);
+    var on = ui.axisFilter === a.id;
+    var sub = n === 0 ? '담보 비어 있음 · 확인 필요' : arr.map(function (p) { return p.name; }).join(' · ');
+    var filled = n >= 2 ? 3 : (n === 1 ? 1 : 0);
+    var pips = '';
+    for (var i = 0; i < 3; i++) pips += '<i class="pip' + (i < filled ? ' on' : '') + '"></i>';
+    return '<button type="button" class="sig ' + sigStateClass(st) + '" data-sig="' + a.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + a.name + ' ' + st.label + ' · ' + n + '건 · ' + st.pct + '점' + (on ? ' · 필터 해제' : ' · 이 축 보험 보기') + '">' +
+      '<span class="sig-top"><span class="sig-name">' + a.name + '</span><span class="sig-chip">' + st.label + '</span></span>' +
+      '<span class="sig-sub">' + esc(sub) + '</span>' +
+      '<span class="sig-foot">' + pips + '<span class="cnt">' + n + '건 · ' + st.pct + '점</span></span>' +
+    '</button>';
+  }
+
+  function renderSummary() {
+    var s = scoreSummary();
+    var stats = s.stats;
+    var c = { ok: 0, part: 0, gap: 0 };
+    CORE_AXES.forEach(function (a) {
+      var n = stats[a.id].length;
+      if (n >= 2) c.ok++; else if (n === 1) c.part++; else c.gap++;
+    });
+    var coreScore = s.coreScore, extScore = s.extScore, combined = s.combined, extFilled = s.extFilled, ov = s.ov, t = s.t;
+
+    var clamped = Math.max(0, Math.min(100, coreScore));
+    var mark = $('gaugeMark');
+    if (mark) mark.setAttribute('transform', 'rotate(' + (clamped * 1.8 - 90).toFixed(1) + ' 260 255)');
+    $('gaugeScore').textContent = coreScore;
+    var badge = $('gaugeBadge');
+    badge.textContent = ov.label;
+    badge.className = 'dial-badge ' + ov.cls;
+    var gaugeAria = $('gaugeAria');
+    if (gaugeAria) gaugeAria.textContent = '핵심 6축 보장 점수 계기판 · ' + coreScore + '점 · ' + ov.label;
+
+    $('sumCount').textContent = policies.length;
+    $('sumOk').textContent = c.ok;
+    $('sumPart').textContent = c.part;
+    $('sumGap').textContent = c.gap;
+    $('sumExt').textContent = extFilled + ' / 6';
+    $('sumPremium').textContent = fmt(t.total);
+    $('sumPremiumSub').textContent = '연 ' + fmt(t.total * 12) + '원';
+    $('sumPremiumCats').textContent = '생명 ' + fmt(t.sum.life) + ' · 건강 ' + fmt(t.sum.health) + ' · 손해 ' + fmt(t.sum.damage);
+    $('sumCombined').textContent = combined;
+    $('sumCombinedSub').textContent = '핵심 70% + 확장 30% · 확장 점수 ' + extScore + '점';
+
+    $('emptyCta').hidden = (policies.length !== 0);
+
+    $('sigGrid').innerHTML = CORE_AXES.map(function (a) { return sigCardHTML(a, stats); }).join('');
+
+    var gapTotal = c.gap;
+    EXT_AXES.forEach(function (a) { if (stats[a.id].length === 0) gapTotal++; });
+    var go = $('boardGo');
+    if (gapTotal > 0) {
+      go.hidden = false;
+      $('boardGoText').textContent = '부족한 보장 ' + gapTotal + '개 채우기 보기';
+    } else {
+      go.hidden = true;
+    }
+
+    $('spendRows').innerHTML = CAT_ORDER.map(function (k) {
+      return '<div class="spend-row' + (t.count[k] ? '' : ' is-zero') + '">' +
+        '<span class="sd cd-' + k + '" aria-hidden="true"></span>' +
+        '<span class="sn">' + CATS[k].name + '<small>' + t.count[k] + '건</small></span>' +
+        '<span class="sdesc">' + CATS[k].desc + '</span>' +
+        '<span class="sa">' + fmt(t.sum[k]) + '<small>원</small></span>' +
+      '</div>';
+    }).join('');
+    $('spendMeta').textContent = '생명 · 건강 · 손해 3분류 · 월 ' + fmt(t.total) + '원';
+    var bar = $('spendBar'), labels = $('spendLabels'), spendEmpty = $('spendEmpty');
+    if (t.total > 0) {
+      bar.hidden = false; labels.hidden = false; spendEmpty.hidden = true;
+      bar.innerHTML = CAT_ORDER.filter(function (k) { return t.sum[k] > 0; }).map(function (k) {
+        return '<i class="sb-' + k + '" style="flex:' + t.sum[k] + ' 1 0"></i>';
+      }).join('');
+      labels.innerHTML = CAT_ORDER.map(function (k) {
+        var pct = t.sum[k] / t.total * 100;
+        return '<span class="sl-' + k + '">' + CATS[k].name.replace('보험', '') + ' ' + pct.toFixed(1) + '%</span>';
+      }).join('');
+    } else {
+      bar.hidden = true; labels.hidden = true; spendEmpty.hidden = false;
+    }
+
+    renderCatStatus();
+  }
+
+  function renderCatStatus() {
+    var el = $('catStatus');
+    if (!el) return;
+    var t = totals();
+    var cs = { ok: 0, part: 0, gap: 0 };
+    el.innerHTML = CAT_ORDER.map(function (k) {
+      var n = t.count[k];
+      var st = axisStateOf(n);
+      if (n >= 2) cs.ok++; else if (n === 1) cs.part++; else cs.gap++;
+      return '<div class="cat-stat ' + sigStateClass(st) + '">' +
+        '<div class="cat-stat-top"><i class="cat-dot cd-' + k + '" aria-hidden="true"></i><span class="cat-stat-name">' + CATS[k].name + '</span><span class="state ' + st.cls + '"><i class="sdot"></i>' + st.label + '</span></div>' +
+        '<div class="cat-stat-val">' + n + '건 <small>' + fmt(t.sum[k]) + '원</small></div>' +
+        '<div class="cat-stat-sub">' + CATS[k].desc + '</div>' +
+      '</div>';
+    }).join('');
+    $('catStatusSummary').textContent = '충분 ' + cs.ok + ' · 보통 ' + cs.part + ' · 부족 ' + cs.gap;
+  }
+
+  /* ---------- tab 1 · 보험 목록 ---------- */
+
+  function policyCardHTML(p) {
+    var covers = p.covers.map(function (c) {
+      return '<span class="cover">' + axisName(c) + '</span>';
+    }).join('');
+    var coverHTML = covers || '<span class="cover cover-none">보장 축 미입력</span>';
+    var meta = RENEWALS[p.renewal] + (p.payment ? ' · ' + esc(p.payment) : '');
+    return '<button type="button" class="pol" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 수정">' +
+      '<span class="pol-top">' +
+        '<span class="pol-title">' + esc(p.name) + (p.sample ? '<span class="badge">예시</span>' : '') + '</span>' +
+        '<span class="pol-edit" aria-hidden="true">✎</span>' +
+      '</span>' +
+      '<span class="pol-tags"><span class="ptag">' + COMPANY_TYPES[p.companyType] + '</span>' +
+        '<span class="pol-co">' + (p.company ? esc(p.company) : '보험사 미입력') + '</span></span>' +
+      '<span class="covers">' + coverHTML + '</span>' +
+      '<span class="pol-bottom">' +
+        '<span class="pol-amount">' + fmt(p.premium) + '<span class="won">원</span></span>' +
+        '<span class="pol-small">' + meta + '</span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function emptyPoliciesHTML() {
+    if (policies.length === 0) return '';
+    if (ui.axisFilter) {
+      var an = axisName(ui.axisFilter);
+      return '<div class="empty-slot">' +
+        '<p class="empty-title">' + esc(an) + ' 보장 보험이 없어요</p>' +
+        '<p class="empty-desc">3탭 시뮬레이터에서 이 축을 채웠을 때의 예상 점수와 체크 포인트를 바로 확인해 볼 수 있어요.</p>' +
+        '<button type="button" class="btn btn-soft" data-act="axis-sim" data-axis="' + esc(ui.axisFilter) + '">🎯 ' + esc(an) + ' 채우기 시뮬레이션 보기</button>' +
+      '</div>';
+    }
+    var label = ui.filter === 'all' ? '' : CATS[ui.filter].name;
+    return '<div class="empty-slot">' +
+      '<p class="empty-title">' + label + ' 분류에 등록된 보험이 없어요</p>' +
+      '<p class="empty-desc">필터를 전체로 바꾸거나 보험 추가로 등록해 보세요.</p>' +
+    '</div>';
+  }
+
+  function renderPolicies() {
+    var groups = { life: [], health: [], damage: [] };
+    policies.forEach(function (p) {
+      if (ui.axisFilter && p.covers.indexOf(ui.axisFilter) < 0) return;
+      if (groups[p.category]) groups[p.category].push(p);
+    });
+    var head = '';
+    if (ui.axisFilter) {
+      head = '<div class="axis-filter"><span>' + esc(axisName(ui.axisFilter)) + ' 보장 보험만 보는 중</span>' +
+        '<button type="button" class="text-btn" data-act="axis-clear">✕ 전체 보기</button></div>';
+    }
+    var html = '';
+    CAT_ORDER.forEach(function (k) {
+      if (ui.filter !== 'all' && ui.filter !== k) return;
+      var arr = groups[k];
+      if (!arr.length) return;
+      var sum = 0;
+      arr.forEach(function (p) { sum += p.premium; });
+      html += '<section class="cat-sec" aria-label="' + CATS[k].name + '">' +
+        '<div class="sec-head">' +
+          '<span class="cat-dot cd-' + k + '" aria-hidden="true"></span>' +
+          '<h3 class="sec-name">' + CATS[k].name + '</h3>' +
+          '<span class="sec-meta">' + arr.length + '건 · ' + fmt(sum) + '원</span>' +
+        '</div>' +
+        '<div class="pol-grid">' + arr.map(policyCardHTML).join('') + '</div>' +
+      '</section>';
+    });
+    if (!html) html = emptyPoliciesHTML();
+    $('policyList').innerHTML = head + html;
+
+    var sec = $('policySec');
+    if (sec) sec.hidden = (policies.length === 0);
+    var pc = $('policyCount');
+    if (pc) pc.textContent = policies.length ? ('총 ' + policies.length + '건 · 월 ' + fmt(totals().total) + '원') : '';
+
+    var fchips = $('filterChips').querySelectorAll('[data-filter]');
+    for (var i = 0; i < fchips.length; i++) {
+      fchips[i].setAttribute('aria-pressed', fchips[i].getAttribute('data-filter') === ui.filter ? 'true' : 'false');
+    }
+    renderSampleBars();
+  }
+
+  function sampleBarHTML(where) {
+    var n = 0;
+    policies.forEach(function (p) { if (p.sample) n++; });
+    if (n === 0) return '';
+    if (ui.confirmClearFrom === where) {
+      return '<div class="confirm-inline" role="group" aria-label="예시 삭제 확인">' +
+        '<span class="ci-text">예시 ' + n + '건을 모두 지울까요? 되돌릴 수 없어요.</span>' +
+        '<span class="ci-acts">' +
+          '<button type="button" class="btn btn-soft" data-act="clear-cancel">취소</button>' +
+          '<button type="button" class="btn btn-primary" data-act="clear-yes">지우기</button>' +
+        '</span>' +
+      '</div>';
+    }
+    return '<div class="sample-row">' +
+      '<span class="sample-text">예시 ' + n + '건이 포함되어 있어요. 실제 계약이 아니에요.</span>' +
+      '<button type="button" class="text-btn" data-act="clear-samples" data-from="' + where + '">🗑 예시 모두 지우기</button>' +
+    '</div>';
+  }
+
+  function renderSampleBars() {
+    var top = $('sampleTop');
+    if (top) top.innerHTML = sampleBarHTML('top');
+  }
+
+  /* ---------- tab 2 ---------- */
+
+  function calcBMI() {
+    var h = toInt(profile.height), w = toInt(profile.weight);
+    if (h < 100 || h > 250 || w < 20 || w > 300) return null;
+    var bmi = w / Math.pow(h / 100, 2);
+    var label, shortLabel, cls;
+    if (bmi < 18.5) { shortLabel = '저체중'; label = '저체중 범위'; cls = 'st-part'; }
+    else if (bmi < 23) { shortLabel = '정상'; label = '정상 범위'; cls = 'st-ok'; }
+    else if (bmi < 25) { shortLabel = '비만 전 단계'; label = '비만 전 단계'; cls = 'st-part'; }
+    else if (bmi < 30) { shortLabel = '1단계 비만'; label = '1단계 비만 범위'; cls = 'st-gap'; }
+    else if (bmi < 35) { shortLabel = '2단계 비만'; label = '2단계 비만 범위'; cls = 'st-gap'; }
+    else { shortLabel = '3단계 비만'; label = '3단계 비만 범위'; cls = 'st-gap'; }
+    return { value: bmi, label: label, shortLabel: shortLabel, cls: cls };
+  }
+
+  function updateBMI() {
+    var bmi = calcBMI();
+    var block = $('bmiBlock');
+    var valEl = $('bmiValue');
+    if (!bmi) {
+      valEl.textContent = '키와 몸무게를 입력해 주세요';
+      valEl.className = 'bmi-value';
+      $('bmiFill').style.width = '0%';
+      $('bmiPin').style.left = '0%';
+      block.classList.remove('has-bmi');
       return;
     }
-
-    // 미니 스코어 (6영역)
-    var ms = '';
-    AXES.forEach(function(a){
-      var v = res.cats[a.key];
-      ms += '<div class="mini-score' + (v < 50 ? ' low' : '') + '"><div class="lab">' + a.icon + ' ' + a.label + '</div><div class="num">' + v + '<small>점</small></div><div class="rbar"><i style="width:' + Math.max(6, v) + '%"></i></div></div>';
-    });
-    $('miniScores').innerHTML = ms;
-    $('miniScores').classList.remove('hidden');
-
-    // 먼저 점검할 곳
-    var wc = '';
-    if (res.weak.length){
-      res.weak.forEach(function(key, i){
-        var c = CATS[key], v = res.cats[key];
-        wc += '<div class="insight"><span class="tag">먼저 점검 ' + (i + 1) + ' · ' + v + '점</span>' +
-              '<h5>' + c.icon + ' ' + c.label + ' — ' + (v < 40 ? '지금 가장 약한 고리' : '한 칸만 보강하면 좋은 곳') + '</h5>' +
-              '<p>' + c.advice + '</p></div>';
-      });
-    } else {
-      wc = '<div class="insight warm"><span class="tag">먼저 점검할 곳 없음</span><h5>지금은 뚜렷하게 약한 영역이 없어요</h5><p>이 상태를 유지하는 것만으로 충분합니다. 1년에 한 번 보장 점검일만 정해 두세요.</p></div>';
-    }
-    $('weakCards').innerHTML = wc;
-    $('weakBlock').classList.remove('hidden');
-
-    // 강점 / 주의
-    var st = '', rk = '';
-    if (res.strong.length){
-      res.strong.forEach(function(key){ st += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — ' + CATS[key].good + '</li>'; });
-    } else {
-      st = '<li>아직 60점을 넘긴 영역이 없어요. 아래 처방 중 하나만 먼저 해 보면 첫 강점이 생깁니다.</li>';
-    }
-    res.weak.forEach(function(key){ rk += '<li>' + CATS[key].icon + ' ' + CATS[key].label + ' ' + res.cats[key] + '점 — ' + CATS[key].gap + '</li>'; });
-    if (!res.weak.length) rk = '<li>지금은 80점 아래로 떨어지는 영역이 없어요. 갱신·납입 일정만 챙기면 충분합니다.</li>';
-    $('resStrengths').innerHTML = st;
-    $('resRisks').innerHTML = rk;
-
-    $('adviceTitle').textContent = tier.adviceTitle;
-    $('adviceText').textContent = tier.advice;
-
-    // 인사이트
-    var sorted = AXES.slice().sort(function(a, b){ return res.cats[a.key] - res.cats[b.key]; });
-    var lowA = sorted[0], highA = sorted[sorted.length - 1];
-    var ins = '<div class="insight"><span class="tag">숫자로 보기</span><h5>가장 높은 영역 ' + highA.label + ' ' + res.cats[highA.key] + '점 · 가장 낮은 영역 ' + lowA.label + ' ' + res.cats[lowA.key] + '점</h5><p>보험 점수는 6개 영역 점수의 평균이에요. 점수는 상품 추천이 아니라 내 보장을 스스로 점검하는 출발점으로 써 주세요.</p></div>';
-    ins += '<div class="insight warm"><span class="tag">다음 단계</span><h5>1년에 한 번, 보장 점검일을 정하세요</h5><p>생일이나 연말처럼 기억하기 쉬운 날을 정해 실손 세대·진단비 한도·갱신 시점을 확인해 두면 보험료가 오를 때도 미리 대비할 수 있습니다.</p></div>';
-    $('resInsights').innerHTML = ins;
-
-    $('pdfPanelBadge').textContent = '🎁 이메일 1칸으로 즉시 받기';
-    $('pdfPanelTitle').textContent = '무료 맞춤 체크리스트 PDF';
-    $('pdfPanelDesc').innerHTML = '이메일과 연령대만 고르면 <b>5분 건강·자산 점검표(A4 2페이지)</b>가 바로 내려받아져요. 내 보험 점수 ' + res.score + '점 결과와 함께 보관해 두세요.';
-    $('restartBtn').textContent = '다시 점검하기';
+    valEl.innerHTML = '<b class="bmi-num">' + bmi.value.toFixed(1) + '</b><span class="bmi-state ' + bmi.cls + '"><i class="sdot"></i>' + bmi.shortLabel + '</span>';
+    var pos = Math.max(0, Math.min(1, (bmi.value - 15) / 20)) * 100;
+    $('bmiFill').style.width = pos + '%';
+    $('bmiPin').style.left = pos + '%';
+    block.classList.add('has-bmi');
   }
 
-  /* ---------- google form ---------- */
-  function postToForm(lead, res){
-    try{
+  function updateProfileUI() {
+    setInputIfDiff($('prBirth'), profile.birthYear);
+    setInputIfDiff($('prHeight'), profile.height);
+    setInputIfDiff($('prWeight'), profile.weight);
+    setInputIfDiff($('prIncome'), profile.income);
+    var age = getAge();
+    $('ageText').textContent = age ? age + '세(연도 기준)' : '';
+    if (age !== null && age >= 20 && age < 90 && !dbAge) {
+      var band = age < 30 ? '20대' : age < 40 ? '30대' : age < 50 ? '40대' : age < 60 ? '50대' : '60대 이상';
+      setDbAge(band);
+    }
+    var groups = document.querySelectorAll('[data-pseg]');
+    for (var i = 0; i < groups.length; i++) {
+      var seg = groups[i].getAttribute('data-pseg');
+      var btns = groups[i].querySelectorAll('[data-pval]');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].setAttribute('aria-pressed', profile[seg] === btns[j].getAttribute('data-pval') ? 'true' : 'false');
+      }
+    }
+    updateBMI();
+  }
+
+  function axisTileHTML(a, stats, rec) {
+    var arr = stats[a.id];
+    var n = arr.length;
+    var st = axisStateOf(n);
+    var sub = n === 0 ? '가입 보험 없음' : ('가입 보험 ' + n + '건');
+    var names = arr.map(function (p) { return p.name; }).join(' · ');
+    var pr = rec.items[a.id];
+    return '<div class="axis ' + st.cls + '" role="group" aria-label="' + a.name + ' ' + st.label + ' · 권장 ' + pr.label + '">' +
+      '<div class="axis-top"><span class="axis-name">' + a.name + '</span><span class="state ' + st.cls + '"><i class="sdot"></i>' + st.label + '</span></div>' +
+      '<div class="meter" aria-hidden="true"><i class="' + (n >= 1 ? 'on' : '') + '"></i><i class="' + (n >= 2 ? 'on' : '') + '"></i></div>' +
+      '<div class="axis-sub"><span class="prio ' + prioClass(pr.level) + '">' + pr.label + '</span> ' + sub + '</div>' +
+      (names ? '<div class="axis-pol">' + esc(names) + '</div>' : '') +
+    '</div>';
+  }
+
+  function renderAxes() {
+    var stats = axisStats();
+    var rec = computeRec();
+    var c = { ok: 0, part: 0, gap: 0 };
+    function tally(a) {
+      var n = stats[a.id].length;
+      if (n >= 2) c.ok++; else if (n === 1) c.part++; else c.gap++;
+    }
+    $('axesGrid').innerHTML = CORE_AXES.map(function (a) { tally(a); return axisTileHTML(a, stats, rec); }).join('');
+    $('axesGridExt').innerHTML = EXT_AXES.map(function (a) { return axisTileHTML(a, stats, rec); }).join('');
+    var extFilled = extFilledOf(stats);
+    $('axesSummary').textContent = '핵심 충분 ' + c.ok + ' · 보통 ' + c.part + ' · 부족 ' + c.gap + ' · 확장 ' + extFilled + '/6 채움';
+  }
+
+  function renderRec() {
+    var rec = computeRec();
+    var stats = axisStats();
+    var age = getAge();
+    var ctx = [];
+    if (age !== null) ctx.push(age + '세');
+    if (profile.gender) ctx.push(profile.gender);
+    if (profile.household) ctx.push(profile.household);
+    if (profile.job) ctx.push(profile.job);
+    if (toInt(profile.income) > 0) ctx.push('월 소득 ' + fmt(toInt(profile.income)) + '만 원');
+    $('recIntro').textContent = ctx.length
+      ? ctx.join(' · ') + ' 기준 — 기본 정보를 바꾸면 바로 다시 계산돼요.'
+      : '기본 정보를 입력하면 조건에 맞춰 바로 다시 계산돼요.';
+    var counts = { 3: 0, 2: 0, 1: 0 };
+    rec.list.forEach(function (it) { counts[it.level]++; });
+    $('recSummary').textContent = '핵심 ' + counts[3] + ' · 권장 ' + counts[2] + ' · 선택 ' + counts[1];
+    $('recList').innerHTML = rec.list.filter(function (it) { return it.axis.group === 'core'; }).map(function (it) {
+      var a = it.axis;
+      var n = stats[a.id].length;
+      var st = axisStateOf(n);
+      var g = rec.items[a.id];
+      var markerLeft = g.goalN >= 2 ? 'calc(100% - 2px)' : 'calc(60% - 1px)';
+      return '<div class="rec" data-rec="' + a.id + '">' +
+        '<div class="rec-top">' +
+          '<span class="prio ' + prioClass(it.level) + '">' + it.label + '</span>' +
+          '<span class="rec-name">' + a.name + '</span>' +
+          '<span class="state ' + st.cls + ' rec-cur"><i class="sdot"></i>' + st.label + '</span>' +
+        '</div>' +
+        '<div class="rec-gauge" aria-hidden="true"><i class="' + st.g + '" style="width:' + st.pct + '%"></i><b style="left:' + markerLeft + '"></b></div>' +
+        '<p class="rec-why"><span class="rec-goal' + (g.achieved ? ' done' : '') + '">목표 ' + g.goalLabel + (g.achieved ? ' 충족' : '') + '</span> · ' + esc(it.reason) + '</p>' +
+      '</div>';
+    }).join('');
+
+    $('recExtList').innerHTML = '<p class="rec-ext-head">생활·확장 6축 참고</p>' + rec.list.filter(function (it) { return it.axis.group === 'ext'; }).map(function (it) {
+      var a = it.axis;
+      var st = axisStateOf(stats[a.id].length);
+      return '<div class="rec-mini" data-recext="' + a.id + '">' +
+        '<div class="rec-mini-top">' +
+          '<span class="prio ' + prioClass(it.level) + '">' + it.label + '</span>' +
+          '<span class="rec-mini-name">' + a.name + '</span>' +
+          '<span class="state ' + st.cls + ' rec-cur"><i class="sdot"></i>' + st.label + '</span>' +
+        '</div>' +
+        '<p class="rec-why">' + esc(it.reason) + '</p>' +
+      '</div>';
+    }).join('');
+
+    var extra = '';
+    var income = toInt(profile.income);
+    if (income > 0) {
+      var incomeWon = income * 10000;
+      var lo = incomeWon * 0.05, hi = incomeWon * 0.08;
+      var total = totals().total;
+      var curLine;
+      if (total <= 0) curLine = '현재 등록된 보험료가 없어요.';
+      else {
+        var pct = total / incomeWon * 100;
+        var pos = total < lo ? '참고 범위보다 낮은 편이에요. 보험료보다 보장 공백을 먼저 확인하세요.'
+          : (total > hi ? '참고 범위보다 높은 편이에요. 중복 보장·불필요한 특약이 없는지 점검해 보세요.'
+            : '현재 월 보험료가 참고 범위 안에 있어요.');
+        curLine = '현재 월 보험료 ' + fmt(total) + '원(' + pct.toFixed(1) + '%) — ' + pos;
+      }
+      extra += '<div class="cp"><span class="cp-ic" aria-hidden="true">💳</span><div><div class="cp-title">월 소득 기준 참고 보험료 ' + fmt(Math.round(lo / 10000)) + '만~' + fmt(Math.round(hi / 10000)) + '만 원</div><p class="cp-body">' + curLine + '<br>일반적으로 안내되는 참고 범위(월 소득의 5~8% 안팎)이며 개인 여건에 따라 달라집니다.</p></div></div>';
+    } else {
+      extra += '<div class="cp"><span class="cp-ic" aria-hidden="true">💳</span><div><div class="cp-title">월 소득 기준 참고 보험료</div><p class="cp-body">월 소득을 입력하면 일반적으로 안내되는 참고 범위를 함께 보여드려요. 개인 여건에 따라 달라집니다.</p></div></div>';
+    }
+    var bmi = calcBMI();
+    if (bmi) {
+      extra += '<div class="cp"><span class="cp-ic" aria-hidden="true">💚</span><div><div class="cp-title">건강 관리 참고 · BMI ' + bmi.value.toFixed(1) + ' ' + bmi.label + '</div><p class="cp-body">일반 건강 관리·생활 습관 점검 참고용이며 의학적 진단이 아니에요. 보험 가입 심사·고지 의무는 별도로 보험사 안내를 확인하세요.</p></div></div>';
+    } else {
+      extra += '<div class="cp"><span class="cp-ic" aria-hidden="true">💚</span><div><div class="cp-title">건강 관리 참고</div><p class="cp-body">키와 몸무게를 입력하면 BMI 참고치를 함께 보여드려요. 의학적 진단이 아니에요.</p></div></div>';
+    }
+    $('recExtra').innerHTML = extra;
+  }
+
+  function renderRatio() {
+    var t = totals();
+    var income = toInt(profile.income);
+    var el = $('ratioBody');
+    if (t.total <= 0) {
+      el.innerHTML = '<p class="lead">보험을 추가하면 월 소득 대비 비중을 계산해요.</p>';
+      return;
+    }
+    if (income <= 0) {
+      el.innerHTML = '<p class="lead">월 소득(만원)을 입력하면 보험료 비중을 계산해요.</p>';
+      return;
+    }
+    var incomeWon = income * 10000;
+    var pct = t.total / incomeWon * 100;
+    var width = Math.max(0, Math.min(100, pct));
+    el.innerHTML = '<div class="ratio-num"><span class="ratio-pct">' + pct.toFixed(1) + '</span><span class="ratio-unit">%</span></div>' +
+      '<div class="ratio-bar" aria-hidden="true"><i style="width:' + width.toFixed(1) + '%"></i></div>' +
+      '<p class="ratio-formula">월 보험료 ' + fmt(t.total) + '원 ÷ 월 소득 ' + fmt(incomeWon) + '원</p>';
+  }
+
+  /* ---------- tab 3 (sim) ---------- */
+
+  function loadSim() {
+    ui.sim = {};
+    AXES.forEach(function (a) { if (lsGet(LS.sim + a.id) === '1') ui.sim[a.id] = true; });
+  }
+
+  function simProjection() {
+    var stats = axisStats();
+    var rec = computeRec();
+    var curCoreSum = 0, nextCoreSum = 0, curExtSum = 0, nextExtSum = 0;
+    var curExtFilled = 0, nextExtFilled = 0;
+    var rows = [], selected = [];
+    AXES.forEach(function (a, i) {
+      var n = stats[a.id].length;
+      var cur = axisStateOf(n);
+      var sel = !!ui.sim[a.id] && n < 2;
+      var nn = sel ? Math.min(2, n + 1) : n;
+      var nxt = axisStateOf(nn);
+      if (a.group === 'core') { curCoreSum += cur.pct; nextCoreSum += nxt.pct; }
+      else {
+        curExtSum += cur.pct; nextExtSum += nxt.pct;
+        if (n >= 1) curExtFilled++;
+        if (nn >= 1) nextExtFilled++;
+      }
+      var row = { axis: a, order: i, curN: n, newN: nn, cur: cur, nxt: nxt, selected: sel, prio: rec.items[a.id] };
+      rows.push(row);
+      if (sel) selected.push(row);
+    });
+    selected.sort(function (a, b) { return (b.prio.level - a.prio.level) || (a.order - b.order); });
+    var curScore = Math.round(curCoreSum / CORE_AXES.length);
+    var nextScore = Math.round(nextCoreSum / CORE_AXES.length);
+    var curExt = Math.round(curExtSum / EXT_AXES.length);
+    var nextExt = Math.round(nextExtSum / EXT_AXES.length);
+    return {
+      cur: curScore, next: nextScore, delta: nextScore - curScore,
+      curOverall: overallState(curScore), nextOverall: overallState(nextScore),
+      extScoreCur: curExt, extScoreNext: nextExt,
+      extFilledCur: curExtFilled, extFilledNext: nextExtFilled,
+      combinedCur: combinedIndex(curScore, curExt), combinedNext: combinedIndex(nextScore, nextExt),
+      rows: rows, selected: selected
+    };
+  }
+
+  function simRowHTML(r) {
+    var t = r.selected;
+    var stateHtml;
+    if (t && r.nxt.label !== r.cur.label) {
+      stateHtml = '<span class="sim-astate ' + r.cur.cls + '">' + r.cur.label + '</span>' +
+        '<span class="sim-astate-arrow" aria-hidden="true">→</span>' +
+        '<span class="sim-astate ' + r.nxt.cls + ' sim-pop">' + r.nxt.label + '</span>';
+    } else {
+      stateHtml = '<span class="sim-astate ' + r.cur.cls + '">' + r.cur.label + '</span>';
+    }
+    var addPct = Math.max(0, r.nxt.pct - r.cur.pct);
+    return '<div class="sim-arow' + (t ? ' is-sel' : '') + '" data-simrow="' + r.axis.id + '">' +
+      '<span class="sim-aname">' + r.axis.name + '</span>' +
+      '<span class="sim-abar' + (t ? ' has-add' : '') + (r.cur.pct > 0 ? ' has-cur' : '') + '" aria-hidden="true">' +
+        '<i class="sim-bar-cur" style="width:' + r.cur.pct + '%"></i>' +
+        (t ? '<i class="sim-bar-add" style="left:' + r.cur.pct + '%;width:' + addPct + '%"></i>' : '') +
+      '</span>' +
+      '<span class="sim-arow-state">' + stateHtml + '</span>' +
+    '</div>';
+  }
+
+  function simExtBarHTML(curFilled, nextFilled) {
+    var cells = '';
+    for (var i = 0; i < EXT_AXES.length; i++) {
+      var cls = i < curFilled ? 'cur' : (i < nextFilled ? 'add' : '');
+      cells += '<i' + (cls ? ' class="' + cls + '"' : '') + '></i>';
+    }
+    return cells;
+  }
+
+  function simChipHTML(r) {
+    var sel = !!ui.sim[r.axis.id];
+    var word = r.curN === 1 ? ' 보강' : ' 보장 추가';
+    var label = r.axis.name + (sel ? word + ' 빼기' : word + ' 담기') + ' · 우선순위 ' + r.prio.label;
+    return '<button type="button" class="chip sim-chip" data-sim="' + r.axis.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="' + label + '">' +
+      '<span class="cmark" aria-hidden="true">' + (sel ? '✓' : '＋') + '</span>' +
+      '<span>' + r.axis.name + word + '</span>' +
+      '<span class="chip-pri">' + r.prio.label + '</span>' +
+    '</button>';
+  }
+
+  function renderSim() {
+    var p = simProjection();
+    var changed = p.selected.length > 0;
+    var trans = p.curOverall.label !== p.nextOverall.label;
+    var addW = Math.max(0, p.next - p.cur);
+    var combDelta = p.combinedNext - p.combinedCur;
+    var extUp = p.extFilledNext > p.extFilledCur;
+
+    var deltaPill = (changed && p.delta > 0)
+      ? '<span class="sim-delta sim-pill" id="simDelta">+' + p.delta + '점</span>'
+      : '';
+    var hintHtml = changed ? '' : '<p class="sim-hint" id="simHint">아래 축을 눌러 채워 보세요</p>';
+
+    $('simCompare').innerHTML =
+      '<div class="sim-compare">' +
+        '<div class="sim-side">' +
+          '<span class="sim-cap">현재 확보분</span>' +
+          '<div class="sim-score"><b id="simCurScore">' + p.cur + '</b><span>점</span></div>' +
+          '<span class="sim-state ' + p.curOverall.cls + '" id="simCurState">(' + p.curOverall.label + ')</span>' +
+        '</div>' +
+        '<span class="sim-arrow" aria-hidden="true">→</span>' +
+        '<div class="sim-side sim-side-next' + (changed ? ' is-on' : '') + '">' +
+          '<span class="sim-cap">추가 후 예상</span>' +
+          '<div class="sim-score-row">' +
+            '<div class="sim-score"><b id="simNextScore">' + p.next + '</b><span>점</span></div>' +
+            deltaPill +
+          '</div>' +
+          '<span class="sim-state ' + p.nextOverall.cls + (trans ? ' sim-pop' : '') + '" id="simNextState">(' + p.nextOverall.label + ')</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="sim-hint-row">' + hintHtml + '</div>' +
+      '<div class="sim-bar' + (addW > 0 ? ' has-add' : '') + (p.cur > 0 ? ' has-cur' : '') + '" role="img" aria-label="현재 ' + p.cur + '점, 예상 ' + p.next + '점, 100점 만점">' +
+        '<i class="sim-bar-cur" style="width:' + p.cur + '%"></i>' +
+        (addW > 0 ? '<i class="sim-bar-add" style="left:' + p.cur + '%;width:' + addW + '%"></i>' : '') +
+        '<span class="sim-tick" style="left:40%"></span>' +
+        '<span class="sim-tick" style="left:75%"></span>' +
+      '</div>' +
+      '<div class="sim-scale" aria-hidden="true"><span>0</span><span>40 보통</span><span>75 충분</span><span>100</span></div>' +
+      '<div class="sim-legend"><span><i class="sim-swatch cur" aria-hidden="true"></i>현재 확보분</span><span><i class="sim-swatch add" aria-hidden="true"></i>추가분</span><span><i class="sim-swatch gap" aria-hidden="true"></i>부족</span></div>' +
+      '<div class="sim-ext" id="simExtBlock">' +
+        '<div class="sim-ext-top">' +
+          '<span class="sim-ext-cap">생활·확장 6축 준비도</span>' +
+          '<span class="sim-ext-val"><b id="simExtFillCur">' + p.extFilledCur + '/6</b> → <b id="simExtFillNext"' + (extUp ? ' class="up"' : '') + '>' + p.extFilledNext + '/6</b> 채움</span>' +
+        '</div>' +
+        '<div class="sim-ext-bar" aria-hidden="true">' + simExtBarHTML(p.extFilledCur, p.extFilledNext) + '</div>' +
+        '<div class="sim-ext-sub">확장 점수 <span id="simExtScoreCur">' + p.extScoreCur + '</span> → <span id="simExtScoreNext">' + p.extScoreNext + '</span>점</div>' +
+      '</div>' +
+      '<div class="sim-combined" id="simCombined">통합 지수 <b id="simCombinedCur">' + p.combinedCur + '</b> → <b id="simCombinedNext">' + p.combinedNext + '</b>' +
+        '<span class="sim-delta' + (combDelta > 0 ? '' : ' quiet') + '" id="simCombinedDelta">' + (combDelta > 0 ? '+' + combDelta + '점' : '±0점') + '</span>' +
+        '<span class="sim-comb-cap">(핵심 70% + 확장 30%)</span></div>';
+
+    var coreRows = p.rows.filter(function (r) { return r.axis.group === 'core'; }).map(simRowHTML).join('');
+    var extRows = p.rows.filter(function (r) { return r.axis.group === 'ext'; }).map(simRowHTML).join('');
+    $('simAxes').innerHTML = '<div class="sim-axrows">' +
+      '<div class="sim-axgroup"><span>핵심 보장 축</span></div>' + coreRows +
+      '<div class="sim-axgroup"><span>생활·확장 보장 축</span><span class="sim-axgroup-meta' + (extUp ? ' up' : '') + '" id="simExtGroupFill"><b>' + p.extFilledCur + '/6</b> → <b>' + p.extFilledNext + '/6</b> 채움</span></div>' + extRows +
+    '</div>';
+
+    var selectable = p.rows.filter(function (r) { return r.curN < 2; });
+    selectable.sort(function (a, b) { return (b.prio.level - a.prio.level) || (a.order - b.order); });
+    if (selectable.length) {
+      var coreSel = selectable.filter(function (r) { return r.axis.group === 'core'; });
+      var extSel = selectable.filter(function (r) { return r.axis.group === 'ext'; });
+      $('simChips').innerHTML =
+        '<div class="sim-group"><div class="sim-group-label">핵심 보장 축</div>' +
+          (coreSel.length
+            ? '<div class="chips" role="group" aria-label="핵심 보장 축 선택">' + coreSel.map(simChipHTML).join('') + '</div>'
+            : '<p class="mini-note">핵심 보장 축은 모두 충분 상태예요.</p>') +
+        '</div>' +
+        '<div class="sim-group"><div class="sim-group-label">추가·생활 보장 축</div>' +
+          (extSel.length
+            ? '<div class="chips" role="group" aria-label="추가·생활 보장 축 선택">' + extSel.map(simChipHTML).join('') + '</div>'
+            : '<p class="mini-note">추가·생활 보장 축은 모두 충분 상태예요.</p>') +
+        '</div>';
+      $('simPickCount').textContent = selectable.length + '개 중 ' + p.selected.length + '개 선택';
+    } else {
+      $('simChips').innerHTML = '<p class="lead good">12개 축 모두 충분 상태예요. 한도·조건 점검을 이어가세요.</p>';
+      $('simPickCount').textContent = '모두 충분';
+    }
+
+    var resetBtn = $('simReset');
+    var anySelected = p.selected.length > 0;
+    resetBtn.hidden = !anySelected;
+
+    if (anySelected) {
+      $('simSelected').innerHTML = '<div class="subhead"><h3>선택한 축 체크 포인트</h3></div>' +
+        p.selected.map(function (r) {
+          var a = r.axis;
+          var point = r.curN === 0 ? a.gap : a.full;
+          var pr = r.prio;
+          var transTxt = r.nxt.label !== r.cur.label ? r.cur.label + ' → ' + r.nxt.label : r.nxt.label;
+          return '<div class="cp sim-sel" data-selaxis="' + a.id + '">' +
+            '<span class="cp-ic" aria-hidden="true">🎯</span>' +
+            '<div class="sim-sel-body">' +
+              '<div class="cp-title">' + a.name + ' <span class="prio ' + prioClass(pr.level) + '">' + pr.label + '</span> <span class="state ' + r.nxt.cls + '"><i class="sdot"></i>' + transTxt + '</span></div>' +
+              '<p class="cp-body">' + esc(point) + '</p>' +
+              '<button type="button" class="btn btn-soft sim-add" data-add-axis="' + a.id + '">＋ 실제 보험으로 추가</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+    } else {
+      $('simSelected').innerHTML = '';
+    }
+  }
+
+  /* ---------- tab 4 · 유익 정보 ---------- */
+
+  function tipRead(id) { return lsGet(LS.read + id) === '1'; }
+
+  function renderTipCatChips() {
+    var seen = {}, order = [];
+    Object.keys(TIP_CATS).forEach(function (k) {
+      for (var i = 0; i < TIPS.length; i++) {
+        if (TIPS[i].cat === k) { seen[k] = 1; order.push(k); return; }
+      }
+    });
+    TIPS.forEach(function (t) {
+      if (!seen[t.cat]) { seen[t.cat] = 1; order.push(t.cat); }
+    });
+    if (ui.tipCat !== 'all' && !seen[ui.tipCat]) ui.tipCat = 'all';
+    var chips = [{ key: 'all', label: '전체' }].concat(order.map(function (k) { return { key: k, label: TIP_CATS[k] || k }; }));
+    $('tipCats').innerHTML = chips.map(function (c) {
+      return '<button type="button" class="chip" data-tcat="' + esc(c.key) + '" aria-pressed="' + (c.key === ui.tipCat ? 'true' : 'false') + '">' + esc(c.label) + '</button>';
+    }).join('');
+  }
+
+  function renderTips() {
+    var q = ui.tipQuery.trim().toLowerCase();
+    var list = TIPS.filter(function (t) {
+      if (ui.tipCat !== 'all' && t.cat !== ui.tipCat) return false;
+      if (q && t._search.indexOf(q) < 0) return false;
+      return true;
+    });
+    var readCount = 0;
+    TIPS.forEach(function (t) { if (tipRead(t.id)) readCount++; });
+    $('tipsUpdatedText').textContent = '최근 업데이트: ' + tipsUpdatedAt + ' · 정기 자동 갱신';
+    $('readCount').textContent = readCount === TIPS.length ? TIPS.length + '개 카드 모두 읽었어요' : ('읽은 카드 ' + readCount + ' / ' + TIPS.length);
+    $('readFill').style.width = (readCount / TIPS.length * 100) + '%';
+    renderTipCatChips();
+    $('tipClear').hidden = ui.tipQuery === '';
+    if (!list.length) {
+      $('tipList').innerHTML = '<div class="tip-empty"><p class="empty-title">찾는 카드가 없어요</p><p class="empty-desc" style="margin:0">검색어를 바꾸거나 다른 분류를 골라 보세요.</p></div>';
+      return;
+    }
+    $('tipList').innerHTML = list.map(function (t) {
+      var read = tipRead(t.id);
+      var open = !!ui.openTips[t.id];
+      var catLabel = TIP_CATS[t.cat] || t.cat || '보험 상식';
+      var srcBits = [];
+      if (t.updatedAt) srcBits.push('갱신 ' + esc(t.updatedAt));
+      if (t.source) srcBits.push(esc(t.source));
+      return '<article class="tip">' +
+        '<button type="button" class="tip-head" data-tip="' + esc(t.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="tipb-' + esc(t.id) + '">' +
+          '<span class="tip-mark">' + (read
+            ? '<span class="tip-read" aria-hidden="true">✓</span>'
+            : '<i class="udot" aria-hidden="true"></i>') + '</span>' +
+          '<span class="tip-main">' +
+            '<span class="tip-cat">' + esc(catLabel) + (t.isNew ? '<span class="new-tag">NEW</span>' : '') + '</span>' +
+            '<span class="tip-title">' + esc(t.title) + '</span>' +
+            '<span class="tip-sum">' + esc(t.summary) + '</span>' +
+          '</span>' +
+          '<span class="tip-chev" aria-hidden="true">▾</span>' +
+        '</button>' +
+        '<div class="tip-body" id="tipb-' + esc(t.id) + '"' + (open ? '' : ' hidden') + '>' +
+          (t.bullets.length ? '<ul class="tip-ul">' + t.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
+          (t.check ? '<p class="tip-check"><b>확인할 곳</b> ' + esc(t.check) + '</p>' : '') +
+          (srcBits.length ? '<p class="tip-src">' + srcBits.join(' · ') + '</p>' : '') +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  /* ---------- refresh ---------- */
+
+  function refreshDerived() {
+    renderHero();
+    updateProfileUI();
+    renderSummary();
+    renderAxes();
+    renderRec();
+    renderRatio();
+    renderSim();
+  }
+
+  function refreshAll() {
+    renderPolicies();
+    refreshDerived();
+  }
+
+  /* ---------- tabs ---------- */
+
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = [$('panel-0'), $('panel-1'), $('panel-2'), $('panel-3')];
+
+  function setTab(i, silent) {
+    if (!(i >= 0 && i <= 3)) i = 0;
+    ui.tab = i;
+    for (var k = 0; k < tabBtns.length; k++) {
+      var on = (k === i);
+      tabBtns[k].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabBtns[k].tabIndex = on ? 0 : -1;
+    }
+    for (var p = 0; p < panels.length; p++) panels[p].hidden = (p !== i);
+    try { sessionStorage.setItem(LS.tab, String(i)); } catch (e) {}
+    if (!silent) window.scrollTo(0, 0);
+  }
+
+  /* ---------- sheet ---------- */
+
+  function buildCoversPicks() {
+    function pickHTML(a) {
+      return '<button type="button" class="pck" role="checkbox" aria-checked="false" data-cover="' + a.id + '">' +
+        '<span class="cbox" aria-hidden="true">✓</span>' +
+        '<span>' + a.name + '</span>' +
+      '</button>';
+    }
+    $('pfCovers').innerHTML = CORE_AXES.map(pickHTML).join('');
+    $('pfCoversExt').innerHTML = EXT_AXES.map(pickHTML).join('');
+  }
+
+  function syncFormUI() {
+    var i, j;
+    var segs = document.querySelectorAll('#policyForm [data-seg]');
+    for (i = 0; i < segs.length; i++) {
+      var seg = segs[i].getAttribute('data-seg');
+      var btns = segs[i].querySelectorAll('button[data-val]');
+      for (j = 0; j < btns.length; j++) {
+        btns[j].setAttribute('aria-pressed', String(formState[seg]) === btns[j].getAttribute('data-val') ? 'true' : 'false');
+      }
+    }
+    var picks = document.querySelectorAll('#policyForm .pck[data-cover]');
+    for (i = 0; i < picks.length; i++) {
+      picks[i].setAttribute('aria-checked', formState.covers[picks[i].getAttribute('data-cover')] ? 'true' : 'false');
+    }
+  }
+
+  function openSheet(policy, presetCover) {
+    var defCat = policy ? policy.category : (ui.filter !== 'all' ? ui.filter : 'life');
+    formState = {
+      id: policy ? policy.id : null,
+      category: defCat,
+      companyType: policy ? policy.companyType : (defCat === 'life' ? 'life' : 'nonlife'),
+      renewal: policy ? policy.renewal : 'nonrenew',
+      covers: {},
+      isSample: policy ? !!policy.sample : false
+    };
+    if (policy) {
+      policy.covers.forEach(function (c) { formState.covers[c] = true; });
+    } else if (presetCover && AXIS_MAP[presetCover]) {
+      formState.covers[presetCover] = true;
+    }
+    $('sheetTitle').textContent = policy ? '보험 수정' : '보험 추가';
+    $('fmCompany').value = policy ? policy.company : '';
+    $('fmName').value = policy ? policy.name : '';
+    $('fmPremium').value = policy ? fmt(policy.premium) : '';
+    $('fmPayment').value = policy ? policy.payment : '';
+    $('formErr').hidden = true;
+    $('formErr').textContent = '';
+    $('delConfirm').hidden = true;
+    $('deleteBtn').hidden = !policy;
+    $('sampleNote').hidden = !(policy && policy.sample);
+    syncFormUI();
+    $('sheetLayer').hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { $('sheet').focus({ preventScroll: true }); } catch (e) { $('sheet').focus(); }
+  }
+
+  function closeSheet() {
+    $('sheetLayer').hidden = true;
+    $('delConfirm').hidden = true;
+    document.body.style.overflow = '';
+    formState = null;
+  }
+
+  function openImport() {
+    $('importLayer').hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { $('importSheet').focus({ preventScroll: true }); } catch (e) { $('importSheet').focus(); }
+  }
+
+  function closeImport() {
+    $('importLayer').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function showFormErr(msg) {
+    $('formErr').textContent = msg;
+    $('formErr').hidden = false;
+  }
+
+  /* ---------- toast ---------- */
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Google Form · 체크리스트 PDF ---------- */
+
+  function postToForm(lead, s) {
+    try {
       var e = GFORM.entity;
       var f = document.createElement('form');
       f.method = 'POST';
       f.action = GFORM.base + '/formResponse';
       f.target = 'gformSink';
       f.style.display = 'none';
-      function add(name, value){
+      function add(name, value) {
         if (value === undefined || value === null || value === '') return;
         var input = document.createElement('input');
         input.type = 'hidden';
@@ -590,28 +2505,24 @@
         input.value = value;
         f.appendChild(input);
       }
-      var tier = tierOf(res.score);
       add(e.name, lead.name || '익명');
       add(e.age, lead.age || '미입력');
-      add(e.grade, '⑥ 내 보험 점수는? · ' + tier.name + ' ' + res.score + '점');
-      if (res.shared || !res.cats.silson){
-        add(e.scores, '공유 결과 ' + res.score + '점 (' + tier.name + ')');
-      } else {
-        var weakLabels = (res.weak || []).map(function(k){ return CATS[k].short; }).join('·');
-        add(e.scores, '보험점수 ' + res.score + ' / 실손 ' + res.cats.silson + ' · 진단비 ' + res.cats.diag + ' · 수술입원 ' + res.cats.hosp + ' · 사망가족 ' + res.cats.family + ' · 갱신보험료 ' + res.cats.renew + ' · 청구관리 ' + res.cats.manage + (weakLabels ? ' / 취약 ' + weakLabels : ''));
-      }
-      (lead.concerns || []).forEach(function(c){ add(e.interests, c); });
+      add(e.grade, '⑥ 내 보험 점수는? · 핵심 6축 ' + s.coreScore + '점(' + s.ov.label + ') · 통합 ' + s.combined + '점');
+      var axisLine = AXES.map(function (a) { return a.name + ' ' + axisStateOf(s.stats[a.id].length).pct; }).join(' · ');
+      var weak = AXES.filter(function (a) { return s.stats[a.id].length === 0; }).map(function (a) { return a.name; });
+      add(e.scores, '보험점수 핵심 ' + s.coreScore + '(' + s.ov.label + ') / 통합 ' + s.combined + ' / 확장 ' + s.extFilled + ' of 6 / ' + axisLine + (weak.length ? ' / 부족 ' + weak.join('·') : ''));
+      (lead.concerns || []).forEach(function (c) { add(e.interests, c); });
       add(e.phone, lead.phone);
       add(e.email, lead.email);
       add(e.referrer, withChannel(lead.referrer));
       document.body.appendChild(f);
       f.submit();
       setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 1500);
-    } catch(err){}
+    } catch (err) {}
   }
 
-  function triggerChecklistDownload(){
-    try{
+  function triggerChecklistDownload() {
+    try {
       var a = document.createElement('a');
       a.href = CHECKLIST_PDF;
       a.download = CHECKLIST_PDF_NAME;
@@ -620,10 +2531,10 @@
       a.click();
       a.remove();
       return true;
-    } catch(e){ return false; }
+    } catch (e) { return false; }
   }
 
-  function updatePdfPanel(){
+  function updatePdfPanel() {
     $('dbEmailForm').classList.add('hidden');
     $('pdfActions').classList.remove('hidden');
     $('pdfPanelBadge').textContent = '✅ PDF 준비 완료';
@@ -633,107 +2544,34 @@
     $('pdfPanel').classList.remove('locked');
   }
 
-  function showDbError(errId, msg, fieldId){
+  function showDbError(errId, msg, fieldId) {
     var err = $(errId);
-    if (err){ err.textContent = msg; err.classList.remove('hidden'); }
+    if (err) { err.textContent = msg; err.classList.remove('hidden'); }
     var el = fieldId ? $(fieldId) : null;
     if (!el) return;
-    if (el.type === 'checkbox'){ el.focus(); return; }
+    if (el.type === 'checkbox') { el.focus(); return; }
     el.classList.add('invalid');
-    try { el.scrollIntoView({ behavior:'smooth', block:'center' }); el.focus({ preventScroll:true }); } catch(e){}
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); } catch (e) {}
   }
-  function clearDbError(errId, fieldId){
+  function clearDbError(errId, fieldId) {
     var err = $(errId); if (err) err.classList.add('hidden');
     var el = fieldId ? $(fieldId) : null; if (el && el.type !== 'checkbox') el.classList.remove('invalid');
   }
 
-  /* ---------- events ---------- */
-  $('startBtn').addEventListener('click', function(){
-    qIndex = 0; answers = []; sharedView = false;
-    $('restartBtn').textContent = '다시 점검하기';
-    renderQuestion(); showView('viewQuiz');
-  });
-  $('prevQBtn').addEventListener('click', function(){ if (qIndex > 0){ qIndex -= 1; renderQuestion(); } });
-  $('quitBtn').addEventListener('click', function(){ answers = []; qIndex = 0; showView('viewIntro'); });
+  function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
-  $('dbEmailSubmit').addEventListener('click', function(){
-    var email = $('dbEmail').value.trim();
-    if (!isValidEmail(email)){ showDbError('dbEmailErr', '이메일 형식을 확인해 주세요. (예: example@email.com)', 'dbEmail'); return; }
-    if (DB_AGE_REQUIRED && !dbAge){ showDbError('dbEmailErr', '연령대를 선택해 주세요. (폼 필수 항목)', 'dbAgeField'); return; }
-    if (!$('dbConsent').checked){ showDbError('dbEmailErr', '개인정보 수집·이용에 동의해 주세요.', 'dbConsent'); return; }
-    if (!current || !current.lead) return;
-    clearDbError('dbEmailErr', 'dbEmail');
-
-    var lead = current.lead;
-    lead.email = email;
-    lead.age = dbAge || '미입력';
-    if (!lead.emailSent){ postToForm(lead, current.res); lead.emailSent = true; }
-    updatePdfPanel();
-    triggerChecklistDownload();
-    showToast('체크리스트 PDF를 내려받았어요! 아래 버튼으로 다시 열 수 있어요');
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(btn){
-    btn.addEventListener('click', function(){
-      Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      dbAge = btn.dataset.age;
-      clearDbError('dbEmailErr');
+  var dbAge = '';
+  function setDbAge(band) {
+    dbAge = band;
+    Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function (b) {
+      b.classList.toggle('active', b.dataset.age === band);
     });
-  });
-
-  $('dbVipSubmit').addEventListener('click', function(){
-    var phone = $('dbPhone').value.trim();
-    var digits = phone.replace(/[^0-9]/g, '');
-    if (!phone || digits.length < 9 || digits.length > 11){ showDbError('vipErr', '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'dbPhone'); return; }
-    if (DB_AGE_REQUIRED && !dbAge){ showDbError('vipErr', '위 체크리스트 카드에서 연령대를 먼저 선택해 주세요.', 'dbAgeField'); return; }
-    if (!$('vipConsent').checked){ showDbError('vipErr', '연락처 수집·이용에 동의해 주세요.', 'vipConsent'); return; }
-    if (!current || !current.lead) return;
-    clearDbError('vipErr', 'dbPhone');
-    var lead = current.lead;
-    lead.phone = phone;
-    lead.age = dbAge || '미입력';
-    if (!lead.phoneSent){ postToForm(lead, current.res); lead.phoneSent = true; }
-    $('vipForm').classList.add('hidden');
-    $('vipDone').classList.remove('hidden');
-    showToast('1:1 무료 상담 추첨에 응모했어요');
-  });
-
-  $('dbEmail').addEventListener('input', function(){ clearDbError('dbEmailErr', 'dbEmail'); });
-  $('dbPhone').addEventListener('input', function(){ clearDbError('vipErr', 'dbPhone'); });
-  $('dbConsent').addEventListener('change', function(){ clearDbError('dbEmailErr'); });
-  $('vipConsent').addEventListener('change', function(){ clearDbError('vipErr'); });
-
-  /* ---------- share ---------- */
-  function resultLink(){
-    if (!current) return PAGE_URL;
-    return PAGE_URL + '?s=' + current.res.score;
-  }
-  async function copyText(text, okMsg){
-    if (navigator.maxTouchPoints > 0 && navigator.share){
-      try { await navigator.share({ title:'내 보험 점수는? · 1분 보험 점검 테스트', text:text }); return; }
-      catch(e){ if (e && e.name === 'AbortError') return; }
-    }
-    $('shareBoxText').value = text;
-    $('shareBoxWrap').classList.remove('hidden');
-    try { await navigator.clipboard.writeText(text); showToast(okMsg); }
-    catch(e){ $('shareBoxText').focus(); $('shareBoxText').select(); showToast('아래 문구를 길게 눌러 복사해 주세요'); }
   }
 
-  $('shareTestLinkBtn').addEventListener('click', function(){
-    var text = '실손·진단비·수술·입원·사망·갱신·청구 습관 8문항, 약 1분이면 내 보험 점수(0~100점)와 유형이 나옵니다.\n' + PAGE_URL;
-    copyText(text, '테스트 링크를 복사했어요');
-  });
-  $('topShareLinkBtn').addEventListener('click', function(){ $('shareTestLinkBtn').click(); });
-  $('shareResultLinkBtn').addEventListener('click', function(){
-    if (!current) return;
-    var text = '내 보험 점수는 ' + current.res.score + '점 · ' + current.tier.em + ' ' + current.tier.name + '\n8문항 · 약 1분이면 내 보험 점수도 확인할 수 있어요.\n' + resultLink();
-    copyText(text, '결과 링크를 복사했어요');
-  });
+  /* ---------- 결과 공유 카드 (canvas) ---------- */
 
-  /* ---------- result card (canvas) ---------- */
-  var CARD_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-  function rr(ctx, x, y, w, h, r){
+  var CARD_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  function rr(ctx, x, y, w, h, r) {
     var v = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
     ctx.moveTo(x + v, y);
@@ -743,15 +2581,15 @@
     ctx.arcTo(x, y, x + w, y, v);
     ctx.closePath();
   }
-  function fit(ctx, text, maxWidth){
+  function fit(ctx, text, maxWidth) {
     if (ctx.measureText(text).width <= maxWidth) return text;
     var t = String(text);
     while (t.length > 2 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
     return t + '…';
   }
-  function wrap(ctx, text, maxWidth, maxLines){
+  function wrap(ctx, text, maxWidth, maxLines) {
     var words = String(text).split(' '), lines = [], line = '';
-    words.forEach(function(w){
+    words.forEach(function (w) {
       var test = line ? line + ' ' + w : w;
       if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
       else line = test;
@@ -761,117 +2599,125 @@
     return lines;
   }
 
-  function buildCard(){
-    var res = current.res, tier = current.tier;
-    var W = 720, H = 980;
+  function buildCard() {
+    var s = scoreSummary();
+    var W = 720, H = 1080;
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
     ctx.fillStyle = '#F8F3ED'; ctx.fillRect(0, 0, W, H);
 
-    var g = ctx.createLinearGradient(0, 0, W, 560);
+    var g = ctx.createLinearGradient(0, 0, W, 600);
     g.addColorStop(0, '#16403A'); g.addColorStop(0.62, '#1E5B52'); g.addColorStop(1, '#2A7A6C');
     ctx.fillStyle = g;
-    rr(ctx, 0, 0, W, 560, 0); ctx.fill();
+    rr(ctx, 0, 0, W, 600, 0); ctx.fill();
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#F2C97F';
     ctx.font = 'bold 17px ' + CARD_FONT;
-    ctx.fillText('HEALTH & ASSET LAB · REPORT 09', 52, 62);
+    ctx.fillText('HEALTH & ASSET LAB · REPORT 09', 52, 60);
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 30px ' + CARD_FONT;
-    ctx.fillText('내 보험 점수는?', 52, 108);
+    ctx.fillText('내 보험 점수는?', 52, 106);
 
     ctx.fillStyle = '#F6D38A';
-    ctx.font = 'bold 108px ' + CARD_FONT;
-    ctx.fillText(res.score + '점', 48, 250);
+    ctx.font = 'bold 104px ' + CARD_FONT;
+    ctx.fillText(s.coreScore + '점', 46, 238);
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 40px ' + CARD_FONT;
-    ctx.fillText(tier.em + ' ' + tier.name, 52, 316);
+    ctx.font = 'bold 34px ' + CARD_FONT;
+    ctx.fillText('핵심 6축 보장 점수 · ' + s.ov.label, 52, 298);
 
     ctx.fillStyle = '#CFE6E4';
-    ctx.font = '19px ' + CARD_FONT;
-    wrap(ctx, tier.tag, 600, 2).forEach(function(line, i){ ctx.fillText(line, 52, 360 + i * 28); });
+    ctx.font = '20px ' + CARD_FONT;
+    ctx.fillText('통합 지수 ' + s.combined + '점 · 생활·확장 6축 ' + s.extFilled + '/6 채움', 52, 338);
+    ctx.font = '16px ' + CARD_FONT;
+    ctx.fillText('핵심 6축 70% + 확장 6축 30% 기준', 52, 366);
 
     ctx.fillStyle = 'rgba(255,255,255,.1)';
-    rr(ctx, 52, 430, W - 104, 100, 22); ctx.fill();
+    rr(ctx, 52, 398, W - 104, 122, 22); ctx.fill();
     ctx.fillStyle = '#CFE6E4';
-    ctx.font = 'bold 16px ' + CARD_FONT;
-    ctx.fillText('6가지 보험 영역 점검', 76, 466);
+    ctx.font = 'bold 15px ' + CARD_FONT;
+    ctx.fillText('나의 한달 보험료', 76, 432);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 24px ' + CARD_FONT;
-    ctx.fillText('8문항 · 약 1분 · 0~100점 보험 점수', 76, 506);
+    ctx.font = 'bold 28px ' + CARD_FONT;
+    ctx.fillText(fmt(s.t.total) + '원 · 총 ' + policies.length + '건', 76, 470);
+    ctx.fillStyle = '#CFE6E4';
+    ctx.font = '15px ' + CARD_FONT;
+    ctx.fillText('생명 ' + fmt(s.t.sum.life) + ' · 건강 ' + fmt(s.t.sum.health) + ' · 손해 ' + fmt(s.t.sum.damage), 76, 499);
 
     /* white panel */
     ctx.fillStyle = '#FFFFFF';
-    rr(ctx, 24, 588, W - 48, 348, 28); ctx.fill();
-    ctx.strokeStyle = '#E7DCD0'; ctx.lineWidth = 2; rr(ctx, 24, 588, W - 48, 348, 28); ctx.stroke();
+    rr(ctx, 24, 560, W - 48, 440, 28); ctx.fill();
+    ctx.strokeStyle = '#E7DCD0'; ctx.lineWidth = 2; rr(ctx, 24, 560, W - 48, 440, 28); ctx.stroke();
 
     ctx.fillStyle = '#0B6A61';
     ctx.font = 'bold 17px ' + CARD_FONT;
-    ctx.fillText('먼저 점검할 곳', 52, 632);
-    var y = 676;
-    if (res.weak.length){
-      res.weak.forEach(function(k){
-        ctx.fillStyle = '#1E2723';
-        ctx.font = 'bold 24px ' + CARD_FONT;
-        ctx.fillText(CATS[k].icon + ' ' + CATS[k].label + '  ' + res.cats[k] + '점', 52, y);
-        y += 56;
-      });
-    } else {
+    ctx.fillText('핵심 6축 현황', 52, 602);
+
+    CORE_AXES.forEach(function (a, i) {
+      var n = s.stats[a.id].length;
+      var st = axisStateOf(n);
+      var col = i % 2, row = Math.floor(i / 2);
+      var x = col === 0 ? 52 : 380;
+      var y = 648 + row * 106;
       ctx.fillStyle = '#1E2723';
-      ctx.font = 'bold 24px ' + CARD_FONT;
-      ctx.fillText(current.shared ? '직접 점검하면 먼저 볼 곳까지' : '뚜렷하게 약한 영역 없음', 52, y);
-      y += 56;
-    }
+      ctx.font = 'bold 25px ' + CARD_FONT;
+      ctx.fillText(a.name, x, y);
+      var nameW = ctx.measureText(a.name).width;
+      ctx.fillStyle = st.cls === 'st-ok' ? '#0B6A61' : (st.cls === 'st-part' ? '#8A6412' : '#A8442F');
+      ctx.font = 'bold 20px ' + CARD_FONT;
+      ctx.fillText(st.label, x + nameW + 12, y);
+      ctx.fillStyle = '#647069';
+      ctx.font = '16px ' + CARD_FONT;
+      ctx.fillText(n + '건 · ' + st.pct + '점', x, y + 28);
+    });
 
     ctx.fillStyle = '#647069';
-    ctx.font = '17px ' + CARD_FONT;
-    ctx.fillText('실손 · 진단비 · 수술·입원 · 사망·가족 · 갱신·보험료 · 청구', 52, 792);
-
-    ctx.fillStyle = '#C9A227';
-    rr(ctx, 52, 814, 330, 50, 14); ctx.fill();
-    ctx.fillStyle = '#231802';
-    ctx.font = 'bold 18px ' + CARD_FONT;
-    ctx.textAlign = 'center';
-    ctx.fillText('내 보험 점수 확인하기', 217, 846);
-    ctx.textAlign = 'left';
-
-    ctx.fillStyle = '#8A9AA0';
     ctx.font = '15px ' + CARD_FONT;
-    ctx.fillText('health-mbti-lab.github.io/insurance-score', 52, 902);
+    ctx.fillText('생활·확장 6축 ' + s.extFilled + '/6 채움 · 실제 보장은 증권·약관으로 확인하세요', 52, 962);
+
+    /* bottom */
+    ctx.fillStyle = '#C9A227';
+    rr(ctx, 52, 1022, 300, 46, 14); ctx.fill();
+    ctx.fillStyle = '#231802';
+    ctx.font = 'bold 17px ' + CARD_FONT;
+    ctx.textAlign = 'center';
+    ctx.fillText('내 보험 점수 확인하기', 202, 1052);
     ctx.textAlign = 'right';
-    ctx.fillText('건강 및 자산관리 연구소', 668, 902);
+    ctx.fillStyle = '#8A9AA0';
+    ctx.font = '14px ' + CARD_FONT;
+    ctx.fillText('health-mbti-lab.github.io/insurance-score', 668, 1048);
+    ctx.fillText('건강 및 자산관리 연구소', 668, 1068);
     ctx.textAlign = 'left';
 
     return cv.toDataURL('image/png');
   }
 
-  function dataUrlToFile(dataUrl, filename){
-    try{
+  function dataUrlToFile(dataUrl, filename) {
+    try {
       var parts = dataUrl.split(',');
-      var mime = (parts[0].match(/:(.*?);/) || [null,'image/png'])[1];
+      var mime = (parts[0].match(/:(.*?);/) || [null, 'image/png'])[1];
       var bin = atob(parts[1]);
       var bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
       return new File([bytes], filename, { type: mime });
-    } catch(e){ return null; }
+    } catch (e) { return null; }
   }
 
-  async function shareResultCard(fromTop){
-    if (!current) return;
+  async function shareResultCard() {
+    var s = scoreSummary();
     var dataUrl = buildCard();
-    var fname = 'insurance-score-' + current.res.score + '.png';
-    $('shareCardPreview').src = dataUrl; $('downloadCardLink').href = dataUrl; $('downloadCardLink').download = fname;
+    var fname = 'insurance-score-' + s.coreScore + '.png';
+    $('shareCardPreview').src = dataUrl;
+    $('downloadCardLink').href = dataUrl;
+    $('downloadCardLink').download = fname;
     $('shareCardWrap').classList.remove('hidden');
-    $('topShareCardPreview').src = dataUrl; $('topShareCardSave').href = dataUrl; $('topShareCardSave').download = fname;
-    $('topShareCardWrap').classList.remove('hidden');
-    if (!fromTop) $('shareCardWrap').scrollIntoView({ behavior:'smooth', block:'center' });
+    $('shareCardWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
     var file = dataUrlToFile(dataUrl, fname);
-    if (navigator.maxTouchPoints > 0 && file && navigator.share && navigator.canShare && navigator.canShare({ files:[file] })){
-      navigator.share({ files:[file] }).catch(function(e){ if (e && e.name !== 'AbortError') showToast('이미지를 저장한 뒤 공유해 주세요'); });
+    if (navigator.maxTouchPoints > 0 && file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).catch(function (e) { if (e && e.name !== 'AbortError') showToast('이미지를 저장한 뒤 공유해 주세요'); });
       return;
     }
     var a = document.createElement('a');
@@ -879,44 +2725,349 @@
     document.body.appendChild(a); a.click(); a.remove();
     showToast('결과 카드를 이미지로 저장했어요');
   }
-  $('topShareCardBtn').addEventListener('click', function(){ shareResultCard(true); });
-  $('shareCardImgBtn').addEventListener('click', function(){ shareResultCard(false); });
 
-  $('restartBtn').addEventListener('click', function(){
-    if (sharedView){ sharedView = false; $('startBtn').click(); return; }
-    $('dbEmail').value = ''; $('dbPhone').value = '';
-    $('dbConsent').checked = false; $('vipConsent').checked = false;
-    dbAge = '';
-    Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function(b){ b.classList.remove('active'); });
-    $('vipForm').classList.remove('hidden'); $('vipDone').classList.add('hidden');
-    $('dbEmailForm').classList.remove('hidden'); $('pdfActions').classList.add('hidden');
-    $('pdfPanel').classList.add('locked');
-    $('topShareCardWrap').classList.add('hidden'); $('shareCardWrap').classList.add('hidden');
-    $('shareBoxWrap').classList.add('hidden');
-    $('miniScores').classList.remove('hidden'); $('weakBlock').classList.remove('hidden');
-    clearDbError('dbEmailErr', 'dbEmail'); clearDbError('vipErr', 'dbPhone');
-    answers = []; qIndex = 0; current = null;
-    $('restartBtn').textContent = '다시 점검하기';
-    showView('viewIntro');
-  });
-  $('topBtn').addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
-
-  /* ---------- shared result via URL ---------- */
-  function loadFromQuery(){
-    try{
-      var qs = new URLSearchParams(window.location.search);
-      var s = parseInt(qs.get('s') || '', 10);
-      if (isNaN(s)) return;
-      s = Math.max(0, Math.min(100, s));
-      var tier = tierOf(s);
-      var res = { score:s, cats:{}, weak:[], strong:[], shared:true };
-      current = { lead:{ name: qs.get('n') || '지인', age:'', concerns:['보장·비상금 점검'], phone:'', email:'', referrer:'', emailSent:false, phoneSent:false }, res:res, tier:tier, shared:true };
-      sharedView = true;
-      renderResult();
-      showView('viewResult');
-    } catch(e){}
+  async function copyText(text, okMsg) {
+    if (navigator.maxTouchPoints > 0 && navigator.share) {
+      try { await navigator.share({ title: '내 보험 점수는? · 12개 보장 축 자가 점검', text: text }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    $('shareBoxText').value = text;
+    $('shareBoxWrap').classList.remove('hidden');
+    try { await navigator.clipboard.writeText(text); showToast(okMsg); }
+    catch (e) { $('shareBoxText').focus(); $('shareBoxText').select(); showToast('아래 문구를 길게 눌러 복사해 주세요'); }
   }
-  loadFromQuery();
+
+  /* ---------- events ---------- */
+
+  function bindEvents() {
+    // tabs
+    tabBtns.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () { setTab(idx); });
+    });
+    document.querySelector('.tabs').addEventListener('keydown', function (e) {
+      var idx = tabBtns.indexOf(document.activeElement);
+      if (idx < 0) return;
+      var next = -1;
+      if (e.key === 'ArrowRight') next = (idx + 1) % tabBtns.length;
+      else if (e.key === 'ArrowLeft') next = (idx + tabBtns.length - 1) % tabBtns.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabBtns.length - 1;
+      if (next >= 0) { e.preventDefault(); setTab(next); tabBtns[next].focus(); }
+    });
+
+    // tab 1 filters
+    $('filterChips').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      ui.filter = btn.getAttribute('data-filter');
+      ui.axisFilter = null;
+      renderPolicies();
+      renderSummary();
+    });
+
+    // tab 1 신호등 카드
+    $('sigGrid').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-sig]');
+      if (!btn) return;
+      var id = btn.getAttribute('data-sig');
+      if (policies.length === 0) { setTab(2); return; }
+      ui.axisFilter = (ui.axisFilter === id) ? null : id;
+      ui.filter = 'all';
+      renderPolicies();
+      renderSummary();
+      if (ui.axisFilter && $('policySec') && $('policySec').scrollIntoView) {
+        try { $('policySec').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { $('policySec').scrollIntoView(); }
+      }
+    });
+    $('boardGo').addEventListener('click', function () { setTab(2); });
+
+    // tab 1 add / card tap
+    $('addBtn').addEventListener('click', function () { openSheet(null); });
+    $('importBtn').addEventListener('click', openImport);
+    $('policyList').addEventListener('click', function (e) {
+      var card = e.target.closest('.pol');
+      if (!card) return;
+      var id = card.getAttribute('data-id');
+      var p = getPolicy(id);
+      if (p) openSheet(p);
+    });
+
+    // sample clear / misc actions (document level)
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!el) return;
+      var act = el.getAttribute('data-act');
+      if (act === 'clear-samples') {
+        ui.confirmClearFrom = el.getAttribute('data-from') || 'top';
+        renderSampleBars();
+      } else if (act === 'clear-cancel') {
+        ui.confirmClearFrom = '';
+        renderSampleBars();
+      } else if (act === 'clear-yes') {
+        clearSamples();
+        ui.confirmClearFrom = '';
+        showToast('예시를 모두 지웠어요');
+        refreshAll();
+        renderSampleBars();
+      } else if (act === 'axis-clear') {
+        ui.axisFilter = null;
+        renderPolicies();
+        renderSummary();
+      } else if (act === 'open-add') {
+        openSheet(null);
+      } else if (act === 'axis-sim') {
+        var axId = el.getAttribute('data-axis');
+        if (axId && AXIS_MAP[axId]) {
+          ui.sim[axId] = true;
+          lsSet(LS.sim + axId, '1');
+        }
+        setTab(2);
+        renderSim();
+      } else if (act === 'open-import') {
+        openImport();
+      }
+    });
+
+    // tab 2 chips
+    $('panel-1').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-pseg] [data-pval]');
+      if (!btn) return;
+      var segEl = btn.closest('[data-pseg]');
+      var field = segEl.getAttribute('data-pseg');
+      var val = btn.getAttribute('data-pval');
+      profile[field] = (profile[field] === val) ? '' : val;
+      lsSet(LS.profile + field, profile[field]);
+      refreshDerived();
+    });
+
+    // tab 2 inputs
+    function bindProfileInput(id, field, maxLen) {
+      var el = $(id);
+      el.addEventListener('input', function () {
+        var v = this.value.replace(/[^0-9]/g, '').slice(0, maxLen);
+        if (this.value !== v) this.value = v;
+        profile[field] = v;
+        lsSet(LS.profile + field, v);
+        refreshDerived();
+      });
+    }
+    bindProfileInput('prBirth', 'birthYear', 4);
+    bindProfileInput('prHeight', 'height', 3);
+    bindProfileInput('prWeight', 'weight', 3);
+    bindProfileInput('prIncome', 'income', 5);
+
+    // tab 3 sim chips
+    $('simChips').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-sim]');
+      if (!btn) return;
+      var id = btn.getAttribute('data-sim');
+      if (!AXIS_MAP[id]) return;
+      if (ui.sim[id]) { delete ui.sim[id]; lsRemove(LS.sim + id); }
+      else { ui.sim[id] = true; lsSet(LS.sim + id, '1'); }
+      renderSim();
+    });
+    $('simSelected').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-add-axis]');
+      if (!btn) return;
+      openSheet(null, btn.getAttribute('data-add-axis'));
+    });
+    $('simReset').addEventListener('click', function () {
+      AXES.forEach(function (a) { lsRemove(LS.sim + a.id); });
+      ui.sim = {};
+      renderSim();
+      showToast('선택을 초기화했어요');
+    });
+
+    // tab 4
+    $('tipSearch').addEventListener('input', function () {
+      ui.tipQuery = this.value;
+      renderTips();
+    });
+    $('tipClear').addEventListener('click', function () {
+      ui.tipQuery = '';
+      $('tipSearch').value = '';
+      renderTips();
+      $('tipSearch').focus();
+    });
+    $('tipCats').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-tcat]');
+      if (!btn) return;
+      ui.tipCat = btn.getAttribute('data-tcat');
+      renderTips();
+    });
+    $('tipList').addEventListener('click', function (e) {
+      var btn = e.target.closest('.tip-head');
+      if (!btn) return;
+      var id = btn.getAttribute('data-tip');
+      var willOpen = !ui.openTips[id];
+      ui.openTips[id] = willOpen;
+      if (willOpen && lsGet(LS.read + id) !== '1') lsSet(LS.read + id, '1');
+      renderTips();
+      var again = $('tipList').querySelector('.tip-head[data-tip="' + id + '"]');
+      if (again) again.focus();
+    });
+
+    // sheet
+    $('sheetScrim').addEventListener('click', closeSheet);
+    $('sheetClose').addEventListener('click', closeSheet);
+    $('importScrim').addEventListener('click', closeImport);
+    $('importClose').addEventListener('click', closeImport);
+    $('importSheet').addEventListener('click', function (e) {
+      var row = e.target.closest ? e.target.closest('a.src-row, .src-row') : null;
+      if (row) {
+        closeImport();
+        showToast('증권·내보험다보여 내역을 보면서 ‘보험 추가’로 정리해 주세요');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!$('importLayer').hidden) closeImport();
+      else if (!$('sheetLayer').hidden) closeSheet();
+    });
+    $('fmPremium').addEventListener('input', function () {
+      var d = this.value.replace(/[^0-9]/g, '').slice(0, 9);
+      this.value = d ? fmt(Number(d)) : '';
+    });
+    $('policyForm').addEventListener('click', function (e) {
+      var segBtn = e.target.closest('[data-seg] button[data-val]');
+      if (segBtn) {
+        var segEl = segBtn.closest('[data-seg]');
+        var seg = segEl.getAttribute('data-seg');
+        var val = segBtn.getAttribute('data-val');
+        formState[seg] = val;
+        if (seg === 'category') formState.companyType = (val === 'life') ? 'life' : 'nonlife';
+        syncFormUI();
+        return;
+      }
+      var pick = e.target.closest('.pck[data-cover]');
+      if (pick) {
+        var c = pick.getAttribute('data-cover');
+        formState.covers[c] = !formState.covers[c];
+        syncFormUI();
+      }
+    });
+    $('policyForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!formState) return;
+      var name = $('fmName').value.trim();
+      var digits = $('fmPremium').value.replace(/[^0-9]/g, '');
+      if (!name) { showFormErr('상품명·메모를 입력해 주세요.'); $('fmName').focus(); return; }
+      if (digits === '') { showFormErr('월 보험료를 입력해 주세요. (0원이면 0을 입력)'); $('fmPremium').focus(); return; }
+      var covers = [];
+      AXES.forEach(function (a) { if (formState.covers[a.id]) covers.push(a.id); });
+      if (formState.isSample) name = name.replace(/^\[예시\]\s*/, '');
+      if (!name) name = '내 보험';
+      var existing = formState.id ? getPolicy(formState.id) : null;
+      var rec = {
+        id: formState.id || ('p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6)),
+        name: name,
+        company: $('fmCompany').value.trim(),
+        category: formState.category,
+        companyType: formState.companyType,
+        premium: Number(digits),
+        payment: $('fmPayment').value.trim(),
+        renewal: formState.renewal,
+        covers: covers,
+        sample: false,
+        createdAt: existing ? existing.createdAt : Date.now()
+      };
+      var isEdit = !!formState.id;
+      if (isEdit) updatePolicy(rec); else addPolicy(rec);
+      closeSheet();
+      refreshAll();
+      showToast(isEdit ? '수정했어요' : '보험을 추가했어요');
+    });
+    $('deleteBtn').addEventListener('click', function () {
+      $('delConfirm').hidden = false;
+      $('delCancel').focus();
+    });
+    $('delCancel').addEventListener('click', function () {
+      $('delConfirm').hidden = true;
+      $('deleteBtn').focus();
+    });
+    $('delYes').addEventListener('click', function () {
+      if (!formState || !formState.id) return;
+      var id = formState.id;
+      deletePolicy(id);
+      closeSheet();
+      refreshAll();
+      showToast('삭제했어요');
+    });
+
+    // PDF form
+    $('dbEmailSubmit').addEventListener('click', function () {
+      var email = $('dbEmail').value.trim();
+      if (!isValidEmail(email)) { showDbError('dbEmailErr', '이메일 형식을 확인해 주세요. (예: example@email.com)', 'dbEmail'); return; }
+      if (DB_AGE_REQUIRED && !dbAge) { showDbError('dbEmailErr', '연령대를 선택해 주세요. (폼 필수 항목)', 'dbAgeField'); return; }
+      if (!$('dbConsent').checked) { showDbError('dbEmailErr', '개인정보 수집·이용에 동의해 주세요.', 'dbConsent'); return; }
+      clearDbError('dbEmailErr', 'dbEmail');
+
+      var s = scoreSummary();
+      var lead = { name: '익명', age: dbAge || '미입력', concerns: ['보장·비상금 점검'], phone: '', email: email, referrer: '', emailSent: false, phoneSent: false };
+      if (!lead.emailSent) { postToForm(lead, s); lead.emailSent = true; }
+      currentLead = lead;
+      updatePdfPanel();
+      triggerChecklistDownload();
+      showToast('체크리스트 PDF를 내려받았어요! 아래 버튼으로 다시 열 수 있어요');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#dbAgePills .pill'), function (btn) {
+      btn.addEventListener('click', function () {
+        setDbAge(btn.dataset.age);
+        clearDbError('dbEmailErr');
+        clearDbError('vipErr');
+      });
+    });
+    $('dbVipSubmit').addEventListener('click', function () {
+      var phone = $('dbPhone').value.trim();
+      var digits = phone.replace(/[^0-9]/g, '');
+      if (!phone || digits.length < 9 || digits.length > 11) { showDbError('vipErr', '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)', 'dbPhone'); return; }
+      if (DB_AGE_REQUIRED && !dbAge) { showDbError('vipErr', '위 체크리스트 카드에서 연령대를 먼저 선택해 주세요.', 'dbAgeField'); return; }
+      if (!$('vipConsent').checked) { showDbError('vipErr', '연락처 수집·이용에 동의해 주세요.', 'vipConsent'); return; }
+      clearDbError('vipErr', 'dbPhone');
+      var s = scoreSummary();
+      var lead = { name: '익명', age: dbAge || '미입력', concerns: ['보장·비상금 점검'], phone: phone, email: (currentLead && currentLead.email) || '', referrer: '', emailSent: false, phoneSent: true };
+      postToForm(lead, s);
+      currentLead = lead;
+      $('vipForm').classList.add('hidden');
+      $('vipDone').classList.remove('hidden');
+      showToast('1:1 무료 상담 추첨에 응모했어요');
+    });
+    $('dbEmail').addEventListener('input', function () { clearDbError('dbEmailErr', 'dbEmail'); });
+    $('dbPhone').addEventListener('input', function () { clearDbError('vipErr', 'dbPhone'); });
+    $('dbConsent').addEventListener('change', function () { clearDbError('dbEmailErr'); });
+    $('vipConsent').addEventListener('change', function () { clearDbError('vipErr'); });
+
+    // share
+    $('shareCardBtn').addEventListener('click', function () { shareResultCard(); });
+    $('shareTestLinkBtn').addEventListener('click', function () {
+      var text = '월 보험료와 생명·건강·손해 3분류, 12개 보장 축을 한눈에 점검하고 부족한 보장을 채워 보세요.\n' + PAGE_URL;
+      copyText(text, '테스트 링크를 복사했어요');
+    });
+    $('shareResultLinkBtn').addEventListener('click', function () {
+      var s = scoreSummary();
+      var text = '내 보험 점수는 핵심 6축 ' + s.coreScore + '점(' + s.ov.label + ') · 통합 지수 ' + s.combined + '점\n12개 보장 축 자가 점검, 로그인 없이 무료로 확인해 보세요.\n' + PAGE_URL;
+      copyText(text, '결과 링크를 복사했어요');
+    });
+  }
+
+  var currentLead = null;
+
+  /* ---------- init ---------- */
+
+  loadPolicies();
+  loadProfile();
+  loadSim();
+  loadTips();
+  buildCoversPicks();
+  bindEvents();
+
+  var startTab = 0;
+  try { startTab = parseInt(sessionStorage.getItem(LS.tab) || '0', 10); } catch (e) { startTab = 0; }
+  if (!(startTab >= 0 && startTab <= 3)) startTab = 0;
+  setTab(startTab, true);
+
+  refreshAll();
+  renderTips();
 })();
 </script>
 </body>
